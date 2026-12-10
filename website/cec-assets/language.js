@@ -19,16 +19,6 @@
   }
   if (location.pathname !== '/' || location.hash) return;
 
-  function match(language) {
-    const [base, ...qualifiers] = language.toLowerCase().split('-');
-    if (base === 'zh') {
-      return qualifiers.some(value => ['hant', 'tw', 'hk', 'mo'].includes(value)) ? undefined : 'zh-cn';
-    }
-    return base;
-  }
-
-  const preferred = versions.has(saved) ? saved : (navigator.languages || [navigator.language])
-    .filter(Boolean).map(match).find(language => versions.has(language)) || 'en';
-  const destination = versions.get(preferred);
+  const destination = versions.get(saved);
   if (destination && destination !== '/') location.replace(destination + location.search);
 })();

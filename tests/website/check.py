@@ -12,7 +12,7 @@ DOMAIN = 'https://cecalicante.es'
 sys.path.insert(0, str(ROOT / 'build'))
 from localize import LANGUAGES, route
 
-VERSIONS = {lang: DOMAIN + route(lang) for lang in LANGUAGES} | {'x-default': DOMAIN + '/en/'}
+VERSIONS = {lang: DOMAIN + route(lang) for lang in LANGUAGES} | {'x-default': DOMAIN + route('es')}
 
 
 class Page(HTMLParser):
