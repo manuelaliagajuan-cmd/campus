@@ -21,7 +21,8 @@ PHONE = '+34966221516'
 ADDRESS = 'Calle Teniente Llorca, 4'
 MAP = 'https://www.google.com/maps/dir/?api=1&amp;destination=' + quote(ADDRESS + ', 03009 Alicante')
 LOGO_VERSION = 'cec-45'
-STYLE_VERSION = 'cec-45-fotos'
+STYLE_VERSION = 'cec-mapa'
+MAP_EMBED = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3128.78517432987!2d-0.48979642356693726!3d38.3539539785857!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd6237ab3904eaa9%3A0x6651a8028a44e813!2sC.%20Teniente%20Llorca%2C%204%2C%2003009%20Alicante!5e0!3m2!1ses!2ses!4v1791133835151!5m2!1ses!2ses'
 ARROW = '<span aria-hidden="true">→</span>'
 VERSIONS = {lang: DOMAIN + route(lang) for lang in LANGUAGES} | {'x-default': DOMAIN + '/en/'}
 
@@ -172,7 +173,11 @@ def body(lang):
   <section class="section contact" id="contacto"><span id="faqs"></span><div class="wrap contact-grid">
     <div><p class="eyebrow">{t['nav'][4]}</p><h2>{t['contact_title']}</h2><p>{t['contact_copy']}</p>
       <div class="contact-tools">{button(t['whatsapp'],wa,'text-link')}<p><a href="tel:{PHONE}">966 22 15 16</a><a href="mailto:{CONTACT}">{CONTACT}</a></p></div>
-      <div class="location"><h3>{t['visit']}</h3><address>{ADDRESS}<br>03009 Alicante, España</address><p>{t['location']}</p>{button(t['map'], MAP, 'text-link')}</div>
+      <div class="location">
+        <h3>{t['visit']}</h3><address>{ADDRESS}<br>03009 Alicante, España</address>
+        <iframe class="location-map" title="{escape(t['visit'])} · Centro de Estudios Campoamor" src="{escape(MAP_EMBED)}" width="360" height="250" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <p>{t['location']}</p>{button(t['map'], MAP, 'text-link')}
+      </div>
     </div>
     {form(t, lang)}
   </div></section>
