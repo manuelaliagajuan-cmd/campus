@@ -1,8 +1,11 @@
-"""Generate the Spanish and English pages from the same layout."""
+"""Generate every language from the shared public layout."""
 from html import escape
 from pathlib import Path
 from urllib.parse import quote
 import json
+from xml.etree import ElementTree as ET
+
+from localize import LANGUAGES, route
 
 PUBLIC = Path(__file__).resolve().parents[1]
 ASSETS = PUBLIC / 'cec-assets'
@@ -18,6 +21,9 @@ PHONE = '+34966221516'
 ADDRESS = 'Calle Teniente Llorca, 4'
 MAP = 'https://www.google.com/maps/dir/?api=1&amp;destination=' + quote(ADDRESS + ', 03009 Alicante')
 ARROW = '<span aria-hidden="true">→</span>'
+VERSIONS = {lang: DOMAIN + route(lang) for lang in LANGUAGES} | {'x-default': DOMAIN + '/en/'}
+
+WHATSAPP_ICON = 'M12.031 0C5.385 0 0 5.388 0 12.042c0 2.124.553 4.195 1.604 6.012L.263 24l6.104-1.603a11.95 11.95 0 005.664 1.425h.005c6.645 0 12.03-5.388 12.03-12.042S18.677 0 12.031 0zm0 21.84c-1.796 0-3.553-.483-5.097-1.398l-.365-.216-3.784.992.999-3.69-.236-.376A9.972 9.972 0 012.047 12.04C2.047 6.536 6.53 2.05 12.036 2.05s9.984 4.486 9.984 9.99-4.478 9.98-9.989 9.98zm5.485-7.493c-.301-.151-1.782-.88-2.059-.98-.277-.1-.479-.151-.68.151-.201.302-.78 1.025-.956 1.226-.176.202-.352.227-.653.076-1.558-.785-2.673-1.464-3.72-3.235-.176-.301-.019-.464.132-.614.135-.135.301-.352.452-.529.151-.176.201-.301.301-.502.1-.202.05-.378-.025-.529-.076-.151-.68-1.637-.932-2.242-.245-.589-.494-.509-.68-.518-.176-.009-.377-.009-.578-.009-.201 0-.528.075-.804.377-.277.302-1.055 1.03-1.055 2.515s1.08 2.916 1.231 3.117c.151.201 2.126 3.245 5.148 4.549.719.31 1.28.495 1.718.633.721.228 1.378.196 1.895.119.58-.086 1.782-.729 2.033-1.433.251-.704.251-1.307.176-1.433-.076-.126-.277-.202-.578-.352z'
 
 
 def asset(name):
@@ -87,15 +93,13 @@ def room(t, idx):
     </article>'''
 
 
-def form(t, lang, preview):
+def form(t, lang):
     fields = t['form']
-    thank_you = '/gracias' if lang == 'es' else '/en/thanks/'
+    thank_you = '/gracias' if lang == 'es' else route(lang) + 'thanks/'
     options = ''.join(f'<option value="{escape(label)}" data-key="{key}">{escape(label)}</option>'
                       for key, label in zip(('general','languages','rental','small','large'), t['topics']))
-    action = '' if preview else f' action="https://formsubmit.co/{CONTACT}" method="post"'
-    notice = f'<p class="form-result" role="status" hidden>{t["preview_result"]}</p>' if preview else ''
-    legal = DOMAIN + '/privacidad' if preview else '/privacidad'
-    return f'''<form id="enquiry"{action}>
+    return f'''<form id="enquiry" action="https://formsubmit.co/{CONTACT}" method="post">
+      <p class="form-result" role="status" hidden>{t["preview_result"]}</p>
       <input type="hidden" name="_subject" value="Nueva consulta · Centro de Estudios Campoamor">
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_next" value="{DOMAIN}{thank_you}">
@@ -107,38 +111,41 @@ def form(t, lang, preview):
       </div>
       <label class="field">{fields[3]}<select name="Motivo" id="topic">{options}</select></label>
       <label class="field">{fields[4]}<textarea name="Mensaje" rows="4" maxlength="3000" required></textarea></label>
-      <label class="consent"><input type="checkbox" name="Acepta_Privacidad" value="Sí" required><span>{fields[5]} <a href="{legal}" target="_blank" rel="noopener">{fields[6]}</a> {fields[7]}</span></label>
-      <button class="button" type="submit">{fields[8]}{ARROW}</button>{notice}
+      <label class="consent"><input type="checkbox" name="Acepta_Privacidad" value="Sí" required><span>{fields[5]} <a href="/privacidad" target="_blank" rel="noopener">{fields[6]}</a> {fields[7]}</span></label>
+      <button class="button" type="submit">{fields[8]}{ARROW}</button>
     </form>'''
 
 
-def body(lang, preview=False):
+def body(lang):
     t = TEXT[lang]
-    home = '#top' if preview else '/' if lang == 'es' else '/en/'
-    legal_prefix = DOMAIN if preview else ''
+    home = route(lang)
     nav = ''.join(f'<a href="#{section}">{label}</a>' for section, label in zip(SECTIONS, t['nav']))
-    locales = ('es', 'en')
     langs = ''.join(
-        f'''<a href="{("#" + locale) if preview else ("/?lang=es" if locale == "es" else "/en/?lang=en")}" data-language="{locale}" hreflang="{locale}" lang="{locale}"{(' aria-current="page"' if lang == locale else '')}>{locale.upper()}</a>'''
-        for locale in locales
+        f'''<a href="{route(locale)}?lang={locale}" data-language="{locale}" hreflang="{locale}" lang="{locale}" dir="auto"{' aria-current="page"' if lang == locale else ''}>{name}</a>'''
+        for locale, (name, _, _) in LANGUAGES.items()
     )
     wa = 'https://wa.me/' + PHONE[1:] + '?text=' + quote(t['whatsapp_text'])
     legal_paths = ['/aviso-legal', '/privacidad', '/cookies']
-    legal = ''.join(f'<a href="{legal_prefix+link}">{label}</a>' for link, label in zip(legal_paths, t['legal']))
+    legal = ''.join(f'<a href="{link}">{label}</a>' for link, label in zip(legal_paths, t['legal']))
     gallery = t['gallery']
-    founder = 'María · Profesora de español y cofundadora de CEC' if lang == 'es' else 'María · Spanish teacher and CEC co-founder'
+    founder = t['founder']
+    to_top, help_text, top_text = t['controls']
     return f'''
 <a class="skip" href="#main">{t['skip']}</a>
-<header class="header" id="top">
+<header class="header">
   <div class="wrap header-inner">
     {logo(False, home)}
     <button class="menu-toggle" type="button" aria-controls="nav" aria-expanded="false">{t['menu']} <span aria-hidden="true">☰</span></button>
-    <nav class="nav" id="nav" aria-label="{t['menu']}">{nav}<span class="language" aria-label="{t['language']}">{langs}</span></nav>
+    <nav class="nav" id="nav" aria-label="{t['menu']}">{nav}</nav>
+    <details class="language" translate="no">
+      <summary aria-label="{t['language']}"><span aria-hidden="true">{lang.split('-')[0].upper()} ⌄</span></summary>
+      <div class="language-options">{langs}</div>
+    </details>
   </div>
 </header>
 <main id="main">
   <section class="hero">
-    <div class="hero-copy"><p class="eyebrow">Campoamor · Alicante</p><h1>{t['hero']}</h1><p>{t['intro']}</p>
+    <div class="hero-copy"><p class="eyebrow">Campoamor · Alicante</p><h1 id="page-title" tabindex="-1">{t['hero']}</h1><p>{t['intro']}</p>
       <div class="actions">{button(t['hero_actions'][0], '#cursos')}{button(t['hero_actions'][1], '#alquiler', 'button outline')}</div>
     </div>
     <figure class="hero-image">{photo('hero', t['hero_alt'], hero=True)}<figcaption>{t['hero_caption']}</figcaption></figure>
@@ -165,7 +172,7 @@ def body(lang, preview=False):
       <div class="contact-tools">{button(t['whatsapp'],wa,'text-link')}<p><a href="tel:{PHONE}">966 22 15 16</a><a href="mailto:{CONTACT}">{CONTACT}</a></p></div>
       <div class="location"><h3>{t['visit']}</h3><address>{ADDRESS}<br>03009 Alicante, España</address><p>{t['location']}</p>{button(t['map'], MAP, 'text-link')}</div>
     </div>
-    {form(t, lang, preview)}
+    {form(t, lang)}
   </div></section>
 </main>
 <footer class="dark footer"><div class="wrap">
@@ -175,9 +182,19 @@ def body(lang, preview=False):
   </div></div><p class="footer-legal">Centro de Estudios Campoamor · CEC Alicante</p>
 </div></footer>
 <aside class="cookie" id="cookies-panel" aria-label="{t['cookie'][0]}" hidden>
-  <p>{t['cookie'][1]} <a href="{legal_prefix}/cookies">{t['legal'][2]}</a></p>
+  <p>{t['cookie'][1]} <a href="/cookies">{t['legal'][2]}</a></p>
   <div class="actions"><button type="button" class="button" data-cookie="si">{t['cookie'][2]}</button><button type="button" class="button" data-cookie="no">{t['cookie'][3]}</button></div>
 </aside>
+<div class="floating-actions">
+  <a id="btn-arriba" class="floating-button" href="#top" aria-label="{to_top}">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" aria-hidden="true"><path d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+    <span class="visually-hidden">{top_text}</span>
+  </a>
+  <a id="btn-whatsapp" class="floating-button" href="{wa}" aria-label="{t['whatsapp']}" target="_blank" rel="noopener noreferrer">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="{WHATSAPP_ICON}"/></svg>
+    <span class="wa-tooltip" aria-hidden="true">{help_text}</span>
+  </a>
+</div>
 <dialog id="gallery" aria-label="{gallery[0]}" data-of="{gallery[4]}">
   <div class="gallery-tools"><strong id="gallery-caption"></strong><button type="button" data-gallery-close aria-label="{gallery[1]}">✕</button></div>
   <img class="gallery-image" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
@@ -187,7 +204,8 @@ def body(lang, preview=False):
 
 def head(lang):
     t = TEXT[lang]
-    page = '/' if lang == 'es' else '/en/'
+    page = route(lang)
+    alternate = '\n'.join(f'<link rel="alternate" hreflang="{code}" href="{url}">' for code, url in VERSIONS.items())
     share_photo = DOMAIN + asset('hero-1152.webp')
     org = {
         '@context': 'https://schema.org', '@type': ['EducationalOrganization', 'LocalBusiness'],
@@ -201,35 +219,49 @@ def head(lang):
     return f'''<title>{t["title"]}</title><meta name="description" content="{escape(t['description'])}">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="{DOMAIN+page}">
-<link rel="alternate" hreflang="es" href="{DOMAIN}/">
-<link rel="alternate" hreflang="en" href="{DOMAIN}/en/">
-<link rel="alternate" hreflang="x-default" href="{DOMAIN}/en/">
+{alternate}
 <meta property="og:type" content="website"><meta property="og:site_name" content="CEC Alicante">
 <meta property="og:title" content="{t['title']}"><meta property="og:description" content="{escape(t['description'])}">
 <meta property="og:url" content="{DOMAIN+page}"><meta property="og:image" content="{share_photo}">
-<meta property="og:locale" content="{'es_ES' if lang=='es' else 'en_GB'}">
+<meta property="og:locale" content="{LANGUAGES[lang][1]}">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{json.dumps(org, ensure_ascii=False)}</script>'''
 
 
 def document(lang):
     return f'''<!doctype html>
-<html lang="{lang}">
+<html lang="{lang}" dir="{LANGUAGES[lang][2]}">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 {head(lang)}
 <link rel="icon" href="{asset('favicon.png')}">
 <script src="{asset('language.js')}"></script>
 <link rel="stylesheet" href="{asset('site.css')}">
 <script src="{asset('site.js')}" defer></script>
-</head><body>{body(lang)}</body></html>'''
+</head><body id="top">{body(lang)}</body></html>'''
 
 
 def build():
-    (PUBLIC / 'en/thanks').mkdir(parents=True, exist_ok=True)
-    (PUBLIC / 'index.html').write_text(document('es'))
-    (PUBLIC / 'en/index.html').write_text(document('en'))
-    title, description, back = TEXT['en']['thanks']
-    (PUBLIC / 'en/thanks/index.html').write_text(f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,follow"><title>{title} · CEC</title><link rel="stylesheet" href="{asset('site.css')}"></head><body><main class="wrap section"><h1>{title}</h1><p>{description}</p><div class="actions">{button(back,'/en/')}</div></main></body></html>''')
+    for lang in LANGUAGES:
+        target = PUBLIC / route(lang).strip('/')
+        target.mkdir(exist_ok=True)
+        (target / 'index.html').write_text(document(lang))
+        if lang == 'es':
+            continue
+        (target / 'thanks').mkdir(exist_ok=True)
+        title, description, back = TEXT[lang]['thanks']
+        (target / 'thanks/index.html').write_text(f'''<!doctype html><html lang="{lang}" dir="{LANGUAGES[lang][2]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,follow"><title>{title} · CEC</title><link rel="stylesheet" href="{asset('site.css')}"></head><body><main class="wrap section"><h1>{title}</h1><p>{description}</p><div class="actions">{button(back, route(lang))}</div></main></body></html>''')
+
+    xhtml = 'http://www.w3.org/1999/xhtml'
+    ET.register_namespace('xhtml', xhtml)
+    sitemap = ET.Element('urlset', xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
+    for lang in LANGUAGES:
+        entry = ET.SubElement(sitemap, 'url')
+        ET.SubElement(entry, 'loc').text = VERSIONS[lang]
+        for code, url in VERSIONS.items():
+            ET.SubElement(entry, f'{{{xhtml}}}link', rel='alternate', hreflang=code, href=url)
+    ET.SubElement(ET.SubElement(sitemap, 'url'), 'loc').text = DOMAIN + '/comprar.html'
+    ET.indent(sitemap)
+    ET.ElementTree(sitemap).write(PUBLIC / 'sitemap.xml', encoding='utf-8', xml_declaration=True)
 
 
 if __name__ == '__main__':

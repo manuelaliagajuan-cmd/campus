@@ -19,15 +19,59 @@ function initCec() {
     }
   });
 
-  if (!preview) {
-    for (const link of nav.querySelectorAll('[data-language]')) {
-      link.addEventListener('click', () => {
-        if (document.querySelector(location.hash && /^#[a-z]+$/.test(location.hash) ? location.hash : '#top')) {
-          link.hash = location.hash;
-        }
-      });
+  const languages = document.querySelector('.language');
+  const languageToggle = languages.querySelector('summary');
+  languages.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && languages.open) {
+      event.stopPropagation();
+      languages.open = false;
+      languageToggle.focus();
     }
+  });
+  document.addEventListener('click', event => {
+    if (languages.open && !languages.contains(event.target)) languages.open = false;
+  });
+  for (const link of languages.querySelectorAll('[data-language]')) {
+    link.addEventListener('click', () => {
+      const section = location.hash.slice(1);
+      if (section && document.getElementById(section)) link.hash = location.hash;
+    });
   }
+
+  const toTop = document.querySelector('#btn-arriba');
+  const whatsapp = document.querySelector('#btn-whatsapp');
+  let idleTimer;
+  let hideTipTimer;
+  function showTopButton() {
+    toTop.hidden = window.scrollY < 320;
+  }
+  function waitForInactivity() {
+    clearTimeout(idleTimer);
+    if (document.hidden || whatsapp.classList.contains('tip-open')) return;
+    idleTimer = setTimeout(() => {
+      whatsapp.classList.add('tip-open');
+      hideTipTimer = setTimeout(() => whatsapp.classList.remove('tip-open'), 4000);
+    }, 10000);
+  }
+  showTopButton();
+  window.addEventListener('scroll', showTopButton, {passive: true});
+  toTop.addEventListener('click', event => {
+    event.preventDefault();
+    document.querySelector('#page-title').focus({preventScroll: true});
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    window.scrollTo({top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+  });
+  for (const event of ['pointermove', 'pointerdown', 'scroll', 'keydown']) {
+    window.addEventListener(event, waitForInactivity, {passive: true});
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      clearTimeout(hideTipTimer);
+      whatsapp.classList.remove('tip-open');
+    }
+    waitForInactivity();
+  });
+  waitForInactivity();
 
   const form = document.querySelector('#enquiry');
   const topic = document.querySelector('#topic');
@@ -40,15 +84,7 @@ function initCec() {
   if (preview || !['cecalicante.es', 'www.cecalicante.es'].includes(location.hostname)) {
     form.addEventListener('submit', event => {
       event.preventDefault();
-      const status = form.querySelector('[role=status]') || document.createElement('p');
-      status.className = 'form-result';
-      status.setAttribute('role', 'status');
-      if (!status.textContent) {
-        status.textContent = root.lang === 'es' ? 'Prueba completada. La consulta no se ha enviado.'
-          : 'Test completed. Your enquiry was not sent.';
-        form.append(status);
-      }
-      status.hidden = false;
+      form.querySelector('[role=status]').hidden = false;
     });
   }
 

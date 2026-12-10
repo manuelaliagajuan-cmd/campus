@@ -5,31 +5,93 @@
     "skip": "Saltar al contenido",
     "menu": "Menú",
     "language": "Idioma",
-    "nav": ["Formación", "Nuestros espacios", "Alquiler de aulas", "Sobre CEC", "Contacto"],
+    "nav": [
+      "Formación",
+      "Nuestros espacios",
+      "Alquiler de aulas",
+      "Sobre CEC",
+      "Contacto"
+    ],
     "hero": "Un espacio para aprender, enseñar y crecer.",
     "intro": "Un centro educativo que conecta estudiantes, profesores y profesionales de la enseñanza en un entorno moderno, cercano y preparado para aprender.",
-    "hero_actions": ["Descubre nuestra formación", "Alquila tu aula"],
+    "hero_actions": [
+      "Descubre nuestra formación",
+      "Alquila tu aula"
+    ],
     "hero_alt": "Mesa redonda con cuatro sillas en el aula pequeña del Centro de Estudios Campoamor",
     "hero_caption": "Aula pequeña · CEC Campoamor",
     "areas": "Encuentra tu espacio en CEC",
     "cards": [
-      ["Idiomas", "Formación de idiomas de la mano de Speakyu. Actualmente se ofrecen clases de español. El inglés se incorporará próximamente.", "Descubre Speakyu", "Retrato junto al logotipo del Centro de Estudios Campoamor"],
-      ["Refuerzo académico", "Un espacio para consolidar conocimientos, mejorar el rendimiento y desarrollar habilidades de aprendizaje.", "Próximamente", "Vista cenital de estudiantes trabajando en una mesa compartida"],
-      ["Alquiler de aulas", "Espacios equipados para profesores, formadores y profesionales de la educación.", "Consulta disponibilidad", "Mesa para grupos reducidos en el aula pequeña de CEC"]
+      [
+        "Idiomas",
+        "Formación de idiomas de la mano de Speakyu. Actualmente se ofrecen clases de español. El inglés se incorporará próximamente.",
+        "Descubre Speakyu",
+        "Retrato junto al logotipo del Centro de Estudios Campoamor"
+      ],
+      [
+        "Refuerzo académico",
+        "Un espacio para consolidar conocimientos, mejorar el rendimiento y desarrollar habilidades de aprendizaje.",
+        "Próximamente",
+        "Vista cenital de estudiantes trabajando en una mesa compartida"
+      ],
+      [
+        "Alquiler de aulas",
+        "Espacios equipados para profesores, formadores y profesionales de la educación.",
+        "Consulta disponibilidad",
+        "Mesa para grupos reducidos en el aula pequeña de CEC"
+      ]
     ],
     "spaces_intro": "Dos aulas equipadas para dar clase, trabajar con grupos reducidos y organizar talleres de formación.",
     "rooms": [
-      ["Aula pequeña", "Hasta 4 personas", "Un aula para clases particulares, tutorías y sesiones en grupos reducidos.", ["Pizarra magnética", "Cafetera", "Nevera integrada", "Grifo", "Paneles acústicos"]],
-      ["Aula grande", "Mesa principal con 8 sillas", "Un espacio para impartir formación y talleres con una pantalla interactiva y una mesa auxiliar de trabajo.", ["Pantalla interactiva", "Mesa auxiliar de trabajo", "Paneles acústicos"]]
+      [
+        "Aula pequeña",
+        "Hasta 4 personas",
+        "Un aula para clases particulares, tutorías y sesiones en grupos reducidos.",
+        [
+          "Pizarra magnética",
+          "Cafetera",
+          "Nevera integrada",
+          "Grifo",
+          "Paneles acústicos"
+        ]
+      ],
+      [
+        "Aula grande",
+        "Mesa principal con 8 sillas",
+        "Un espacio para impartir formación y talleres con una pantalla interactiva y una mesa auxiliar de trabajo.",
+        [
+          "Pantalla interactiva",
+          "Mesa auxiliar de trabajo",
+          "Paneles acústicos"
+        ]
+      ]
     ],
-    "small_alts": ["Aula pequeña con mesa redonda y pizarra magnética", "Aula pequeña vista desde la entrada", "Pizarra magnética y mesa de trabajo del aula pequeña", "Cafetera, fregadero y nevera integrada", "Vista del aula pequeña y de la zona de café"],
+    "small_alts": [
+      "Aula pequeña con mesa redonda y pizarra magnética",
+      "Aula pequeña vista desde la entrada",
+      "Pizarra magnética y mesa de trabajo del aula pequeña",
+      "Cafetera, fregadero y nevera integrada",
+      "Vista del aula pequeña y de la zona de café"
+    ],
     "large_alts": [],
     "missing_images": "Fotografías del aula grande próximamente",
-    "gallery": ["Ver fotos", "Cerrar galería", "Foto anterior", "Foto siguiente", "de"],
+    "gallery": [
+      "Ver fotos",
+      "Cerrar galería",
+      "Foto anterior",
+      "Foto siguiente",
+      "de"
+    ],
     "info": "Solicitar información",
     "cowork_title": "Coworking educativo en Campoamor",
     "cowork_intro": "Trae tu actividad a un espacio equipado y flexible. Cuéntanos qué quieres organizar y en qué fechas para ayudarte a elegir el aula.",
-    "audience": ["Profesores particulares", "Profesores de idiomas", "Formadores", "Profesionales de la educación", "Organizadores de talleres"],
+    "audience": [
+      "Profesores particulares",
+      "Profesores de idiomas",
+      "Formadores",
+      "Profesionales de la educación",
+      "Organizadores de talleres"
+    ],
     "about_title": "El Centro de Estudios Campoamor",
     "about_copy": "CEC pone las aulas y la infraestructura al servicio de estudiantes y profesionales de la enseñanza. Speakyu se encarga de la formación de idiomas, con clases de español.",
     "visit": "Cómo llegar",
@@ -39,12 +101,49 @@
     "contact_copy": "Para consultar la disponibilidad de un aula, indícanos la fecha, el horario aproximado y el número de asistentes.",
     "whatsapp": "Escríbenos por WhatsApp",
     "whatsapp_text": "Hola, me gustaría recibir información sobre CEC Campoamor.",
-    "form": ["Nombre", "Correo electrónico", "Teléfono (opcional)", "Motivo de consulta", "Tu mensaje", "He leído y acepto la", "política de privacidad", "para el tratamiento de mis datos.", "Enviar consulta"],
-    "topics": ["Información general", "Formación de idiomas", "Alquiler de aulas", "Aula pequeña", "Aula grande"],
-    "legal": ["Aviso legal", "Privacidad", "Cookies", "Configurar cookies", "Campus virtual"],
-    "cookie": ["Preferencias de cookies", "Usamos cookies de Google Analytics si las aceptas.", "Aceptar", "Rechazar"],
+    "form": [
+      "Nombre",
+      "Correo electrónico",
+      "Teléfono (opcional)",
+      "Motivo de consulta",
+      "Tu mensaje",
+      "He leído y acepto la",
+      "política de privacidad",
+      "para el tratamiento de mis datos.",
+      "Enviar consulta"
+    ],
+    "topics": [
+      "Información general",
+      "Formación de idiomas",
+      "Alquiler de aulas",
+      "Aula pequeña",
+      "Aula grande"
+    ],
+    "legal": [
+      "Aviso legal",
+      "Privacidad",
+      "Cookies",
+      "Configurar cookies",
+      "Campus virtual"
+    ],
+    "cookie": [
+      "Preferencias de cookies",
+      "Usamos cookies de Google Analytics si las aceptas.",
+      "Aceptar",
+      "Rechazar"
+    ],
     "preview_result": "Prueba completada. La consulta no se ha enviado.",
-    "thanks": ["Gracias por tu consulta", "Hemos recibido tus datos a través del formulario.", "Volver al inicio"]
+    "thanks": [
+      "Gracias por tu consulta",
+      "Hemos recibido tus datos a través del formulario.",
+      "Volver al inicio"
+    ],
+    "controls": [
+      "Volver arriba",
+      "¿Necesitas ayuda?",
+      "Arriba"
+    ],
+    "founder": "María · Profesora de español y cofundadora de CEC"
   },
   "en": {
     "title": "Education centre and classroom hire in Alicante | CEC",
@@ -52,31 +151,93 @@
     "skip": "Skip to content",
     "menu": "Menu",
     "language": "Language",
-    "nav": ["Courses", "Our classrooms", "Room hire", "About CEC", "Contact"],
+    "nav": [
+      "Courses",
+      "Our classrooms",
+      "Room hire",
+      "About CEC",
+      "Contact"
+    ],
     "hero": "A space to learn, teach and grow.",
     "intro": "An education centre that brings students, teachers and education professionals together in a welcoming, modern place to learn.",
-    "hero_actions": ["Explore our courses", "Hire a classroom"],
+    "hero_actions": [
+      "Explore our courses",
+      "Hire a classroom"
+    ],
     "hero_alt": "Round table with four chairs in the small classroom at Centro de Estudios Campoamor",
     "hero_caption": "Small classroom · CEC Campoamor",
     "areas": "Find your space at CEC",
     "cards": [
-      ["Languages", "Language training with Speakyu. Spanish classes are available now. English classes are coming soon.", "Explore Speakyu", "Portrait beside the Centro de Estudios Campoamor logo"],
-      ["Academic support", "A space to build on what you know, improve your results and develop study skills.", "Coming soon", "Overhead view of students working at a shared table"],
-      ["Classroom hire", "Equipped spaces for teachers, trainers and education professionals.", "Check availability", "Small-group table in the small classroom at CEC"]
+      [
+        "Languages",
+        "Language training with Speakyu. Spanish classes are available now. English classes are coming soon.",
+        "Explore Speakyu",
+        "Portrait beside the Centro de Estudios Campoamor logo"
+      ],
+      [
+        "Academic support",
+        "A space to build on what you know, improve your results and develop study skills.",
+        "Coming soon",
+        "Overhead view of students working at a shared table"
+      ],
+      [
+        "Classroom hire",
+        "Equipped spaces for teachers, trainers and education professionals.",
+        "Check availability",
+        "Small-group table in the small classroom at CEC"
+      ]
     ],
     "spaces_intro": "Two equipped classrooms for lessons, small-group work and workshops.",
     "rooms": [
-      ["Small classroom", "Up to 4 people", "A classroom for private lessons, tutoring and small-group sessions.", ["Magnetic whiteboard", "Coffee machine", "Integrated fridge", "Tap", "Acoustic panels"]],
-      ["Large classroom", "Main table with 8 chairs", "A classroom for training and workshops, with an interactive display and a separate work table.", ["Interactive display", "Separate work table", "Acoustic panels"]]
+      [
+        "Small classroom",
+        "Up to 4 people",
+        "A classroom for private lessons, tutoring and small-group sessions.",
+        [
+          "Magnetic whiteboard",
+          "Coffee machine",
+          "Integrated fridge",
+          "Tap",
+          "Acoustic panels"
+        ]
+      ],
+      [
+        "Large classroom",
+        "Main table with 8 chairs",
+        "A classroom for training and workshops, with an interactive display and a separate work table.",
+        [
+          "Interactive display",
+          "Separate work table",
+          "Acoustic panels"
+        ]
+      ]
     ],
-    "small_alts": ["Small classroom with a round table and magnetic whiteboard", "Small classroom as seen from the doorway", "Magnetic whiteboard and table in the small classroom", "Coffee machine, sink and integrated fridge", "Small classroom and coffee area"],
+    "small_alts": [
+      "Small classroom with a round table and magnetic whiteboard",
+      "Small classroom as seen from the doorway",
+      "Magnetic whiteboard and table in the small classroom",
+      "Coffee machine, sink and integrated fridge",
+      "Small classroom and coffee area"
+    ],
     "large_alts": [],
     "missing_images": "Photos of the large classroom coming soon",
-    "gallery": ["View photos", "Close gallery", "Previous photo", "Next photo", "of"],
+    "gallery": [
+      "View photos",
+      "Close gallery",
+      "Previous photo",
+      "Next photo",
+      "of"
+    ],
     "info": "Ask about this classroom",
     "cowork_title": "Coworking for educators in Campoamor",
     "cowork_intro": "Run your sessions in an equipped, flexible space. Tell us what you’re planning and when, and we’ll help you choose a classroom.",
-    "audience": ["Private tutors", "Language teachers", "Trainers", "Education professionals", "Workshop organisers"],
+    "audience": [
+      "Private tutors",
+      "Language teachers",
+      "Trainers",
+      "Education professionals",
+      "Workshop organisers"
+    ],
     "about_title": "Centro de Estudios Campoamor",
     "about_copy": "CEC gives students and educators a place to learn and teach. Speakyu runs the language training and currently offers Spanish classes.",
     "visit": "How to find us",
@@ -86,11 +247,924 @@
     "contact_copy": "To check classroom availability, tell us the date, approximate times and number of attendees.",
     "whatsapp": "Message us on WhatsApp",
     "whatsapp_text": "Hello, I’d like to find out more about CEC Campoamor.",
-    "form": ["Name", "Email address", "Phone (optional)", "Reason for contacting us", "Your message", "I have read and accept the", "privacy policy", "for the processing of my data.", "Send enquiry"],
-    "topics": ["General information", "Language training", "Classroom hire", "Small classroom", "Large classroom"],
-    "legal": ["Legal notice", "Privacy", "Cookies", "Cookie settings", "Virtual campus"],
-    "cookie": ["Cookie settings", "We use Google Analytics cookies if you accept them.", "Accept", "Reject"],
+    "form": [
+      "Name",
+      "Email address",
+      "Phone (optional)",
+      "Reason for contacting us",
+      "Your message",
+      "I have read and accept the",
+      "privacy policy",
+      "for the processing of my data.",
+      "Send enquiry"
+    ],
+    "topics": [
+      "General information",
+      "Language training",
+      "Classroom hire",
+      "Small classroom",
+      "Large classroom"
+    ],
+    "legal": [
+      "Legal notice",
+      "Privacy",
+      "Cookies",
+      "Cookie settings",
+      "Virtual campus"
+    ],
+    "cookie": [
+      "Cookie settings",
+      "We use Google Analytics cookies if you accept them.",
+      "Accept",
+      "Reject"
+    ],
     "preview_result": "Test completed. Your enquiry was not sent.",
-    "thanks": ["Thank you for your enquiry", "We’ve received your details through the form.", "Back to the home page"]
+    "thanks": [
+      "Thank you for your enquiry",
+      "We’ve received your details through the form.",
+      "Back to the home page"
+    ],
+    "controls": [
+      "Back to top",
+      "Need help?",
+      "Top"
+    ],
+    "founder": "María · Spanish teacher and CEC co-founder"
+  },
+  "fr": {
+    "title": "Centre d’études et location de salles à Alicante | CEC",
+    "description": "À Campoamor, Alicante, découvrez les salles équipées de CEC pour les formateurs et les cours d’espagnol avec Speakyu.",
+    "skip": "Aller au contenu",
+    "menu": "Menu",
+    "language": "Langue",
+    "nav": [
+      "Cours",
+      "Nos salles",
+      "Location de salles",
+      "À propos de CEC",
+      "Contact"
+    ],
+    "hero": "Un espace pour apprendre, enseigner et grandir.",
+    "intro": "Un centre qui réunit élèves, enseignants et professionnels de la formation dans un cadre moderne et accueillant.",
+    "hero_actions": [
+      "Découvrir nos cours",
+      "Louer une salle"
+    ],
+    "hero_alt": "Table ronde et quatre chaises dans la petite salle de CEC Campoamor",
+    "hero_caption": "Petite salle · CEC Campoamor",
+    "areas": "Trouvez votre place à CEC",
+    "spaces_intro": "Deux salles équipées pour les cours, le travail en petits groupes et les ateliers.",
+    "small_alts": [
+      "Petite salle avec table ronde et tableau magnétique",
+      "Petite salle vue depuis l’entrée",
+      "Tableau magnétique et table de la petite salle",
+      "Cafetière, évier et réfrigérateur intégré",
+      "Petite salle et coin café"
+    ],
+    "missing_images": "Photos de la grande salle à venir",
+    "gallery": [
+      "Voir les photos",
+      "Fermer la galerie",
+      "Photo précédente",
+      "Photo suivante",
+      "sur"
+    ],
+    "info": "Se renseigner sur cette salle",
+    "cowork_title": "Coworking éducatif à Campoamor",
+    "cowork_intro": "Organisez vos séances dans un espace équipé et flexible. Présentez-nous votre projet et vos dates pour que nous puissions vous orienter.",
+    "audience": [
+      "Professeurs particuliers",
+      "Professeurs de langue",
+      "Formateurs",
+      "Professionnels de l’éducation",
+      "Organisateurs d’ateliers"
+    ],
+    "about_title": "Centro de Estudios Campoamor",
+    "about_copy": "CEC met ses salles et son infrastructure à la disposition des élèves et des professionnels de l’enseignement. Speakyu assure les cours de langue et propose actuellement des cours d’espagnol.",
+    "visit": "Comment venir",
+    "location": "Nous sommes à Campoamor, près de l’auditorium ADDA et des arènes, accessibles à pied depuis Carolinas, Altozano, San Blas, Mercado et le centre-ville.",
+    "map": "Ouvrir dans Google Maps",
+    "contact_title": "Parlons de votre projet",
+    "contact_copy": "Pour vérifier la disponibilité d’une salle, indiquez-nous la date, les horaires approximatifs et le nombre de participants.",
+    "whatsapp": "Écrivez-nous sur WhatsApp",
+    "whatsapp_text": "Bonjour, j’aimerais recevoir des informations sur CEC Campoamor.",
+    "form": [
+      "Nom",
+      "Adresse e-mail",
+      "Téléphone (facultatif)",
+      "Objet de la demande",
+      "Votre message",
+      "J’ai lu et j’accepte la",
+      "politique de confidentialité",
+      "pour le traitement de mes données.",
+      "Envoyer la demande"
+    ],
+    "topics": [
+      "Informations générales",
+      "Cours de langue",
+      "Location de salles",
+      "Petite salle",
+      "Grande salle"
+    ],
+    "legal": [
+      "Mentions légales",
+      "Confidentialité",
+      "Cookies",
+      "Paramétrer les cookies",
+      "Campus virtuel"
+    ],
+    "cookie": [
+      "Préférences de cookies",
+      "Nous utilisons les cookies de Google Analytics si vous les acceptez.",
+      "Accepter",
+      "Refuser"
+    ],
+    "preview_result": "Test terminé. Votre demande n’a pas été envoyée.",
+    "thanks": [
+      "Merci pour votre demande",
+      "Nous avons reçu les informations envoyées via le formulaire.",
+      "Retour à l’accueil"
+    ],
+    "controls": [
+      "Retour en haut",
+      "Besoin d’aide ?",
+      "En haut"
+    ],
+    "founder": "María · Professeure d’espagnol et cofondatrice de CEC",
+    "cards": [
+      [
+        "Langues",
+        "Les cours de langue sont assurés par Speakyu. Les cours d’espagnol sont ouverts. Les cours d’anglais arriveront prochainement.",
+        "Découvrir Speakyu",
+        "Portrait devant le logo de CEC"
+      ],
+      [
+        "Soutien scolaire",
+        "Un espace pour consolider ses connaissances, améliorer ses résultats et acquérir de bonnes méthodes de travail.",
+        "Prochainement",
+        "Vue de dessus d’étudiants à une table commune"
+      ],
+      [
+        "Location de salles",
+        "Des salles équipées pour les enseignants et les professionnels de la formation.",
+        "Vérifier la disponibilité",
+        "Table pour petit groupe dans une salle de CEC"
+      ]
+    ],
+    "rooms": [
+      [
+        "Petite salle",
+        "Jusqu’à 4 personnes",
+        "Une salle pour les cours particuliers, le tutorat et les séances en petit groupe.",
+        [
+          "Tableau magnétique",
+          "Cafetière",
+          "Réfrigérateur intégré",
+          "Robinet",
+          "Panneaux acoustiques"
+        ]
+      ],
+      [
+        "Grande salle",
+        "Table principale avec 8 chaises",
+        "Une salle pour les formations et les ateliers, avec écran interactif et table de travail séparée.",
+        [
+          "Écran interactif",
+          "Table de travail séparée",
+          "Panneaux acoustiques"
+        ]
+      ]
+    ],
+    "large_alts": []
+  },
+  "ru": {
+    "title": "Учебный центр и аренда аудиторий в Аликанте | CEC",
+    "description": "Учебный центр CEC в районе Кампоамор, Аликанте. Оборудованные аудитории для обучения и занятия испанским со Speakyu.",
+    "skip": "Перейти к содержанию",
+    "menu": "Меню",
+    "language": "Язык",
+    "nav": [
+      "Курсы",
+      "Наши аудитории",
+      "Аренда аудиторий",
+      "О центре CEC",
+      "Контакты"
+    ],
+    "hero": "Пространство, где можно учиться, преподавать и расти.",
+    "intro": "Учебный центр объединяет учащихся, преподавателей и специалистов в сфере образования в современной и комфортной обстановке.",
+    "hero_actions": [
+      "Посмотреть курсы",
+      "Арендовать аудиторию"
+    ],
+    "hero_alt": "Круглый стол с четырьмя стульями в малой аудитории CEC",
+    "hero_caption": "Малая аудитория · CEC Campoamor",
+    "areas": "Найдите своё место в CEC",
+    "spaces_intro": "Две оборудованные аудитории для занятий, работы в небольших группах и мастер-классов.",
+    "small_alts": [
+      "Малая аудитория с круглым столом и магнитной доской",
+      "Малая аудитория со стороны входа",
+      "Магнитная доска и стол в малой аудитории",
+      "Кофеварка, раковина и встроенный холодильник",
+      "Малая аудитория и кофейная зона"
+    ],
+    "missing_images": "Скоро появятся фотографии большой аудитории",
+    "gallery": [
+      "Посмотреть фото",
+      "Закрыть галерею",
+      "Предыдущее фото",
+      "Следующее фото",
+      "из"
+    ],
+    "info": "Узнать об аудитории",
+    "cowork_title": "Образовательный коворкинг в Кампоаморе",
+    "cowork_intro": "Проводите занятия в оборудованном пространстве. Расскажите нам о своих планах и датах, и мы поможем подобрать аудиторию.",
+    "audience": [
+      "Репетиторы",
+      "Преподаватели языков",
+      "Тренеры",
+      "Специалисты в сфере образования",
+      "Организаторы мастер-классов"
+    ],
+    "about_title": "Centro de Estudios Campoamor",
+    "about_copy": "CEC предоставляет учащимся и преподавателям пространство и оборудование. Языковые занятия проводит Speakyu. Сейчас доступен испанский.",
+    "visit": "Как добраться",
+    "location": "Мы находимся в Кампоаморе рядом с концертным залом ADDA и ареной для корриды. Можно дойти пешком из районов Каролинас, Альтосано, Сан-Блас, Меркадо и центра города.",
+    "map": "Открыть в Google Maps",
+    "contact_title": "Расскажите, что вам нужно",
+    "contact_copy": "Чтобы узнать о наличии свободной аудитории, укажите дату, примерное время и количество участников.",
+    "whatsapp": "Напишите нам в WhatsApp",
+    "whatsapp_text": "Здравствуйте! Хотелось бы узнать подробнее о CEC Campoamor.",
+    "form": [
+      "Имя",
+      "Электронная почта",
+      "Телефон (необязательно)",
+      "Тема обращения",
+      "Ваше сообщение",
+      "Я прочитал(а) и принимаю",
+      "политику конфиденциальности",
+      "в отношении обработки моих данных.",
+      "Отправить запрос"
+    ],
+    "topics": [
+      "Общая информация",
+      "Языковые занятия",
+      "Аренда аудиторий",
+      "Малая аудитория",
+      "Большая аудитория"
+    ],
+    "legal": [
+      "Правовая информация",
+      "Конфиденциальность",
+      "Файлы cookie",
+      "Настройки cookie",
+      "Виртуальный кампус"
+    ],
+    "cookie": [
+      "Настройки cookie",
+      "Мы используем файлы cookie Google Analytics с вашего согласия.",
+      "Принять",
+      "Отклонить"
+    ],
+    "preview_result": "Проверка завершена. Запрос не отправлен.",
+    "thanks": [
+      "Спасибо за обращение",
+      "Мы получили сведения, отправленные через форму.",
+      "На главную"
+    ],
+    "controls": [
+      "Вернуться в начало",
+      "Нужна помощь?",
+      "Вверх"
+    ],
+    "founder": "Мария · Преподаватель испанского и соучредитель CEC",
+    "cards": [
+      [
+        "Языки",
+        "Языковые занятия проводит Speakyu. Сейчас доступны занятия испанским. Английский появится позже.",
+        "Узнать о Speakyu",
+        "Портрет на фоне логотипа CEC"
+      ],
+      [
+        "Помощь в учёбе",
+        "Пространство для закрепления знаний, улучшения результатов и развития учебных навыков.",
+        "Скоро",
+        "Вид сверху на учащихся за общим столом"
+      ],
+      [
+        "Аренда аудиторий",
+        "Оборудованные помещения для преподавателей, тренеров и специалистов в сфере образования.",
+        "Узнать о наличии",
+        "Стол для небольшой группы в аудитории CEC"
+      ]
+    ],
+    "rooms": [
+      [
+        "Малая аудитория",
+        "До 4 человек",
+        "Аудитория для индивидуальных занятий, консультаций и работы в малых группах.",
+        [
+          "Магнитная доска",
+          "Кофеварка",
+          "Встроенный холодильник",
+          "Водопроводный кран",
+          "Акустические панели"
+        ]
+      ],
+      [
+        "Большая аудитория",
+        "Основной стол с 8 стульями",
+        "Помещение для занятий и мастер-классов с интерактивным экраном и дополнительным рабочим столом.",
+        [
+          "Интерактивный экран",
+          "Дополнительный рабочий стол",
+          "Акустические панели"
+        ]
+      ]
+    ],
+    "large_alts": []
+  },
+  "uk": {
+    "title": "Навчальний центр і оренда аудиторій в Аліканте | CEC",
+    "description": "Навчальний центр CEC у районі Кампоамор, Аліканте. Обладнані аудиторії для навчання та заняття з іспанської зі Speakyu.",
+    "skip": "Перейти до вмісту",
+    "menu": "Меню",
+    "language": "Мова",
+    "nav": [
+      "Курси",
+      "Наші аудиторії",
+      "Оренда аудиторій",
+      "Про CEC",
+      "Контакти"
+    ],
+    "hero": "Простір, де можна навчатися, викладати й зростати.",
+    "intro": "Навчальний центр об’єднує учнів, викладачів і фахівців освіти в сучасному та привітному середовищі.",
+    "hero_actions": [
+      "Переглянути курси",
+      "Орендувати аудиторію"
+    ],
+    "hero_alt": "Круглий стіл і чотири стільці в малій аудиторії CEC",
+    "hero_caption": "Мала аудиторія · CEC Campoamor",
+    "areas": "Знайдіть свій простір у CEC",
+    "spaces_intro": "Дві обладнані аудиторії для занять, роботи в невеликих групах і майстер-класів.",
+    "small_alts": [
+      "Мала аудиторія з круглим столом і магнітною дошкою",
+      "Мала аудиторія від входу",
+      "Магнітна дошка й стіл у малій аудиторії",
+      "Кавоварка, мийка й вбудований холодильник",
+      "Мала аудиторія та куточок для кави"
+    ],
+    "missing_images": "Фотографії великої аудиторії з’являться незабаром",
+    "gallery": [
+      "Переглянути фото",
+      "Закрити галерею",
+      "Попереднє фото",
+      "Наступне фото",
+      "з"
+    ],
+    "info": "Дізнатися про аудиторію",
+    "cowork_title": "Освітній коворкінг у Кампоаморі",
+    "cowork_intro": "Проводьте заняття в обладнаному просторі. Розкажіть про свої плани й дати, і ми допоможемо підібрати аудиторію.",
+    "audience": [
+      "Репетитори",
+      "Викладачі мов",
+      "Тренери",
+      "Фахівці освіти",
+      "Організатори майстер-класів"
+    ],
+    "about_title": "Centro de Estudios Campoamor",
+    "about_copy": "CEC надає учням і викладачам простір та обладнання. Мовні заняття проводить Speakyu. Зараз доступні заняття з іспанської.",
+    "visit": "Як дістатися",
+    "location": "Ми в Кампоаморі, біля концертного залу ADDA та арени для кориди. Пішки можна дістатися з Каролінас, Альтосано, Сан-Блас, Меркадо та центру міста.",
+    "map": "Відкрити в Google Maps",
+    "contact_title": "Розкажіть, що вам потрібно",
+    "contact_copy": "Щоб дізнатися про вільну аудиторію, вкажіть дату, приблизний час і кількість учасників.",
+    "whatsapp": "Напишіть нам у WhatsApp",
+    "whatsapp_text": "Вітаю! Хотілося б дізнатися більше про CEC Campoamor.",
+    "form": [
+      "Ім’я",
+      "Електронна пошта",
+      "Телефон (необов’язково)",
+      "Тема звернення",
+      "Ваше повідомлення",
+      "Я прочитав(-ла) і приймаю",
+      "політику конфіденційності",
+      "щодо обробки моїх даних.",
+      "Надіслати запит"
+    ],
+    "topics": [
+      "Загальна інформація",
+      "Мовні заняття",
+      "Оренда аудиторій",
+      "Мала аудиторія",
+      "Велика аудиторія"
+    ],
+    "legal": [
+      "Правова інформація",
+      "Конфіденційність",
+      "Файли cookie",
+      "Налаштування cookie",
+      "Віртуальний кампус"
+    ],
+    "cookie": [
+      "Налаштування cookie",
+      "Ми використовуємо файли cookie Google Analytics за вашою згодою.",
+      "Прийняти",
+      "Відхилити"
+    ],
+    "preview_result": "Перевірку завершено. Запит не надіслано.",
+    "thanks": [
+      "Дякуємо за звернення",
+      "Ми отримали дані, надіслані через форму.",
+      "На головну"
+    ],
+    "controls": [
+      "Повернутися на початок",
+      "Потрібна допомога?",
+      "Угору"
+    ],
+    "founder": "Марія · Викладачка іспанської та співзасновниця CEC",
+    "cards": [
+      [
+        "Мови",
+        "Мовні заняття проводить Speakyu. Зараз доступні заняття з іспанської. Англійська з’явиться згодом.",
+        "Дізнатися про Speakyu",
+        "Портрет біля логотипа CEC"
+      ],
+      [
+        "Підтримка в навчанні",
+        "Простір для закріплення знань, покращення результатів і розвитку навчальних навичок.",
+        "Незабаром",
+        "Вигляд згори на учнів за спільним столом"
+      ],
+      [
+        "Оренда аудиторій",
+        "Обладнані приміщення для викладачів, тренерів і фахівців освіти.",
+        "Дізнатися про наявність",
+        "Стіл для малої групи в аудиторії CEC"
+      ]
+    ],
+    "rooms": [
+      [
+        "Мала аудиторія",
+        "До 4 осіб",
+        "Аудиторія для індивідуальних занять, консультацій і роботи в малих групах.",
+        [
+          "Магнітна дошка",
+          "Кавоварка",
+          "Вбудований холодильник",
+          "Кран",
+          "Акустичні панелі"
+        ]
+      ],
+      [
+        "Велика аудиторія",
+        "Основний стіл із 8 стільцями",
+        "Приміщення для занять і майстер-класів з інтерактивним екраном і допоміжним столом.",
+        [
+          "Інтерактивний екран",
+          "Допоміжний робочий стіл",
+          "Акустичні панелі"
+        ]
+      ]
+    ],
+    "large_alts": []
+  },
+  "zh-CN": {
+    "title": "阿利坎特学习中心与教室租赁 | CEC",
+    "description": "CEC 位于阿利坎特坎波阿莫尔区，提供设备齐全的培训教室与教育共享空间。西班牙语课程由 Speakyu 提供。",
+    "skip": "跳到主要内容",
+    "menu": "菜单",
+    "language": "语言",
+    "nav": [
+      "课程",
+      "我们的教室",
+      "教室租赁",
+      "关于 CEC",
+      "联系方式"
+    ],
+    "hero": "一个学习、教学与成长的空间。",
+    "intro": "我们为学员、教师和教育从业者提供一个现代、舒适的学习与交流场所。",
+    "hero_actions": [
+      "了解课程",
+      "租用教室"
+    ],
+    "hero_alt": "CEC 小教室内的圆桌和四把椅子",
+    "hero_caption": "小教室 · CEC Campoamor",
+    "areas": "在 CEC 找到适合你的空间",
+    "spaces_intro": "两间设备齐全的教室，可用于授课、小组学习和工作坊。",
+    "small_alts": [
+      "配有圆桌和磁性白板的小教室",
+      "从门口看到的小教室",
+      "小教室里的磁性白板和桌子",
+      "咖啡机、水槽和嵌入式冰箱",
+      "小教室及咖啡区"
+    ],
+    "missing_images": "大教室照片即将上线",
+    "gallery": [
+      "查看照片",
+      "关闭相册",
+      "上一张",
+      "下一张",
+      "/"
+    ],
+    "info": "咨询此教室",
+    "cowork_title": "坎波阿莫尔教育共享空间",
+    "cowork_intro": "在设备齐全、灵活的场地开展教学。告诉我们活动内容与日期，我们会帮你选择合适的教室。",
+    "audience": [
+      "私人教师",
+      "语言教师",
+      "培训师",
+      "教育从业者",
+      "工作坊组织者"
+    ],
+    "about_title": "Centro de Estudios Campoamor",
+    "about_copy": "CEC 为学员和教育从业者提供教室与设备。语言教学由 Speakyu 负责，目前开设西班牙语课程。",
+    "visit": "如何到达",
+    "location": "我们位于坎波阿莫尔区，靠近 ADDA 音乐厅和斗牛场。从 Carolinas、Altozano、San Blas、Mercado 或市中心均可步行抵达。",
+    "map": "在 Google 地图中打开",
+    "contact_title": "告诉我们你的需求",
+    "contact_copy": "查询教室是否可用时，请注明日期、大致时间及参加人数。",
+    "whatsapp": "通过 WhatsApp 联系我们",
+    "whatsapp_text": "您好，我想了解更多关于 CEC Campoamor 的信息。",
+    "form": [
+      "姓名",
+      "电子邮箱",
+      "电话号码（选填）",
+      "咨询主题",
+      "留言",
+      "我已阅读并同意",
+      "隐私政策",
+      "中关于处理个人数据的条款。",
+      "发送咨询"
+    ],
+    "topics": [
+      "一般咨询",
+      "语言课程",
+      "教室租赁",
+      "小教室",
+      "大教室"
+    ],
+    "legal": [
+      "法律声明",
+      "隐私政策",
+      "Cookie 政策",
+      "Cookie 设置",
+      "在线学习平台"
+    ],
+    "cookie": [
+      "Cookie 设置",
+      "获得同意后，我们会使用 Google Analytics 的 Cookie。",
+      "接受",
+      "拒绝"
+    ],
+    "preview_result": "表单测试完成，咨询内容未发送。",
+    "thanks": [
+      "感谢你的咨询",
+      "我们已收到通过表单提交的信息。",
+      "返回首页"
+    ],
+    "controls": [
+      "返回顶部",
+      "需要帮助吗？",
+      "顶部"
+    ],
+    "founder": "María · 西班牙语教师、CEC 联合创始人",
+    "cards": [
+      [
+        "语言课程",
+        "语言教学由 Speakyu 负责。目前提供西班牙语课程，英语课程即将推出。",
+        "了解 Speakyu",
+        "CEC 标志旁的人物肖像"
+      ],
+      [
+        "学业辅导",
+        "帮助学员巩固知识、提升学习成绩、掌握学习方法。",
+        "即将推出",
+        "从上方拍摄的共用学习桌和围坐的学员"
+      ],
+      [
+        "教室租赁",
+        "为教师、培训师及教育从业者提供设备齐全的教室。",
+        "查询可用时段",
+        "CEC 小教室内供小组使用的桌子"
+      ]
+    ],
+    "rooms": [
+      [
+        "小教室",
+        "最多 4 人",
+        "适合一对一教学、辅导和小组课程。",
+        [
+          "磁性白板",
+          "咖啡机",
+          "嵌入式冰箱",
+          "水龙头",
+          "吸音板"
+        ]
+      ],
+      [
+        "大教室",
+        "主桌配有 8 把椅子",
+        "适合培训和工作坊，配备互动屏幕和辅助工作桌。",
+        [
+          "互动屏幕",
+          "辅助工作桌",
+          "吸音板"
+        ]
+      ]
+    ],
+    "large_alts": []
+  },
+  "ar": {
+    "title": "مركز دراسي وتأجير قاعات في أليكانتي | CEC",
+    "description": "مركز CEC في حي كامبوأمور بأليكانتي. قاعات مجهزة للتدريب ومساحة عمل تعليمية مشتركة ودروس إسبانية مع Speakyu.",
+    "skip": "انتقل إلى المحتوى",
+    "menu": "القائمة",
+    "language": "اللغة",
+    "nav": [
+      "الدورات",
+      "قاعاتنا",
+      "تأجير القاعات",
+      "عن CEC",
+      "اتصل بنا"
+    ],
+    "hero": "مساحة للتعلم والتعليم والنمو.",
+    "intro": "مركز تعليمي يجمع الطلاب والمعلمين والعاملين في التعليم في بيئة حديثة ومريحة تساعد على التعلم.",
+    "hero_actions": [
+      "تعرّف على الدورات",
+      "استأجر قاعة"
+    ],
+    "hero_alt": "طاولة مستديرة وأربعة كراسٍ في القاعة الصغيرة بمركز CEC",
+    "hero_caption": "القاعة الصغيرة · CEC Campoamor",
+    "areas": "اعثر على المساحة المناسبة لك في CEC",
+    "spaces_intro": "قاعتان مجهزتان للدروس والعمل في مجموعات صغيرة وورش التدريب.",
+    "small_alts": [
+      "القاعة الصغيرة مع طاولة مستديرة ولوح مغناطيسي",
+      "القاعة الصغيرة من عند المدخل",
+      "لوح مغناطيسي وطاولة في القاعة الصغيرة",
+      "آلة قهوة وحوض وثلاجة مدمجة",
+      "القاعة الصغيرة وركن القهوة"
+    ],
+    "missing_images": "صور القاعة الكبيرة متاحة قريبًا",
+    "gallery": [
+      "عرض الصور",
+      "إغلاق المعرض",
+      "الصورة السابقة",
+      "الصورة التالية",
+      "من"
+    ],
+    "info": "استفسر عن هذه القاعة",
+    "cowork_title": "مساحة عمل تعليمية مشتركة في كامبوأمور",
+    "cowork_intro": "نظّم جلساتك في مساحة مجهزة ومرنة. أخبرنا بما تخطط له ومواعيده لنساعدك في اختيار القاعة المناسبة.",
+    "audience": [
+      "مدرسون خصوصيون",
+      "معلمو اللغات",
+      "مدربون",
+      "متخصصون في التعليم",
+      "منظمو ورش العمل"
+    ],
+    "about_title": "Centro de Estudios Campoamor",
+    "about_copy": "يوفر CEC القاعات والتجهيزات للطلاب والعاملين في التعليم. تتولى Speakyu تدريس اللغات وتقدم حاليًا دروسًا في الإسبانية.",
+    "visit": "كيفية الوصول",
+    "location": "نحن في حي كامبوأمور بالقرب من قاعة ADDA وحلبة مصارعة الثيران. يمكن الوصول مشيًا من كاروليناس وألتوثانو وسان بلاس وميركادو ووسط المدينة.",
+    "map": "افتح في خرائط Google",
+    "contact_title": "أخبرنا بما تحتاج إليه",
+    "contact_copy": "للاستفسار عن توافر إحدى القاعات، اذكر التاريخ والوقت التقريبي وعدد المشاركين.",
+    "whatsapp": "راسلنا عبر واتساب",
+    "whatsapp_text": "مرحبًا، أود معرفة المزيد عن CEC Campoamor.",
+    "form": [
+      "الاسم",
+      "البريد الإلكتروني",
+      "الهاتف (اختياري)",
+      "موضوع الاستفسار",
+      "رسالتك",
+      "قرأت وأوافق على",
+      "سياسة الخصوصية",
+      "لمعالجة بياناتي.",
+      "إرسال الاستفسار"
+    ],
+    "topics": [
+      "معلومات عامة",
+      "دروس اللغات",
+      "تأجير القاعات",
+      "القاعة الصغيرة",
+      "القاعة الكبيرة"
+    ],
+    "legal": [
+      "إشعار قانوني",
+      "الخصوصية",
+      "ملفات تعريف الارتباط",
+      "إعدادات ملفات تعريف الارتباط",
+      "الحرم الافتراضي"
+    ],
+    "cookie": [
+      "إعدادات ملفات تعريف الارتباط",
+      "نستخدم ملفات تعريف ارتباط Google Analytics إذا وافقت عليها.",
+      "قبول",
+      "رفض"
+    ],
+    "preview_result": "اكتمل الاختبار. لم يُرسل الاستفسار.",
+    "thanks": [
+      "شكرًا على استفسارك",
+      "تلقّينا المعلومات المرسلة عبر النموذج.",
+      "العودة إلى الرئيسية"
+    ],
+    "controls": [
+      "العودة إلى الأعلى",
+      "هل تحتاج إلى مساعدة؟",
+      "أعلى"
+    ],
+    "founder": "ماريا · معلمة اللغة الإسبانية وشريكة في تأسيس CEC",
+    "cards": [
+      [
+        "اللغات",
+        "تتولى Speakyu تدريس اللغات. دروس الإسبانية متاحة الآن، وستُقدّم دروس الإنجليزية قريبًا.",
+        "تعرّف على Speakyu",
+        "صورة شخصية بجوار شعار مركز CEC"
+      ],
+      [
+        "الدعم الدراسي",
+        "مساحة لترسيخ المعارف وتحسين الأداء وتنمية مهارات الدراسة.",
+        "قريبًا",
+        "طلاب يعملون حول طاولة مشتركة في صورة من الأعلى"
+      ],
+      [
+        "تأجير القاعات",
+        "قاعات مجهزة للمعلمين والمدربين والعاملين في مجال التعليم.",
+        "استفسر عن التوافر",
+        "طاولة للمجموعات الصغيرة في قاعة CEC"
+      ]
+    ],
+    "rooms": [
+      [
+        "القاعة الصغيرة",
+        "تتسع لأربعة أشخاص",
+        "قاعة للدروس الفردية والإرشاد الدراسي والعمل في مجموعات صغيرة.",
+        [
+          "لوح مغناطيسي",
+          "آلة قهوة",
+          "ثلاجة مدمجة",
+          "صنبور",
+          "ألواح صوتية"
+        ]
+      ],
+      [
+        "القاعة الكبيرة",
+        "طاولة رئيسية مع ثمانية كراسٍ",
+        "قاعة للتدريب وورش العمل مزودة بشاشة تفاعلية وطاولة عمل إضافية.",
+        [
+          "شاشة تفاعلية",
+          "طاولة عمل إضافية",
+          "ألواح صوتية"
+        ]
+      ]
+    ],
+    "large_alts": []
+  },
+  "hi": {
+    "title": "अलिकांते में अध्ययन केंद्र और कक्षा किराया | CEC",
+    "description": "अलिकांते के काम्पोआमोर में CEC की प्रशिक्षण कक्षाएँ और शिक्षा से जुड़े पेशेवरों के लिए साझा कार्यस्थल। स्पेनिश की कक्षाएँ Speakyu के साथ।",
+    "skip": "मुख्य सामग्री पर जाएँ",
+    "menu": "मेनू",
+    "language": "भाषा",
+    "nav": [
+      "पाठ्यक्रम",
+      "हमारी कक्षाएँ",
+      "कक्षा किराए पर लें",
+      "CEC के बारे में",
+      "संपर्क"
+    ],
+    "hero": "सीखने, सिखाने और आगे बढ़ने की जगह।",
+    "intro": "एक आधुनिक और सहज शिक्षा केंद्र, जहाँ विद्यार्थी, शिक्षक और शिक्षा क्षेत्र के पेशेवर साथ आते हैं।",
+    "hero_actions": [
+      "पाठ्यक्रम देखें",
+      "कक्षा किराए पर लें"
+    ],
+    "hero_alt": "CEC की छोटी कक्षा में गोल मेज़ और चार कुर्सियाँ",
+    "hero_caption": "छोटी कक्षा · CEC Campoamor",
+    "areas": "CEC में अपने लिए जगह ढूँढें",
+    "spaces_intro": "पढ़ाने, छोटे समूहों में काम करने और कार्यशालाओं के लिए दो सुविधायुक्त कक्षाएँ।",
+    "small_alts": [
+      "गोल मेज़ और चुंबकीय व्हाइटबोर्ड वाली छोटी कक्षा",
+      "प्रवेश द्वार से दिखती छोटी कक्षा",
+      "छोटी कक्षा में चुंबकीय व्हाइटबोर्ड और मेज़",
+      "कॉफ़ी मशीन, सिंक और अंदर लगा फ़्रिज",
+      "छोटी कक्षा और कॉफ़ी का कोना"
+    ],
+    "missing_images": "बड़ी कक्षा की तस्वीरें जल्द उपलब्ध होंगी",
+    "gallery": [
+      "तस्वीरें देखें",
+      "गैलरी बंद करें",
+      "पिछली तस्वीर",
+      "अगली तस्वीर",
+      "/"
+    ],
+    "info": "इस कक्षा की जानकारी लें",
+    "cowork_title": "काम्पोआमोर में शिक्षा के लिए साझा कार्यस्थल",
+    "cowork_intro": "सुविधायुक्त और लचीली जगह में अपने सत्र आयोजित करें। अपनी योजना और तारीखें बताएँ, ताकि हम उपयुक्त कक्षा चुनने में मदद कर सकें।",
+    "audience": [
+      "निजी शिक्षक",
+      "भाषा शिक्षक",
+      "प्रशिक्षक",
+      "शिक्षा क्षेत्र के पेशेवर",
+      "कार्यशाला आयोजक"
+    ],
+    "about_title": "Centro de Estudios Campoamor",
+    "about_copy": "CEC विद्यार्थियों और शिक्षकों के लिए कक्षाएँ और ज़रूरी सुविधाएँ उपलब्ध कराता है। भाषा की कक्षाएँ Speakyu चलाता है और फ़िलहाल स्पेनिश सिखाता है।",
+    "visit": "कैसे पहुँचें",
+    "location": "हम काम्पोआमोर में ADDA कॉन्सर्ट हॉल और बुलरिंग के पास हैं। Carolinas, Altozano, San Blas, Mercado और शहर के केंद्र से यहाँ पैदल आ सकते हैं।",
+    "map": "Google Maps में खोलें",
+    "contact_title": "बताएँ आपको क्या चाहिए",
+    "contact_copy": "कक्षा की उपलब्धता जानने के लिए तारीख, अनुमानित समय और प्रतिभागियों की संख्या बताएँ।",
+    "whatsapp": "WhatsApp पर संदेश भेजें",
+    "whatsapp_text": "नमस्ते, मुझे CEC Campoamor के बारे में जानकारी चाहिए।",
+    "form": [
+      "नाम",
+      "ईमेल पता",
+      "फ़ोन (वैकल्पिक)",
+      "संपर्क का विषय",
+      "आपका संदेश",
+      "मैंने इसे पढ़ लिया है और अपनी जानकारी के इस्तेमाल के लिए",
+      "गोपनीयता नीति",
+      "से सहमत हूँ।",
+      "पूछताछ भेजें"
+    ],
+    "topics": [
+      "सामान्य जानकारी",
+      "भाषा की कक्षाएँ",
+      "कक्षा किराया",
+      "छोटी कक्षा",
+      "बड़ी कक्षा"
+    ],
+    "legal": [
+      "कानूनी सूचना",
+      "गोपनीयता",
+      "कुकीज़",
+      "कुकी सेटिंग",
+      "वर्चुअल कैंपस"
+    ],
+    "cookie": [
+      "कुकी सेटिंग",
+      "आपकी सहमति से ही हम Google Analytics की कुकीज़ का इस्तेमाल करते हैं।",
+      "स्वीकार करें",
+      "अस्वीकार करें"
+    ],
+    "preview_result": "परीक्षण पूरा हुआ। आपकी पूछताछ नहीं भेजी गई।",
+    "thanks": [
+      "पूछताछ के लिए धन्यवाद",
+      "हमें फ़ॉर्म के माध्यम से भेजी गई जानकारी मिल गई है।",
+      "मुख्य पृष्ठ पर लौटें"
+    ],
+    "controls": [
+      "ऊपर लौटें",
+      "मदद चाहिए?",
+      "ऊपर"
+    ],
+    "founder": "मारिया · स्पेनिश शिक्षिका और CEC की सह-संस्थापक",
+    "cards": [
+      [
+        "भाषाएँ",
+        "भाषा की कक्षाएँ Speakyu चलाता है। स्पेनिश की कक्षाएँ उपलब्ध हैं। अंग्रेज़ी की कक्षाएँ जल्द शुरू होंगी।",
+        "Speakyu के बारे में जानें",
+        "CEC के लोगो के पास ली गई तस्वीर"
+      ],
+      [
+        "पढ़ाई में सहायता",
+        "ज्ञान को मज़बूत करने, प्रदर्शन सुधारने और पढ़ाई के कौशल विकसित करने की जगह।",
+        "जल्द उपलब्ध",
+        "साझा मेज़ पर पढ़ते विद्यार्थियों का ऊपर से लिया गया दृश्य"
+      ],
+      [
+        "कक्षा किराए पर लें",
+        "शिक्षकों, प्रशिक्षकों और शिक्षा क्षेत्र के पेशेवरों के लिए सुविधायुक्त कक्षाएँ।",
+        "उपलब्धता पूछें",
+        "CEC की छोटी कक्षा में समूह के लिए मेज़"
+      ]
+    ],
+    "rooms": [
+      [
+        "छोटी कक्षा",
+        "चार लोगों तक",
+        "व्यक्तिगत कक्षाओं, ट्यूशन और छोटे समूहों के लिए उपयुक्त।",
+        [
+          "चुंबकीय व्हाइटबोर्ड",
+          "कॉफ़ी मशीन",
+          "अंदर लगा फ़्रिज",
+          "नल",
+          "ध्वनि नियंत्रण पैनल"
+        ]
+      ],
+      [
+        "बड़ी कक्षा",
+        "मुख्य मेज़ और आठ कुर्सियाँ",
+        "इंटरैक्टिव स्क्रीन और अलग कार्य-मेज़ वाली प्रशिक्षण और कार्यशाला की कक्षा।",
+        [
+          "इंटरैक्टिव स्क्रीन",
+          "अलग कार्य-मेज़",
+          "ध्वनि नियंत्रण पैनल"
+        ]
+      ]
+    ],
+    "large_alts": []
   }
 }

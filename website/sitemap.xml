@@ -1,16 +1,102 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<?xml version='1.0' encoding='utf-8'?>
+<urlset xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://cecalicante.es/</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://cecalicante.es/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://cecalicante.es/en/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://cecalicante.es/en/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cecalicante.es/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://cecalicante.es/en/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cecalicante.es/ru/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cecalicante.es/fr/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cecalicante.es/ar/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cecalicante.es/hi/" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://cecalicante.es/uk/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://cecalicante.es/zh-cn/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cecalicante.es/en/" />
   </url>
   <url>
     <loc>https://cecalicante.es/en/</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://cecalicante.es/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://cecalicante.es/en/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://cecalicante.es/en/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cecalicante.es/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://cecalicante.es/en/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cecalicante.es/ru/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cecalicante.es/fr/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cecalicante.es/ar/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cecalicante.es/hi/" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://cecalicante.es/uk/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://cecalicante.es/zh-cn/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cecalicante.es/en/" />
   </url>
-  <url><loc>https://cecalicante.es/comprar.html</loc></url>
+  <url>
+    <loc>https://cecalicante.es/ru/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cecalicante.es/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://cecalicante.es/en/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cecalicante.es/ru/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cecalicante.es/fr/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cecalicante.es/ar/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cecalicante.es/hi/" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://cecalicante.es/uk/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://cecalicante.es/zh-cn/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cecalicante.es/en/" />
+  </url>
+  <url>
+    <loc>https://cecalicante.es/fr/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cecalicante.es/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://cecalicante.es/en/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cecalicante.es/ru/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cecalicante.es/fr/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cecalicante.es/ar/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cecalicante.es/hi/" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://cecalicante.es/uk/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://cecalicante.es/zh-cn/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cecalicante.es/en/" />
+  </url>
+  <url>
+    <loc>https://cecalicante.es/ar/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cecalicante.es/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://cecalicante.es/en/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cecalicante.es/ru/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cecalicante.es/fr/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cecalicante.es/ar/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cecalicante.es/hi/" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://cecalicante.es/uk/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://cecalicante.es/zh-cn/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cecalicante.es/en/" />
+  </url>
+  <url>
+    <loc>https://cecalicante.es/hi/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cecalicante.es/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://cecalicante.es/en/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cecalicante.es/ru/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cecalicante.es/fr/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cecalicante.es/ar/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cecalicante.es/hi/" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://cecalicante.es/uk/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://cecalicante.es/zh-cn/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cecalicante.es/en/" />
+  </url>
+  <url>
+    <loc>https://cecalicante.es/uk/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cecalicante.es/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://cecalicante.es/en/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cecalicante.es/ru/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cecalicante.es/fr/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cecalicante.es/ar/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cecalicante.es/hi/" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://cecalicante.es/uk/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://cecalicante.es/zh-cn/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cecalicante.es/en/" />
+  </url>
+  <url>
+    <loc>https://cecalicante.es/zh-cn/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cecalicante.es/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://cecalicante.es/en/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cecalicante.es/ru/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cecalicante.es/fr/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cecalicante.es/ar/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://cecalicante.es/hi/" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://cecalicante.es/uk/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://cecalicante.es/zh-cn/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cecalicante.es/en/" />
+  </url>
+  <url>
+    <loc>https://cecalicante.es/comprar.html</loc>
+  </url>
 </urlset>

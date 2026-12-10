@@ -1,21 +1,34 @@
 (() => {
-  const preference = new URLSearchParams(location.search).get('lang');
+  const versions = new Map(
+    Array.from(document.querySelectorAll('link[rel=alternate][hreflang]'))
+      .filter(link => link.hreflang !== 'x-default')
+      .map(link => [link.hreflang.toLowerCase(), new URL(link.href).pathname])
+  );
+  const url = new URL(location.href);
+  const preference = url.searchParams.get('lang')?.toLowerCase();
   const key = 'cec-language';
-  const supported = lang => lang === 'es' || lang === 'en';
   let saved;
   try {
-    if (supported(preference)) localStorage.setItem(key, preference);
-    saved = localStorage.getItem(key);
+    if (versions.has(preference)) localStorage.setItem(key, url.searchParams.get('lang'));
+    saved = localStorage.getItem(key)?.toLowerCase();
   } catch {}
-  if (supported(preference)) {
-    const clean = new URL(location.href);
-    clean.searchParams.delete('lang');
-    try { history.replaceState(null, '', clean); } catch {}
+  if (versions.has(preference)) {
+    url.searchParams.delete('lang');
+    try { history.replaceState(null, '', url); } catch {}
     return;
   }
-  // An explicit deep link stays in the requested language.
   if (location.pathname !== '/' || location.hash) return;
-  const preferred = supported(saved) ? saved : (navigator.languages || [navigator.language])
-    .map(language => language?.toLowerCase().split('-')[0]).find(supported) || 'en';
-  if (preferred === 'en') location.replace('/en/' + location.search);
+
+  function match(language) {
+    const [base, ...qualifiers] = language.toLowerCase().split('-');
+    if (base === 'zh') {
+      return qualifiers.some(value => ['hant', 'tw', 'hk', 'mo'].includes(value)) ? undefined : 'zh-cn';
+    }
+    return base;
+  }
+
+  const preferred = versions.has(saved) ? saved : (navigator.languages || [navigator.language])
+    .filter(Boolean).map(match).find(language => versions.has(language)) || 'en';
+  const destination = versions.get(preferred);
+  if (destination && destination !== '/') location.replace(destination + location.search);
 })();
