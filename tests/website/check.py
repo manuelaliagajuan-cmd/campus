@@ -1,5 +1,6 @@
 """Check SEO markup and local resources used by the public CEC pages."""
 import json
+import sys
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -8,7 +9,10 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[2] / 'website'
 DOMAIN = 'https://cecalicante.es'
-VERSIONS = {'es': DOMAIN + '/', 'en': DOMAIN + '/en/', 'x-default': DOMAIN + '/en/'}
+sys.path.insert(0, str(ROOT / 'build'))
+from localize import LANGUAGES, route
+
+VERSIONS = {lang: DOMAIN + route(lang) for lang in LANGUAGES} | {'x-default': DOMAIN + '/en/'}
 
 
 class Page(HTMLParser):
@@ -37,9 +41,9 @@ class Page(HTMLParser):
         return [attrs for name, attrs in self.tags if name == tag]
 
 
-for page_path, lang, url in [('index.html', 'es', VERSIONS['es']),
-                             ('en/index.html', 'en', VERSIONS['en']),
-                             ('comprar.html', 'es', DOMAIN + '/comprar.html')]:
+pages = [(route(lang).lstrip('/') + 'index.html', lang, VERSIONS[lang]) for lang in LANGUAGES]
+pages.append(('comprar.html', 'es', DOMAIN + '/comprar.html'))
+for page_path, lang, url in pages:
     page = Page(ROOT / page_path)
     assert page.attrs('html')[0]['lang'] == lang
     assert len(page.attrs('h1')) == 1
@@ -50,9 +54,19 @@ for page_path, lang, url in [('index.html', 'es', VERSIONS['es']),
     if page_path != 'comprar.html':
         links = {a['hreflang']: a['href'] for a in page.attrs('link') if a.get('rel') == 'alternate'}
         assert links == VERSIONS
+        assert page.attrs('html')[0]['dir'] == LANGUAGES[lang][2]
+        anchors = page.attrs('a')
+        assert {a['data-language'] for a in anchors if 'data-language' in a} == set(LANGUAGES)
+        assert any(a.get('id') == 'btn-arriba' and a['href'] == '#top' for a in anchors)
+        assert any(a.get('id') == 'btn-whatsapp' and a['href'].startswith('https://wa.me/34966221516?') for a in anchors)
         assert 'EducationalOrganization' in page.schema[0]['@type']
         form = page.attrs('form')[0]
         assert form['method'] == 'post' and form['action'] == 'https://formsubmit.co/info@cecalicante.es'
+        confirm = '/gracias' if lang == 'es' else route(lang) + 'thanks/'
+        assert any(a.get('name') == '_next' and a['value'] == DOMAIN + confirm for a in page.attrs('input'))
+        if lang != 'es':
+            translated_confirmation = Page(ROOT / confirm.lstrip('/') / 'index.html')
+            assert translated_confirmation.attrs('html')[0]['lang'] == lang
         assert all('alt' in image for image in page.attrs('img'))
     for tag, attrs in page.tags:
         value = attrs.get('href', '') if tag == 'link' else attrs.get('src', attrs.get('data-src', ''))

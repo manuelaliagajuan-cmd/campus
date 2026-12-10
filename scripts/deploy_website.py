@@ -9,6 +9,7 @@ import re
 import secrets
 import socket
 import stat
+import sys
 import time
 import urllib.request
 from pathlib import Path
@@ -22,6 +23,11 @@ PRIVATE = '.cec-website-backups'
 MANIFEST = PRIVATE + '/managed.json'
 REMOTE = 'public'
 ROOT = Path('website')
+sys.path.insert(0, str(ROOT / 'build'))
+from localize import LANGUAGES, route
+
+LOCALE_DIRS = tuple(route(lang).strip('/') for lang in LANGUAGES if lang != 'es')
+PUBLIC_DIRS = ('cec-assets', *(part for directory in LOCALE_DIRS for part in (directory, directory + '/thanks')))
 PROTECTED_URLS = ('comprar.html', 'aviso-legal', 'privacidad', 'cookies', 'gracias')
 OVERWRITTEN = ('index.html', 'robots.txt', 'sitemap.xml')
 ORIGINAL = {
@@ -36,7 +42,8 @@ def digest(data):
 
 
 def release_files():
-    names = ['index.html', 'robots.txt', 'sitemap.xml', 'en/index.html', 'en/thanks/index.html']
+    names = ['index.html', 'robots.txt', 'sitemap.xml']
+    names += [f'{directory}/index.html' for directory in PUBLIC_DIRS[1:]]
     names += [p.as_posix() for p in (ROOT / 'cec-assets').iterdir()
               if p.suffix in {'.css', '.js', '.webp', '.svg', '.png', '.woff2', '.woff'}]
     names = [name.removeprefix('website/') for name in names]
@@ -104,7 +111,7 @@ class RemoteFiles:
 
 def publish(remote, release, files):
     remote.directory(REMOTE)
-    for name in ('cec-assets', 'en', 'en/thanks'):
+    for name in PUBLIC_DIRS:
         path = REMOTE + '/' + name
         if remote.mode(path) is not None:
             remote.directory(path)
@@ -137,7 +144,7 @@ def publish(remote, release, files):
     }, indent=2).encode(), 0o600)
     print(f'CEC_BACKUP={backup}', flush=True)
 
-    for name in ('cec-assets', 'en', 'en/thanks'):
+    for name in PUBLIC_DIRS:
         remote.directory(REMOTE + '/' + name, create=True)
     changed = []
     try:
