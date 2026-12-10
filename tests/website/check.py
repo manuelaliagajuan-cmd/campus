@@ -58,6 +58,10 @@ for page_path, lang, url in pages:
         links = {a['hreflang']: a['href'] for a in page.attrs('link') if a.get('rel') == 'alternate'}
         assert links == VERSIONS
         assert page.attrs('html')[0]['dir'] == LANGUAGES[lang][2]
+        maps = [frame for frame in page.attrs('iframe') if frame.get('class') == 'location-map']
+        assert len(maps) == 1
+        assert maps[0]['src'].startswith('https://www.google.com/maps/embed?pb=')
+        assert maps[0]['loading'] == 'lazy' and maps[0]['title']
         anchors = page.attrs('a')
         assert {a['data-language'] for a in anchors if 'data-language' in a} == set(LANGUAGES)
         assert any(a.get('id') == 'btn-arriba' and a['href'] == '#top' for a in anchors)
