@@ -20,7 +20,8 @@ CONTACT = 'info@cecalicante.es'
 PHONE = '+34966221516'
 ADDRESS = 'Calle Teniente Llorca, 4'
 MAP = 'https://www.google.com/maps/dir/?api=1&amp;destination=' + quote(ADDRESS + ', 03009 Alicante')
-VISUAL_VERSION = 'cec-45'
+LOGO_VERSION = 'cec-45'
+STYLE_VERSION = 'cec-45-fotos'
 ARROW = '<span aria-hidden="true">→</span>'
 VERSIONS = {lang: DOMAIN + route(lang) for lang in LANGUAGES} | {'x-default': DOMAIN + '/en/'}
 
@@ -51,7 +52,7 @@ def button(label, href, classes='button', attrs=''):
 
 def logo(white, path):
     file = 'logo-white.svg' if white else 'logo.svg'
-    return f'<a class="logo" href="{path}"><img src="{asset(file)}?v={VISUAL_VERSION}" width="936" height="254" alt="CEC · Centro de Estudios Campoamor"></a>'
+    return f'<a class="logo" href="{path}"><img src="{asset(file)}?v={LOGO_VERSION}" width="936" height="254" alt="CEC · Centro de Estudios Campoamor"></a>'
 
 
 def line_list(items, css=''):
@@ -236,7 +237,7 @@ def document(lang):
 {head(lang)}
 <link rel="icon" href="{asset('favicon.png')}">
 <script src="{asset('language.js')}"></script>
-<link rel="stylesheet" href="{asset('site.css')}?v={VISUAL_VERSION}">
+<link rel="stylesheet" href="{asset('site.css')}?v={STYLE_VERSION}">
 <script src="{asset('site.js')}" defer></script>
 </head><body id="top">{body(lang)}</body></html>'''
 
@@ -250,7 +251,7 @@ def build():
             continue
         (target / 'thanks').mkdir(exist_ok=True)
         title, description, back = TEXT[lang]['thanks']
-        (target / 'thanks/index.html').write_text(f'''<!doctype html><html lang="{lang}" dir="{LANGUAGES[lang][2]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,follow"><title>{title} · CEC</title><link rel="stylesheet" href="{asset('site.css')}?v={VISUAL_VERSION}"></head><body><main class="wrap section"><h1>{title}</h1><p>{description}</p><div class="actions">{button(back, route(lang))}</div></main></body></html>''')
+        (target / 'thanks/index.html').write_text(f'''<!doctype html><html lang="{lang}" dir="{LANGUAGES[lang][2]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,follow"><title>{title} · CEC</title><link rel="stylesheet" href="{asset('site.css')}?v={STYLE_VERSION}"></head><body><main class="wrap section"><h1>{title}</h1><p>{description}</p><div class="actions">{button(back, route(lang))}</div></main></body></html>''')
 
     xhtml = 'http://www.w3.org/1999/xhtml'
     ET.register_namespace('xhtml', xhtml)

@@ -60,7 +60,9 @@ button{border:0;background:none}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,34px)}
 .card{min-width:0;border-bottom:1px solid var(--line);display:flex;flex-direction:column}
 .image-frame{overflow:hidden;background:var(--wash)}
-.card .image-frame{aspect-ratio:1.86;border-radius:4px 4px 0 0}
+.card .image-frame,.room-primary{clip-path:polygon(0 0,calc(100% - 40px) 0,100% 40px,100% 100%,0 100%)}
+.card .image-frame{aspect-ratio:1.86}
+.room-primary:focus-visible{outline-offset:-4px}
 .image-frame img{height:100%;object-fit:cover;transition:transform .35s ease}
 .image-frame:hover img,.card:hover img{transform:scale(1.035)}
 .card .portrait{object-position:center 36%}
