@@ -28,9 +28,10 @@ from localize import LANGUAGES, route
 
 LOCALE_DIRS = tuple(route(lang).strip('/') for lang in LANGUAGES if lang != 'es')
 PUBLIC_DIRS = ('cec-assets', *(part for directory in LOCALE_DIRS for part in (directory, directory + '/thanks')))
-PROTECTED_URLS = ('comprar.html', 'aviso-legal', 'privacidad', 'cookies', 'gracias')
-OVERWRITTEN = ('index.html', 'robots.txt', 'sitemap.xml')
+PROTECTED_URLS = ('aviso-legal', 'privacidad', 'cookies', 'gracias')
+OVERWRITTEN = ('index.html', 'robots.txt', 'sitemap.xml', 'comprar.html')
 ORIGINAL = {
+    'comprar.html': '9fb6338e98570f7ce828593bb2d3d955c05343e19c27506182ad7dc6facd9514',
     'index.html': '7bd8cbb357761a45a7ec07d09bc54d18cc8a1e06876ecadcf31b1539d785db15',
     'robots.txt': 'd933231c9fc76efcc2a5dbf72b5dedf1ea3e0221d258a9d0be89cc0c6edf0e09',
     'sitemap.xml': '208ae4628be55fb860ff02c766899aadc0952a4c3ebce1a84624f45ed32c17ea',
@@ -42,7 +43,7 @@ def digest(data):
 
 
 def release_files():
-    names = ['index.html', 'robots.txt', 'sitemap.xml']
+    names = list(OVERWRITTEN)
     names += [f'{directory}/index.html' for directory in PUBLIC_DIRS[1:]]
     names += [p.as_posix() for p in (ROOT / 'cec-assets').iterdir()
               if p.suffix in {'.css', '.js', '.webp', '.svg', '.png', '.woff2', '.woff'}]
