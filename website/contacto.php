@@ -123,13 +123,18 @@ try {
         header('Retry-After: 600');
         cec_response(429);
     }
-    $accepted = mail(CEC_MAILBOX, 'Nueva consulta web | CEC Alicante', quoted_printable_encode($body), [
-        'From' => 'CEC Alicante <' . CEC_MAILBOX . '>',
-        'Reply-To' => $email,
-        'MIME-Version' => '1.0',
-        'Content-Type' => 'text/plain; charset=UTF-8',
-        'Content-Transfer-Encoding' => 'quoted-printable',
+    $headers = implode("\r\n", [
+        'From: ' . CEC_MAILBOX,
+        'Reply-To: ' . $email,
+        'MIME-Version: 1.0',
+        'Content-Type: text/plain; charset=UTF-8',
+        'Content-Transfer-Encoding: quoted-printable',
     ]);
+    $encoded = quoted_printable_encode($body);
+    $accepted = mail(CEC_MAILBOX, 'Nueva consulta web | CEC Alicante', $encoded, $headers, '-f' . CEC_MAILBOX);
+    if (!$accepted) {
+        $accepted = mail(CEC_MAILBOX, 'Nueva consulta web | CEC Alicante', $encoded, $headers);
+    }
 } catch (Throwable $error) {
     error_log('CEC contact form: ' . get_class($error) . ' while processing enquiry.');
     $accepted = false;
