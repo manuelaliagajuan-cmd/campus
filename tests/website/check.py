@@ -51,6 +51,9 @@ for page_path, lang, url in pages:
     meta = {a.get('name'): a.get('content') for a in page.attrs('meta')}
     assert meta.get('description') and meta.get('robots')
     assert page.schema
+    speaking_links = [a for a in page.attrs('a') if urlsplit(a.get('href', '')).hostname == 'speakyu.com']
+    assert speaking_links and all(a.get('target') == '_blank' and 'noopener' in a.get('rel', '').split()
+                                  for a in speaking_links)
     if page_path != 'comprar.html':
         links = {a['hreflang']: a['href'] for a in page.attrs('link') if a.get('rel') == 'alternate'}
         assert links == VERSIONS

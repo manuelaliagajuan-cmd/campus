@@ -20,6 +20,7 @@ CONTACT = 'info@cecalicante.es'
 PHONE = '+34966221516'
 ADDRESS = 'Calle Teniente Llorca, 4'
 MAP = 'https://www.google.com/maps/dir/?api=1&amp;destination=' + quote(ADDRESS + ', 03009 Alicante')
+VISUAL_VERSION = 'cec-45'
 ARROW = '<span aria-hidden="true">→</span>'
 VERSIONS = {lang: DOMAIN + route(lang) for lang in LANGUAGES} | {'x-default': DOMAIN + '/en/'}
 
@@ -50,7 +51,7 @@ def button(label, href, classes='button', attrs=''):
 
 def logo(white, path):
     file = 'logo-white.svg' if white else 'logo.svg'
-    return f'<a class="logo" href="{path}"><img src="{asset(file)}" alt="CEC · Centro de Estudios Campoamor"></a>'
+    return f'<a class="logo" href="{path}"><img src="{asset(file)}?v={VISUAL_VERSION}" width="936" height="254" alt="CEC · Centro de Estudios Campoamor"></a>'
 
 
 def line_list(items, css=''):
@@ -64,7 +65,7 @@ def card(t, idx):
     if image == 'hero':
         image = 'small'
     link = {
-        0: button(cta, 'https://speakyu.com', 'text-link'),
+        0: button(cta, 'https://speakyu.com', 'text-link', 'target="_blank" rel="noopener noreferrer"'),
         1: f'<span class="status">{escape(cta)}</span>',
         2: button(cta, '#contacto', 'text-link', 'data-topic="rental"')
     }[idx]
@@ -121,7 +122,7 @@ def body(lang):
     home = route(lang)
     nav = ''.join(f'<a href="#{section}">{label}</a>' for section, label in zip(SECTIONS, t['nav']))
     langs = ''.join(
-        f'''<a href="{route(locale)}?lang={locale}" data-language="{locale}" hreflang="{locale}" lang="{locale}" dir="auto"{' aria-current="page"' if lang == locale else ''}>{name}</a>'''
+        f'''<a href="{route(locale)}?lang={locale}" data-language="{locale}" hreflang="{locale}" lang="{locale}"{' aria-current="page"' if lang == locale else ''}><bdi>{name}</bdi></a>'''
         for locale, (name, _, _) in LANGUAGES.items()
     )
     wa = 'https://wa.me/' + PHONE[1:] + '?text=' + quote(t['whatsapp_text'])
@@ -146,7 +147,7 @@ def body(lang):
 <main id="main">
   <section class="hero">
     <div class="hero-copy"><p class="eyebrow">Campoamor · Alicante</p><h1 id="page-title" tabindex="-1">{t['hero']}</h1><p>{t['intro']}</p>
-      <div class="actions">{button(t['hero_actions'][0], '#cursos')}{button(t['hero_actions'][1], '#alquiler', 'button outline')}</div>
+      <div class="actions">{button(t['hero_actions'][0], '#cursos', 'button button-cut')}{button(t['hero_actions'][1], '#alquiler', 'button outline')}</div>
     </div>
     <figure class="hero-image">{photo('hero', t['hero_alt'], hero=True)}<figcaption>{t['hero_caption']}</figcaption></figure>
   </section>
@@ -158,9 +159,9 @@ def body(lang):
     <div class="section-head"><h2>{t['nav'][1]}</h2><p>{t['spaces_intro']}</p></div>
     {room(t, 0)}{room(t, 1)}
   </div></section>
-  <section class="dark section" id="alquiler"><span id="actividades"></span><div class="wrap cowork" data-reveal>
+  <section class="dark section band-cut" id="alquiler"><span id="actividades"></span><div class="wrap cowork" data-reveal>
     <div><p class="eyebrow">{t['nav'][2]}</p><h2>{t['cowork_title']}</h2><p>{t['cowork_intro']}</p>
-    <div class="actions">{button(t['cards'][2][2], '#contacto', 'button', 'data-topic="rental"')}</div></div>
+    <div class="actions">{button(t['cards'][2][2], '#contacto', 'button button-cut', 'data-topic="rental"')}</div></div>
     {line_list(t['audience'])}
   </div></section>
   <section class="section wrap about" id="nosotros" data-reveal>
@@ -235,7 +236,7 @@ def document(lang):
 {head(lang)}
 <link rel="icon" href="{asset('favicon.png')}">
 <script src="{asset('language.js')}"></script>
-<link rel="stylesheet" href="{asset('site.css')}">
+<link rel="stylesheet" href="{asset('site.css')}?v={VISUAL_VERSION}">
 <script src="{asset('site.js')}" defer></script>
 </head><body id="top">{body(lang)}</body></html>'''
 
@@ -249,7 +250,7 @@ def build():
             continue
         (target / 'thanks').mkdir(exist_ok=True)
         title, description, back = TEXT[lang]['thanks']
-        (target / 'thanks/index.html').write_text(f'''<!doctype html><html lang="{lang}" dir="{LANGUAGES[lang][2]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,follow"><title>{title} · CEC</title><link rel="stylesheet" href="{asset('site.css')}"></head><body><main class="wrap section"><h1>{title}</h1><p>{description}</p><div class="actions">{button(back, route(lang))}</div></main></body></html>''')
+        (target / 'thanks/index.html').write_text(f'''<!doctype html><html lang="{lang}" dir="{LANGUAGES[lang][2]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,follow"><title>{title} · CEC</title><link rel="stylesheet" href="{asset('site.css')}?v={VISUAL_VERSION}"></head><body><main class="wrap section"><h1>{title}</h1><p>{description}</p><div class="actions">{button(back, route(lang))}</div></main></body></html>''')
 
     xhtml = 'http://www.w3.org/1999/xhtml'
     ET.register_namespace('xhtml', xhtml)
