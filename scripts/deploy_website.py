@@ -28,9 +28,11 @@ from localize import LANGUAGES, route
 
 LOCALE_DIRS = tuple(route(lang).strip('/') for lang in LANGUAGES if lang != 'es')
 PUBLIC_DIRS = ('cec-assets', *(part for directory in LOCALE_DIRS for part in (directory, directory + '/thanks')))
-PROTECTED_URLS = ('aviso-legal', 'privacidad', 'cookies', 'gracias')
-OVERWRITTEN = ('index.html', 'robots.txt', 'sitemap.xml', 'comprar.html')
+PROTECTED_URLS = ('aviso-legal', 'cookies', 'gracias')
+CONTACT_ENDPOINT = 'contacto.php'
+OVERWRITTEN = ('index.html', 'robots.txt', 'sitemap.xml', 'comprar.html', 'privacidad.html')
 ORIGINAL = {
+    'privacidad.html': 'ae6fc68953417fe2f8a46471ee7e24b5f9852a3954493dffd34f46c749496a87',
     'comprar.html': '9fb6338e98570f7ce828593bb2d3d955c05343e19c27506182ad7dc6facd9514',
     'index.html': '7bd8cbb357761a45a7ec07d09bc54d18cc8a1e06876ecadcf31b1539d785db15',
     'robots.txt': 'd933231c9fc76efcc2a5dbf72b5dedf1ea3e0221d258a9d0be89cc0c6edf0e09',
@@ -43,22 +45,30 @@ def digest(data):
 
 
 def release_files():
-    names = list(OVERWRITTEN)
+    names = [CONTACT_ENDPOINT, *OVERWRITTEN]
     names += [f'{directory}/index.html' for directory in PUBLIC_DIRS[1:]]
     names += [p.as_posix() for p in (ROOT / 'cec-assets').iterdir()
               if p.suffix in {'.css', '.js', '.webp', '.svg', '.png', '.woff2', '.woff'}]
     names = [name.removeprefix('website/') for name in names]
     files = {name: (ROOT / name).read_bytes() for name in names}
-    return dict(sorted(files.items(), key=lambda entry: (entry[0] == 'index.html', entry[0])))
+    return dict(sorted(files.items(), key=lambda entry: (entry[0] != CONTACT_ENDPOINT, entry[0] == 'index.html', entry[0])))
 
 
-def fetch(path, release=''):
+def fetch(path, release='', status=200):
     url = f'{DOMAIN}/{path}' + (f'?cec-release={release}' if release else '')
     for attempt in range(3):
         try:
             request = urllib.request.Request(url, headers={'Cache-Control': 'no-cache'})
             with urllib.request.urlopen(request, timeout=18) as response:
+                if response.status != status:
+                    raise RuntimeError(f'Respuesta inesperada en {path}: {response.status}')
                 return response.read(4 * 1024 * 1024 + 1)
+        except urllib.error.HTTPError as error:
+            if error.code == status:
+                return error.read(4 * 1024 * 1024 + 1)
+            if attempt == 2:
+                raise
+            time.sleep(2)
         except OSError:
             if attempt == 2:
                 raise
@@ -158,9 +168,15 @@ def publish(remote, release, files):
             remote.write(path, data)
             changed.append(name)
         for name, expected in files.items():
+            if name == CONTACT_ENDPOINT:
+                if remote.read(REMOTE + '/' + name) != expected or fetch(name, release, status=405) != b'{"ok":false}':
+                    raise RuntimeError('El endpoint del formulario no está activo.')
+                continue
             public_path = '' if name == 'index.html' else name.removesuffix('index.html')
             if fetch(public_path, release) != expected:
                 raise RuntimeError(f'La respuesta pública difiere en {name}.')
+        if fetch('privacidad', release) != files['privacidad.html']:
+            raise RuntimeError('La versión pública de privacidad no coincide.')
         for path, checksum in protected.items():
             if digest(fetch(path, release)) != checksum:
                 raise RuntimeError(f'Cambió la ruta protegida {path}.')

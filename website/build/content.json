@@ -143,7 +143,12 @@
       "¿Necesitas ayuda?",
       "Arriba"
     ],
-    "founder": "María · Profesora de español y cofundadora de CEC"
+    "founder": "María · Profesora de español y cofundadora de CEC",
+    "form_status": [
+      "Enviando consulta…",
+      "No se ha podido confirmar el envío.",
+      "Escríbenos por correo"
+    ]
   },
   "en": {
     "title": "Education centre and classroom hire in Alicante | CEC",
@@ -289,7 +294,12 @@
       "Need help?",
       "Top"
     ],
-    "founder": "María · Spanish teacher and CEC co-founder"
+    "founder": "María · Spanish teacher and CEC co-founder",
+    "form_status": [
+      "Sending your enquiry…",
+      "We couldn’t confirm that your enquiry was sent.",
+      "Email us"
+    ]
   },
   "fr": {
     "title": "Centre d’études et location de salles à Alicante | CEC",
@@ -435,7 +445,12 @@
         ]
       ]
     ],
-    "large_alts": []
+    "large_alts": [],
+    "form_status": [
+      "Envoi de votre demande…",
+      "L’envoi de votre demande n’a pas pu être confirmé.",
+      "Écrivez-nous par e-mail"
+    ]
   },
   "ru": {
     "title": "Учебный центр и аренда аудиторий в Аликанте | CEC",
@@ -581,7 +596,12 @@
         ]
       ]
     ],
-    "large_alts": []
+    "large_alts": [],
+    "form_status": [
+      "Отправляем ваш запрос…",
+      "Не удалось подтвердить отправку запроса.",
+      "Напишите нам по почте"
+    ]
   },
   "uk": {
     "title": "Навчальний центр і оренда аудиторій в Аліканте | CEC",
@@ -727,7 +747,12 @@
         ]
       ]
     ],
-    "large_alts": []
+    "large_alts": [],
+    "form_status": [
+      "Надсилаємо ваш запит…",
+      "Не вдалося підтвердити надсилання запиту.",
+      "Напишіть нам електронною поштою"
+    ]
   },
   "zh-CN": {
     "title": "阿利坎特学习中心与教室租赁 | CEC",
@@ -873,7 +898,12 @@
         ]
       ]
     ],
-    "large_alts": []
+    "large_alts": [],
+    "form_status": [
+      "正在发送咨询…",
+      "暂时无法确认咨询是否已发送。",
+      "给我们发邮件"
+    ]
   },
   "ar": {
     "title": "مركز دراسي وتأجير قاعات في أليكانتي | CEC",
@@ -1019,7 +1049,12 @@
         ]
       ]
     ],
-    "large_alts": []
+    "large_alts": [],
+    "form_status": [
+      "جارٍ إرسال استفسارك…",
+      "تعذّر تأكيد إرسال استفسارك.",
+      "راسلنا بالبريد الإلكتروني"
+    ]
   },
   "hi": {
     "title": "अलिकांते में अध्ययन केंद्र और कक्षा किराया | CEC",
@@ -1165,6 +1200,11 @@
         ]
       ]
     ],
-    "large_alts": []
+    "large_alts": [],
+    "form_status": [
+      "आपकी पूछताछ भेजी जा रही है…",
+      "पूछताछ भेजे जाने की पुष्टि नहीं हो सकी।",
+      "हमें ईमेल करें"
+    ]
   }
 }

@@ -31,12 +31,37 @@ function initCec() {
   document.addEventListener('click', event => {
     if (languages.open && !languages.contains(event.target)) languages.open = false;
   });
+  const address = new URL(location.href);
+  let currentSection = address.searchParams.get('section') || location.hash.slice(1);
+  function scrollToSection(section, behavior) {
+    const target = document.getElementById(section);
+    if (!target) return false;
+    currentSection = section;
+    target.setAttribute('tabindex', '-1');
+    target.focus({preventScroll: true});
+    target.scrollIntoView({behavior});
+    return true;
+  }
+  if (currentSection && document.getElementById(currentSection)) {
+    address.searchParams.delete('section');
+    address.hash = '';
+    history.replaceState(null, '', address);
+    requestAnimationFrame(() => scrollToSection(currentSection, 'instant'));
+  }
   for (const link of languages.querySelectorAll('[data-language]')) {
     link.addEventListener('click', () => {
-      const section = location.hash.slice(1);
-      if (section && document.getElementById(section)) link.hash = location.hash;
+      if (!currentSection || currentSection === 'top') return;
+      const next = new URL(link.href);
+      next.searchParams.set('section', currentSection);
+      link.href = next.href;
     });
   }
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link || link.id === 'btn-arriba' || event.defaultPrevented || event.button !== 0 ||
+        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (scrollToSection(link.hash.slice(1), 'auto')) event.preventDefault();
+  });
 
   const toTop = document.querySelector('#btn-arriba');
   const whatsapp = document.querySelector('#btn-whatsapp');
@@ -57,8 +82,8 @@ function initCec() {
   window.addEventListener('scroll', showTopButton, {passive: true});
   toTop.addEventListener('click', event => {
     event.preventDefault();
+    currentSection = '';
     document.querySelector('#page-title').focus({preventScroll: true});
-    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
     window.scrollTo({top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
   });
   for (const event of ['pointermove', 'pointerdown', 'scroll', 'keydown']) {
@@ -81,12 +106,37 @@ function initCec() {
       if (option) topic.value = option.value;
     });
   }
-  if (preview || !['cecalicante.es', 'www.cecalicante.es'].includes(location.hostname)) {
-    form.addEventListener('submit', event => {
-      event.preventDefault();
-      form.querySelector('[role=status]').hidden = false;
-    });
-  }
+  const send = form.querySelector('button[type=submit]');
+  const sending = form.querySelector('[role=status]');
+  const sendError = form.querySelector('[data-form-error]');
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (send.disabled) return;
+    send.disabled = true;
+    sendError.hidden = true;
+    sending.hidden = false;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        headers: {Accept: 'application/json'},
+        body: new URLSearchParams(new FormData(form)),
+        signal: controller.signal,
+      });
+      const result = await response.json();
+      if (!response.ok || result.ok !== true || !result.redirect) throw Error();
+      const confirmation = new URL(result.redirect, location.origin);
+      if (confirmation.origin !== location.origin) throw Error();
+      location.assign(confirmation.href);
+    } catch {
+      sendError.hidden = false;
+    } finally {
+      clearTimeout(timeout);
+      sending.hidden = true;
+      send.disabled = false;
+    }
+  });
 
   const dialog = document.querySelector('#gallery');
   const galleryImage = dialog.querySelector('img');
@@ -154,7 +204,12 @@ function initCec() {
   let cookieChoice;
   try { cookieChoice = localStorage.getItem(storageKey); } catch {}
   if (cookieChoice === 'si') loadAnalytics();
-  if (!cookieChoice && production) cookies.hidden = false;
+  if (production && !['si', 'no'].includes(cookieChoice)) cookies.hidden = false;
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(() => {
+      if (!cookies.hidden) root.style.setProperty('--cookie-height', cookies.offsetHeight + 'px');
+    }).observe(cookies);
+  }
   settings.addEventListener('click', () => {
     cookies.hidden = false;
     cookies.querySelector('button').focus();

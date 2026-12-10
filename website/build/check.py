@@ -1,0 +1,88 @@
+"""Check SEO markup and local resources used by the public CEC pages."""
+import json
+import sys
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urlsplit
+import xml.etree.ElementTree as ET
+
+
+ROOT = Path(__file__).resolve().parents[1]
+DOMAIN = 'https://cecalicante.es'
+sys.path.insert(0, str(ROOT / 'build'))
+from localize import LANGUAGES, route
+
+VERSIONS = {lang: DOMAIN + route(lang) for lang in LANGUAGES} | {'x-default': DOMAIN + route('es')}
+
+
+class Page(HTMLParser):
+    def __init__(self, path):
+        super().__init__()
+        self.tags = []
+        self.schema = []
+        self.in_schema = False
+        self.feed(path.read_text())
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        self.tags.append((tag, attrs))
+        if tag == 'script' and attrs.get('type') == 'application/ld+json':
+            self.in_schema = True
+
+    def handle_endtag(self, tag):
+        if tag == 'script':
+            self.in_schema = False
+
+    def handle_data(self, data):
+        if self.in_schema:
+            self.schema.append(json.loads(data))
+
+    def attrs(self, tag):
+        return [attrs for name, attrs in self.tags if name == tag]
+
+
+pages = [(route(lang).lstrip('/') + 'index.html', lang, VERSIONS[lang]) for lang in LANGUAGES]
+pages.append(('comprar.html', 'es', DOMAIN + '/comprar.html'))
+for page_path, lang, url in pages:
+    page = Page(ROOT / page_path)
+    assert page.attrs('html')[0]['lang'] == lang
+    assert len(page.attrs('h1')) == 1
+    assert [a['href'] for a in page.attrs('link') if a.get('rel') == 'canonical'] == [url]
+    meta = {a.get('name'): a.get('content') for a in page.attrs('meta')}
+    assert meta.get('description') and meta.get('robots')
+    assert page.schema
+    speaking_links = [a for a in page.attrs('a') if urlsplit(a.get('href', '')).hostname == 'speakyu.com']
+    assert speaking_links and all(a.get('target') == '_blank' and 'noopener' in a.get('rel', '').split()
+                                  for a in speaking_links)
+    if page_path != 'comprar.html':
+        links = {a['hreflang']: a['href'] for a in page.attrs('link') if a.get('rel') == 'alternate'}
+        assert links == VERSIONS
+        assert page.attrs('html')[0]['dir'] == LANGUAGES[lang][2]
+        maps = [frame for frame in page.attrs('iframe') if frame.get('class') == 'location-map']
+        assert len(maps) == 1
+        assert maps[0]['src'].startswith('https://www.google.com/maps/embed?pb=')
+        assert maps[0]['loading'] == 'lazy' and maps[0]['title']
+        anchors = page.attrs('a')
+        assert {a['data-language'] for a in anchors if 'data-language' in a} == set(LANGUAGES)
+        assert any(a.get('id') == 'btn-arriba' and a['href'] == '#top' for a in anchors)
+        assert any(a.get('id') == 'btn-whatsapp' and a['href'].startswith('https://wa.me/34966221516?') for a in anchors)
+        assert 'EducationalOrganization' in page.schema[0]['@type']
+        form = page.attrs('form')[0]
+        assert form['method'] == 'post' and form['action'] == '/contacto.php'
+        confirm = '/gracias' if lang == 'es' else route(lang) + 'thanks/'
+        assert any(a.get('name') == '_lang' and a['value'] == lang for a in page.attrs('input'))
+        if lang != 'es':
+            translated_confirmation = Page(ROOT / confirm.lstrip('/') / 'index.html')
+            assert translated_confirmation.attrs('html')[0]['lang'] == lang
+        assert all('alt' in image for image in page.attrs('img'))
+    for tag, attrs in page.tags:
+        value = attrs.get('href', '') if tag == 'link' else attrs.get('src', attrs.get('data-src', ''))
+        if value.startswith(('/css/', '/js/', '/img/cec-', '/cec-assets/')):
+            assert (ROOT / urlsplit(value).path.lstrip('/')).is_file(), value
+        for source in attrs.get('srcset', '').split(','):
+            if source.strip().startswith('/cec-assets/'):
+                assert (ROOT / source.strip().split()[0].lstrip('/')).is_file(), source
+sitemap = ET.parse(ROOT / 'sitemap.xml')
+assert {e.text for e in sitemap.findall('.//{*}loc')} == {*VERSIONS.values(), DOMAIN + '/comprar.html'}
+assert 'Sitemap: https://cecalicante.es/sitemap.xml' in (ROOT / 'robots.txt').read_text()
+print('PASS: public URLs, language hints, canonicals, schema, form target, sitemap and assets.')

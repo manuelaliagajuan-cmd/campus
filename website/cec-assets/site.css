@@ -121,13 +121,14 @@ textarea{resize:vertical;min-height:104px}
 .consent input{margin:.42em .15em 0 0;accent-color:var(--blue)}
 form .button{justify-self:start}
 .form-result{outline:1px solid var(--line);padding:10px}
+form button:disabled{opacity:.7;cursor:wait}
 .footer{padding:35px 0 22px}
 .footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
 .footer-links{display:flex;flex-wrap:wrap;column-gap:20px;row-gap:12px;align-items:center;font-size:.8rem}
 .footer-links button{padding:0;text-decoration:underline;text-underline-offset:.2em}
 .footer-legal{margin-top:23px;border-top:1px solid var(--mid);padding-top:12px;font-size:.75rem}
-.cookie{position:fixed;right:20px;bottom:20px;z-index:5;width:min(380px,calc(100% - 40px));border:1px solid var(--mid);background:var(--white);color:var(--blue);padding:17px;box-shadow:0 4px 16px #212a5e30;font-size:.83rem}
-.cookie .actions{margin-top:10px}
+.cookie{position:fixed;inset:auto 0 0;z-index:5;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 24px;border-top:2px solid var(--blue);background:var(--white);color:var(--blue);padding:13px max(16px,env(safe-area-inset-right)) max(13px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));box-shadow:0 0 16px #212a5e30;font-size:.83rem}
+.cookie .actions{margin:0}
 .cookie .button{min-height:40px;padding:.4rem .8rem}
 dialog{max-width:min(900px,calc(100vw - 24px));max-height:calc(100dvh - 24px);width:100%;border:1px solid var(--line);padding:14px;color:var(--blue);background:var(--white)}
 dialog::backdrop{background:#212a5edb}
@@ -184,7 +185,7 @@ dialog::backdrop{background:#212a5edb}
 .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .wa-tooltip{color:var(--blue);background:var(--white);border:1px solid var(--line);box-shadow:0 4px 16px #212a5e24;position:absolute;bottom:6px;right:calc(100% + 10px);width:max-content;max-width:210px;padding:8px 12px;border-radius:3px;font-size:.8rem;font-weight:800;opacity:0;transition:opacity .18s;pointer-events:none}
 #btn-whatsapp:is(:hover,:focus-visible,.tip-open) .wa-tooltip{opacity:1}
-.cookie{bottom:calc(max(18px,env(safe-area-inset-bottom)) + 62px)}
+.cookie:not([hidden]) ~ .floating-actions .floating-button{bottom:calc(var(--cookie-height, 112px) + 10px)}
 .cookie:not([hidden]) ~ .floating-actions #btn-whatsapp .wa-tooltip{opacity:0}
 [dir=rtl] .hero-copy{padding-inline:var(--pad) clamp(22px,4vw,60px);justify-self:start}
 [dir=rtl] .text-link:hover span:last-child{transform:translateX(-3px)}

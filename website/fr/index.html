@@ -21,8 +21,8 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": ["EducationalOrganization", "LocalBusiness"], "@id": "https://cecalicante.es/#centro", "name": "Centro de Estudios Campoamor", "alternateName": "CEC Alicante", "url": "https://cecalicante.es/", "logo": "https://cecalicante.es/cec-assets/logo.svg", "image": "https://cecalicante.es/cec-assets/hero-1152.webp", "email": "info@cecalicante.es", "telephone": "+34966221516", "address": {"@type": "PostalAddress", "streetAddress": "Calle Teniente Llorca, 4", "postalCode": "03009", "addressLocality": "Alicante", "addressCountry": "ES"}, "sameAs": ["https://www.instagram.com/cecalicante/"]}</script>
 <link rel="icon" href="/cec-assets/favicon.png">
 <script src="/cec-assets/language.js?v=cec-es"></script>
-<link rel="stylesheet" href="/cec-assets/site.css?v=cec-mapa">
-<script src="/cec-assets/site.js" defer></script>
+<link rel="stylesheet" href="/cec-assets/site.css?v=cec-contacto">
+<script src="/cec-assets/site.js?v=cec-contacto" defer></script>
 </head><body id="top">
 <a class="skip" href="#main">Aller au contenu</a>
 <header class="header">
@@ -77,11 +77,10 @@
         <p>Nous sommes à Campoamor, près de l’auditorium ADDA et des arènes, accessibles à pied depuis Carolinas, Altozano, San Blas, Mercado et le centre-ville.</p><a class="text-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Calle%20Teniente%20Llorca%2C%204%2C%2003009%20Alicante" >Ouvrir dans Google Maps<span aria-hidden="true">→</span></a>
       </div>
     </div>
-    <form id="enquiry" action="https://formsubmit.co/info@cecalicante.es" method="post">
-      <p class="form-result" role="status" hidden>Test terminé. Votre demande n’a pas été envoyée.</p>
-      <input type="hidden" name="_subject" value="Nueva consulta · Centro de Estudios Campoamor">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_next" value="https://cecalicante.es/fr/thanks/">
+    <form id="enquiry" action="/contacto.php" method="post">
+      <input type="hidden" name="_lang" value="fr">
+      <p class="form-result" role="status" hidden>Envoi de votre demande…</p>
+      <p class="form-result" data-form-error role="alert" hidden>L’envoi de votre demande n’a pas pu être confirmé. <a href="mailto:info@cecalicante.es">Écrivez-nous par e-mail</a>.</p>
       <div hidden><input name="_honey" tabindex="-1" autocomplete="off"></div>
       <label class="field">Nom<input name="Nombre" maxlength="120" autocomplete="name" required></label>
       <div class="form-row">

@@ -21,7 +21,7 @@ PHONE = '+34966221516'
 ADDRESS = 'Calle Teniente Llorca, 4'
 MAP = 'https://www.google.com/maps/dir/?api=1&amp;destination=' + quote(ADDRESS + ', 03009 Alicante')
 LOGO_VERSION = 'cec-45'
-STYLE_VERSION = 'cec-mapa'
+STYLE_VERSION = 'cec-contacto'
 MAP_EMBED = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3128.78517432987!2d-0.48979642356693726!3d38.3539539785857!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd6237ab3904eaa9%3A0x6651a8028a44e813!2sC.%20Teniente%20Llorca%2C%204%2C%2003009%20Alicante!5e0!3m2!1ses!2ses!4v1791133835151!5m2!1ses!2ses'
 ARROW = '<span aria-hidden="true">→</span>'
 VERSIONS = {lang: DOMAIN + route(lang) for lang in LANGUAGES} | {'x-default': DOMAIN + route('es')}
@@ -98,14 +98,13 @@ def room(t, idx):
 
 def form(t, lang):
     fields = t['form']
-    thank_you = '/gracias' if lang == 'es' else route(lang) + 'thanks/'
+    sending, error, email_link = t['form_status']
     options = ''.join(f'<option value="{escape(label)}" data-key="{key}">{escape(label)}</option>'
                       for key, label in zip(('general','languages','rental','small','large'), t['topics']))
-    return f'''<form id="enquiry" action="https://formsubmit.co/{CONTACT}" method="post">
-      <p class="form-result" role="status" hidden>{t["preview_result"]}</p>
-      <input type="hidden" name="_subject" value="Nueva consulta · Centro de Estudios Campoamor">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_next" value="{DOMAIN}{thank_you}">
+    return f'''<form id="enquiry" action="/contacto.php" method="post">
+      <input type="hidden" name="_lang" value="{lang}">
+      <p class="form-result" role="status" hidden>{sending}</p>
+      <p class="form-result" data-form-error role="alert" hidden>{error} <a href="mailto:{CONTACT}">{email_link}</a>.</p>
       <div hidden><input name="_honey" tabindex="-1" autocomplete="off"></div>
       <label class="field">{fields[0]}<input name="Nombre" maxlength="120" autocomplete="name" required></label>
       <div class="form-row">
@@ -243,7 +242,7 @@ def document(lang):
 <link rel="icon" href="{asset('favicon.png')}">
 <script src="{asset('language.js')}?v=cec-es"></script>
 <link rel="stylesheet" href="{asset('site.css')}?v={STYLE_VERSION}">
-<script src="{asset('site.js')}" defer></script>
+<script src="{asset('site.js')}?v=cec-contacto" defer></script>
 </head><body id="top">{body(lang)}</body></html>'''
 
 
