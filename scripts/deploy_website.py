@@ -1,98 +1,192 @@
-"""Publish only the reviewed public website files, with backup and rollback."""
-import base64,hashlib,hmac,json,os,posixpath,secrets,shlex,socket,stat,time,urllib.request
+"""Publish the CEC website overlay with a private backup and automatic rollback."""
+import base64
+import hashlib
+import hmac
+import json
+import os
+import posixpath
+import re
+import secrets
+import socket
+import stat
+import time
+import urllib.request
 from pathlib import Path
+
 import paramiko
-import tempfile
-files={'index.html':Path('website/index.html'),'comprar.html':Path('website/comprar.html'),'js/cec-store.js':Path('website/js/cec-store.js'),'pdf/precios-horarios-ingles-cec-2026-2027.pdf':Path('website/pdf/precios-horarios-ingles-cec-2026-2027.pdf')}
-files['pdf/folleto-informativo.pdf']=Path('website/pdf/folleto-informativo.pdf')
-photo_names=[f'cec-provisional-{kind}-{width}.jpg' for kind in ['sobre-nosotros','actividad-tabarca','actividad-lectura','actividad-kayak','actividad-campus'] for width in ([600,1200] if kind=='sobre-nosotros' else [700,1400])]
-files.update({'img/'+name:Path('website/img')/name for name in photo_names})
-files.update({str(v.relative_to('website')):v for pattern in ['img/*.webp','img/cec-alicante-clases-720p.mp4','img/cec-clases-movil.mp4','css/*.css','js/cec-performance.js','robots.txt','sitemap.xml'] for v in Path('website').glob(pattern)})
-expected_original='224e3672baedcdd1b9effb96a582c7305a1f1ae6b999ecb2c1bf61530fe26f26'
-transport=None
-try:
- transport=paramiko.Transport(socket.create_connection((os.environ['IONOS_HOST'].strip(),22),timeout=20));transport.start_client(timeout=20)
- fp='SHA256:'+base64.b64encode(hashlib.sha256(transport.get_remote_server_key().asbytes()).digest()).decode().rstrip('=')
- if not hmac.compare_digest(fp,'SHA256:1gx2w8Rtv3wCgi7Jh8myf/KVd72cRQbow03UP8P095Q'):raise RuntimeError('Identidad SSH no reconocida.')
- transport.auth_password(os.environ['IONOS_USER'].strip(),os.environ['IONOS_PASSWORD'],fallback=False);ftp=paramiko.SFTPClient.from_transport(transport);base=ftp.normalize('.')
- def p(rel):return posixpath.join(base,rel)
- def exists(rel):
-  try:ftp.lstat(p(rel));return True
-  except FileNotFoundError:return False
- def read(rel):
-  with ftp.open(p(rel)) as f:return f.read(32*1024*1024) if rel=='public/pdf/folleto-informativo.pdf' else f.read(4194305)
- def write(rel,data,mode=0o600):
-  with ftp.open(p(rel),'wb') as f:f.write(data)
-  ftp.chmod(p(rel),mode)
- def fetch(url):
-  for attempt in range(3):
-   try:
-    with urllib.request.urlopen(url,timeout=25) as r:return r.read(4194305)
-   except OSError:
-    if attempt==2:raise
-    time.sleep(2)
- def atomic(rel,data):
-  temp=rel+'.cec-'+secrets.token_hex(8);write(temp,data,0o644)
-  try:ftp.posix_rename(p(temp),p(rel))
-  except Exception:
-   if exists(temp):ftp.remove(p(temp))
-   raise
- if not stat.S_ISDIR(ftp.lstat(p('public')).st_mode):raise RuntimeError('La raíz pública no es un directorio normal.')
- # Refuse to publish the website CTA before its actual shared catalogue is live.
- catalog=json.loads(fetch('https://campus.cecalicante.es/catalogo-publico'))
- if not isinstance(catalog.get('items'),list):raise RuntimeError('El catálogo del campus no está listo.')
- manifest_path='campus-cec/shared/website-managed.json';manifest=json.loads(read(manifest_path)) if exists(manifest_path) else {}
- # Preserve all existing hosting rules; replace only our previously managed block.
- htaccess='public/.htaccess'
- if exists(htaccess) and not stat.S_ISREG(ftp.lstat(p(htaccess)).st_mode):raise RuntimeError('Configuración pública no regular.')
- previous=read(htaccess) if exists(htaccess) else b''
- fragment=Path('website/build/performance.htaccess.fragment').read_bytes().strip()+b'\n'
- begin=b'# BEGIN CEC PERFORMANCE';end=b'# END CEC PERFORMANCE'
- if previous.count(begin)!=previous.count(end) or previous.count(begin)>1:raise RuntimeError('Bloque de rendimiento ambiguo.')
- if begin in previous:
-  start=previous.index(begin);stop=previous.index(end)+len(end)
-  block=previous[start:stop].strip()+b'\n'
-  if hashlib.sha256(block).hexdigest() not in {manifest.get('_htaccess_block'),hashlib.sha256(fragment).hexdigest()}:raise RuntimeError('Configuración de rendimiento modificada externamente.')
-  merged=previous[:start]+fragment.rstrip()+previous[stop:]
- else:merged=previous+b'\n'+fragment
- temporary=tempfile.TemporaryDirectory();configuration=Path(temporary.name)/'htaccess';configuration.write_bytes(merged);files['.htaccess']=configuration
- prior={}
- for name,source in files.items():
-  rel='public/'+name
-  if exists(rel) and not stat.S_ISREG(ftp.lstat(p(rel)).st_mode):raise RuntimeError('Archivo público no regular: '+name)
-  current=read(rel) if exists(rel) else None;prior[name]=current
-  if current is not None:
-   digest=hashlib.sha256(current).hexdigest();allowed={hashlib.sha256(source.read_bytes()).hexdigest(),manifest.get(name)}
-   if name=='index.html':allowed.update({expected_original,'3cff2821d0c08c8de28230f233510ae69437a58f330115113599799d9d1c0e6e','3cff2821d0c08c8de28230f233510ae69437a58f330115113599799d9d1c0e6e'})
-   if name=='pdf/folleto-informativo.pdf':allowed.add('891a5941ffcd9565d4e9faa848476bf4b1ce1d3703afc7bda56637d0857af45d')
-   if name!='.htaccess' and digest not in allowed:raise RuntimeError('Hay cambios no revisados en '+name+'. No se sobrescribirá.')
-  elif name=='index.html':raise RuntimeError('No se encontró la web principal.')
- backups='campus-cec/shared/website-backups'
- if not exists(backups):ftp.mkdir(p(backups),0o700)
- backup=backups+'/'+str(int(time.time()))+'-'+secrets.token_hex(4);ftp.mkdir(p(backup),0o700)
- for name,data in prior.items():
-  if data is not None:write(backup+'/'+name.replace('/','__'),data)
- for directory in ['js','css']:
-  if not exists('public/'+directory):ftp.mkdir(p('public/'+directory),0o755)
-  if not stat.S_ISDIR(ftp.lstat(p('public/'+directory)).st_mode):raise RuntimeError('Directorio público no regular.')
- if not stat.S_ISDIR(ftp.lstat(p('public/pdf')).st_mode):raise RuntimeError('El directorio de documentos no es regular.')
- if not stat.S_ISDIR(ftp.lstat(p('public/js')).st_mode):raise RuntimeError('El directorio de scripts no es regular.')
- if not stat.S_ISDIR(ftp.lstat(p('public/img')).st_mode):raise RuntimeError('El directorio de imágenes no es regular.')
- published=[]
- try:
-  for name in sorted(files,key=lambda n: (n=='.htaccess',n in ['index.html','comprar.html'],n)):
-   if prior[name]!=files[name].read_bytes():
-    atomic('public/'+name,files[name].read_bytes());published.append(name)
-  for name,source in files.items():
-   actual=read('public/'+name) if name=='.htaccess' else fetch('https://cecalicante.es/'+name+'?cec-release='+os.environ['GITHUB_SHA'])
-   if actual!=source.read_bytes():raise RuntimeError('La verificación pública no coincide: '+name)
- except Exception:
-  for name in reversed(published):
-   if read('public/'+name)!=files[name].read_bytes():raise RuntimeError('Cambios simultáneos detectados; revisar restauración manual.')
-   if prior[name] is None:ftp.remove(p('public/'+name))
-   else:atomic('public/'+name,prior[name])
-  raise
- write(manifest_path,json.dumps({**{n:hashlib.sha256(v.read_bytes()).hexdigest() for n,v in files.items()},'_htaccess_block':hashlib.sha256(fragment).hexdigest()}).encode())
- print('CEC_WEB_PUBLICADA=cecalicante.es');print('CEC_WEB_BACKUP='+backup);print('CEC_WEB_ARCHIVOS='+str(len(files)))
-finally:
- if transport:transport.close()
+
+
+DOMAIN = 'https://cecalicante.es'
+FINGERPRINT = 'SHA256:1gx2w8Rtv3wCgi7Jh8myf/KVd72cRQbow03UP8P095Q'
+PRIVATE = '.cec-website-backups'
+MANIFEST = PRIVATE + '/managed.json'
+REMOTE = 'public'
+ROOT = Path('website')
+PROTECTED_URLS = ('comprar.html', 'aviso-legal', 'privacidad', 'cookies', 'gracias')
+OVERWRITTEN = ('index.html', 'robots.txt', 'sitemap.xml')
+ORIGINAL = {
+    'index.html': '7bd8cbb357761a45a7ec07d09bc54d18cc8a1e06876ecadcf31b1539d785db15',
+    'robots.txt': 'd933231c9fc76efcc2a5dbf72b5dedf1ea3e0221d258a9d0be89cc0c6edf0e09',
+    'sitemap.xml': '208ae4628be55fb860ff02c766899aadc0952a4c3ebce1a84624f45ed32c17ea',
+}
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def release_files():
+    names = ['index.html', 'robots.txt', 'sitemap.xml', 'en/index.html', 'en/thanks/index.html']
+    names += [p.as_posix() for p in (ROOT / 'cec-assets').iterdir()
+              if p.suffix in {'.css', '.js', '.webp', '.svg', '.png', '.woff2', '.woff'}]
+    names = [name.removeprefix('website/') for name in names]
+    files = {name: (ROOT / name).read_bytes() for name in names}
+    return dict(sorted(files.items(), key=lambda entry: (entry[0] == 'index.html', entry[0])))
+
+
+def fetch(path, release=''):
+    url = f'{DOMAIN}/{path}' + (f'?cec-release={release}' if release else '')
+    for attempt in range(3):
+        try:
+            request = urllib.request.Request(url, headers={'Cache-Control': 'no-cache'})
+            with urllib.request.urlopen(request, timeout=18) as response:
+                return response.read(4 * 1024 * 1024 + 1)
+        except OSError:
+            if attempt == 2:
+                raise
+            time.sleep(2)
+
+
+class RemoteFiles:
+    def __init__(self, ftp):
+        self.ftp = ftp
+        self.base = ftp.normalize('.')
+
+    def at(self, name):
+        return posixpath.join(self.base, name)
+
+    def mode(self, name):
+        try:
+            return self.ftp.lstat(self.at(name)).st_mode
+        except FileNotFoundError:
+            return None
+
+    def directory(self, name, permissions=0o755, create=False):
+        mode = self.mode(name)
+        if mode is None and create:
+            self.ftp.mkdir(self.at(name), permissions)
+        elif mode is None or not stat.S_ISDIR(mode):
+            raise RuntimeError(f'Directorio inesperado: {name}')
+
+    def read(self, name):
+        mode = self.mode(name)
+        if mode is None:
+            return None
+        if not stat.S_ISREG(mode):
+            raise RuntimeError(f'Archivo inesperado: {name}')
+        with self.ftp.open(self.at(name), 'rb') as stream:
+            return stream.read(4 * 1024 * 1024 + 1)
+
+    def remove(self, name):
+        self.ftp.remove(self.at(name))
+
+    def write(self, name, data, permissions=0o644):
+        stage = name + '.cec-' + secrets.token_hex(8)
+        try:
+            with self.ftp.open(self.at(stage), 'wb') as stream:
+                stream.write(data)
+            self.ftp.chmod(self.at(stage), permissions)
+            self.ftp.posix_rename(self.at(stage), self.at(name))
+        finally:
+            if self.mode(stage) is not None:
+                self.remove(stage)
+
+
+def publish(remote, release, files):
+    remote.directory(REMOTE)
+    for name in ('cec-assets', 'en', 'en/thanks'):
+        path = REMOTE + '/' + name
+        if remote.mode(path) is not None:
+            remote.directory(path)
+    if remote.mode(PRIVATE) is not None:
+        remote.directory(PRIVATE, 0o700)
+
+    manifest_bytes = remote.read(MANIFEST)
+    managed = json.loads(manifest_bytes) if manifest_bytes else {}
+    prior = {name: remote.read(REMOTE + '/' + name) for name in files}
+    live = fetch('', release)
+    if not prior['index.html'] or digest(live) != digest(prior['index.html']):
+        raise RuntimeError('El dominio principal no corresponde al index.html de /public.')
+    for name, old in prior.items():
+        allowed = {ORIGINAL.get(name), managed.get(name), digest(files[name])}
+        if old is not None and digest(old) not in allowed:
+            raise RuntimeError(f'Cambios sin revisar en {name}.')
+        if old is None and name in OVERWRITTEN:
+            raise RuntimeError(f'Falta el archivo anterior: {name}.')
+
+    protected = {url: digest(fetch(url, release)) for url in PROTECTED_URLS}
+    remote.directory(PRIVATE, 0o700, create=True)
+    backup = PRIVATE + '/' + time.strftime('%Y%m%d-%H%M%SZ', time.gmtime()) + '-' + release[:12]
+    remote.directory(backup, 0o700, create=True)
+    for name, old in prior.items():
+        if old is not None:
+            remote.write(backup + '/' + name.replace('/', '__'), old, 0o600)
+    remote.write(backup + '/restore.json', json.dumps({
+        'release': release, 'prior_sha256': {k: digest(v) if v is not None else None
+                                            for k, v in prior.items()},
+    }, indent=2).encode(), 0o600)
+    print(f'CEC_BACKUP={backup}', flush=True)
+
+    for name in ('cec-assets', 'en', 'en/thanks'):
+        remote.directory(REMOTE + '/' + name, create=True)
+    changed = []
+    try:
+        for name, data in files.items():
+            path = REMOTE + '/' + name
+            if data == prior[name]:
+                continue
+            if remote.read(path) != prior[name]:
+                raise RuntimeError(f'Se detectó una modificación simultánea en {name}.')
+            remote.write(path, data)
+            changed.append(name)
+        for name, expected in files.items():
+            public_path = '' if name == 'index.html' else name.removesuffix('index.html')
+            if fetch(public_path, release) != expected:
+                raise RuntimeError(f'La respuesta pública difiere en {name}.')
+        for path, checksum in protected.items():
+            if digest(fetch(path, release)) != checksum:
+                raise RuntimeError(f'Cambió la ruta protegida {path}.')
+        remote.write(MANIFEST, json.dumps({**managed, **{n: digest(v) for n, v in files.items()}}).encode(), 0o600)
+    except Exception:
+        for name in reversed(changed):
+            path = REMOTE + '/' + name
+            if remote.read(path) != files[name]:
+                print(f'CEC_REVISAR_RESTAURACION={name}', flush=True)
+                continue
+            if prior[name] is None:
+                remote.remove(path)
+            else:
+                remote.write(path, prior[name])
+        raise
+    print(f'CEC_WEB_PUBLICADA={DOMAIN} ARCHIVOS={len(files)}', flush=True)
+
+
+def main():
+    release = os.environ.get('GITHUB_SHA', '')
+    if not re.fullmatch(r'[0-9a-f]{40}', release):
+        raise SystemExit('Identificador de versión inválido.')
+    host = os.environ['IONOS_HOST'].strip()
+    with paramiko.Transport(socket.create_connection((host, 22), timeout=20)) as transport:
+        transport.start_client(timeout=20)
+        fingerprint = 'SHA256:' + base64.b64encode(
+            hashlib.sha256(transport.get_remote_server_key().asbytes()).digest()
+        ).decode().rstrip('=')
+        if not hmac.compare_digest(fingerprint, FINGERPRINT):
+            raise RuntimeError('Identidad del servidor SFTP distinta de la esperada.')
+        transport.auth_password(os.environ['IONOS_USER'].strip(), os.environ['IONOS_PASSWORD'], fallback=False)
+        with paramiko.SFTPClient.from_transport(transport) as ftp:
+            publish(RemoteFiles(ftp), release, release_files())
+
+
+if __name__ == '__main__':
+    main()
