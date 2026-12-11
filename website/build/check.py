@@ -3,7 +3,7 @@ import json
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, unquote, urlsplit
 import xml.etree.ElementTree as ET
 
 
@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DOMAIN = 'https://cecalicante.es'
 sys.path.insert(0, str(ROOT / 'build'))
 from localize import LANGUAGES, route
+from build import MAP_FEATURE_ID, MAP_PLACE_ID, WAITLIST_LEVELS
 
 VERSIONS = {lang: DOMAIN + route(lang) for lang in LANGUAGES} | {'x-default': DOMAIN + route('es')}
 
@@ -61,8 +62,12 @@ for page_path, lang, url in pages:
         maps = [frame for frame in page.attrs('iframe') if frame.get('class') == 'location-map']
         assert len(maps) == 1
         assert maps[0]['src'].startswith('https://www.google.com/maps/embed?pb=')
+        assert f'!1s{unquote(MAP_FEATURE_ID)}!2s' in unquote(maps[0]['src'])
         assert maps[0]['loading'] == 'lazy' and maps[0]['title']
         anchors = page.attrs('a')
+        map_links = [urlsplit(a['href']) for a in anchors if a['href'].startswith('https://www.google.com/maps/')]
+        assert len(map_links) == 1 and map_links[0].path == '/maps/search/'
+        assert parse_qs(map_links[0].query)['query_place_id'] == [MAP_PLACE_ID]
         price_pdf = '/pdf/precios-espanol-cec-2026-2027.pdf'
         price_links = [a for a in anchors if a.get('href') == price_pdf]
         assert len(price_links) == 2 and any('download' in a for a in price_links)
@@ -74,6 +79,9 @@ for page_path, lang, url in pages:
         assert 'EducationalOrganization' in page.schema[0]['@type']
         form = page.attrs('form')[0]
         assert form['method'] == 'post' and form['action'] == '/contacto.php'
+        assert [a['value'] for a in page.attrs('input') if a.get('name') == 'waitlist-level'] == list(WAITLIST_LEVELS)
+        assert [a['value'] for a in page.attrs('option') if 'data-waitlist-option' in a] == list(WAITLIST_LEVELS)
+        assert [a['href'] for a in anchors if 'data-waitlist' in a] == ['#enquiry']
         confirm = '/gracias' if lang == 'es' else route(lang) + 'thanks/'
         assert any(a.get('name') == '_lang' and a['value'] == lang for a in page.attrs('input'))
         if lang != 'es':

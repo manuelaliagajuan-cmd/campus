@@ -149,6 +149,16 @@
       "No se ha podido confirmar el envío.",
       "Escríbenos por correo"
     ],
+    "waitlist": [
+      "Lista de espera",
+      "Apuntarme a la lista de espera",
+      "Mensaje (opcional)",
+      [
+        "Primaria",
+        "ESO",
+        "Bachillerato"
+      ]
+    ],
     "spanish_prices": [
       "Ver precios de español presencial",
       "Descargar PDF"
@@ -303,6 +313,16 @@
       "Sending your enquiry…",
       "We couldn’t confirm that your enquiry was sent.",
       "Email us"
+    ],
+    "waitlist": [
+      "Waiting list",
+      "Join the waiting list",
+      "Message (optional)",
+      [
+        "Primary",
+        "ESO",
+        "Bachillerato"
+      ]
     ],
     "spanish_prices": [
       "View in-person Spanish prices",
@@ -459,6 +479,16 @@
       "L’envoi de votre demande n’a pas pu être confirmé.",
       "Écrivez-nous par e-mail"
     ],
+    "waitlist": [
+      "Liste d’attente",
+      "M’inscrire sur la liste d’attente",
+      "Message (facultatif)",
+      [
+        "Primaire",
+        "ESO",
+        "Bachillerato"
+      ]
+    ],
     "spanish_prices": [
       "Voir les tarifs d’espagnol en présentiel",
       "Télécharger le PDF"
@@ -613,6 +643,16 @@
       "Отправляем ваш запрос…",
       "Не удалось подтвердить отправку запроса.",
       "Напишите нам по почте"
+    ],
+    "waitlist": [
+      "Лист ожидания",
+      "Записаться в лист ожидания",
+      "Сообщение (необязательно)",
+      [
+        "Начальная школа",
+        "ESO",
+        "Bachillerato"
+      ]
     ],
     "spanish_prices": [
       "Цены на очные занятия испанским",
@@ -769,6 +809,16 @@
       "Не вдалося підтвердити надсилання запиту.",
       "Напишіть нам електронною поштою"
     ],
+    "waitlist": [
+      "Список очікування",
+      "Записатися до списку очікування",
+      "Повідомлення (необов’язково)",
+      [
+        "Початкова школа",
+        "ESO",
+        "Bachillerato"
+      ]
+    ],
     "spanish_prices": [
       "Ціни на очні заняття з іспанської",
       "Завантажити PDF"
@@ -923,6 +973,16 @@
       "正在发送咨询…",
       "暂时无法确认咨询是否已发送。",
       "给我们发邮件"
+    ],
+    "waitlist": [
+      "候补名单",
+      "加入候补名单",
+      "留言（选填）",
+      [
+        "小学",
+        "ESO",
+        "Bachillerato"
+      ]
     ],
     "spanish_prices": [
       "查看西班牙语面授课程价格",
@@ -1079,6 +1139,16 @@
       "تعذّر تأكيد إرسال استفسارك.",
       "راسلنا بالبريد الإلكتروني"
     ],
+    "waitlist": [
+      "قائمة الانتظار",
+      "انضم إلى قائمة الانتظار",
+      "الرسالة (اختيارية)",
+      [
+        "الابتدائي",
+        "ESO",
+        "Bachillerato"
+      ]
+    ],
     "spanish_prices": [
       "عرض أسعار دروس الإسبانية الحضورية",
       "تنزيل ملف PDF"
@@ -1233,6 +1303,16 @@
       "आपकी पूछताछ भेजी जा रही है…",
       "पूछताछ भेजे जाने की पुष्टि नहीं हो सकी।",
       "हमें ईमेल करें"
+    ],
+    "waitlist": [
+      "प्रतीक्षा सूची",
+      "प्रतीक्षा सूची में शामिल हों",
+      "संदेश (वैकल्पिक)",
+      [
+        "प्राथमिक",
+        "ESO",
+        "Bachillerato"
+      ]
     ],
     "spanish_prices": [
       "स्पेनिश की आमने-सामने कक्षाओं की फ़ीस देखें",

@@ -100,19 +100,30 @@ $phone = cec_field('Telefono');
 $topic = cec_field('Motivo');
 $message = cec_field('Mensaje');
 $lang = cec_field('_lang');
+$waitlistLevel = match ($topic) {
+    'waitlist-primary' => 'Primaria',
+    'waitlist-secondary' => 'ESO',
+    'waitlist-baccalaureate' => 'Bachillerato',
+    default => null,
+};
 if (($_POST['_honey'] ?? '') !== '' || cec_field('Acepta_Privacidad') !== 'Sí'
     || $name === '' || strlen($name) > 480 || strlen($email) > 254
     || strpbrk($email, "\r\n") !== false || !filter_var($email, FILTER_VALIDATE_EMAIL)
     || strlen($phone) > 140 || $topic === '' || strlen($topic) > 320
-    || $message === '' || strlen($message) > 12000 || !in_array($lang, CEC_LANGUAGES, true)) {
+    || ($message === '' && $waitlistLevel === null) || strlen($message) > 12000
+    || !in_array($lang, CEC_LANGUAGES, true)) {
     cec_response(422);
 }
 
+$mailTopic = $waitlistLevel === null ? $topic : 'Lista de espera · Refuerzo académico · ' . $waitlistLevel;
+$subject = $waitlistLevel === null
+    ? 'Nueva consulta web | CEC Alicante'
+    : 'Lista de espera - ' . $waitlistLevel . ' | CEC Alicante';
 $body = implode("\r\n", [
     'Nombre: ' . $name,
     'Correo electrónico: ' . $email,
     'Teléfono: ' . $phone,
-    'Motivo: ' . $topic,
+    'Motivo: ' . $mailTopic,
     'Idioma: ' . $lang,
     '',
     $message,
@@ -131,9 +142,9 @@ try {
         'Content-Transfer-Encoding: quoted-printable',
     ]);
     $encoded = quoted_printable_encode($body);
-    $accepted = mail(CEC_MAILBOX, 'Nueva consulta web | CEC Alicante', $encoded, $headers, '-f' . CEC_MAILBOX);
+    $accepted = mail(CEC_MAILBOX, $subject, $encoded, $headers, '-f' . CEC_MAILBOX);
     if (!$accepted) {
-        $accepted = mail(CEC_MAILBOX, 'Nueva consulta web | CEC Alicante', $encoded, $headers);
+        $accepted = mail(CEC_MAILBOX, $subject, $encoded, $headers);
     }
 } catch (Throwable $error) {
     error_log('CEC contact form: ' . get_class($error) . ' while processing enquiry.');
