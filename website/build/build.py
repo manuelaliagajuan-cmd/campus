@@ -21,10 +21,11 @@ PHONE = '+34966221516'
 ADDRESS = 'Calle Teniente Llorca, 4'
 MAP = 'https://www.google.com/maps/dir/?api=1&amp;destination=' + quote(ADDRESS + ', 03009 Alicante')
 LOGO_VERSION = 'cec-45'
-STYLE_VERSION = 'cec-precios'
+STYLE_VERSION = 'cec-tarjetas'
 SPANISH_PRICES_PATH = '/pdf/precios-espanol-cec-2026-2027.pdf'
 MAP_EMBED = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3128.78517432987!2d-0.48979642356693726!3d38.3539539785857!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd6237ab3904eaa9%3A0x6651a8028a44e813!2sC.%20Teniente%20Llorca%2C%204%2C%2003009%20Alicante!5e0!3m2!1ses!2ses!4v1791133835151!5m2!1ses!2ses'
 ARROW = '<span aria-hidden="true">→</span>'
+DOWNLOAD_ICON = '<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>'
 VERSIONS = {lang: DOMAIN + route(lang) for lang in LANGUAGES} | {'x-default': DOMAIN + route('es')}
 
 WHATSAPP_ICON = 'M12.031 0C5.385 0 0 5.388 0 12.042c0 2.124.553 4.195 1.604 6.012L.263 24l6.104-1.603a11.95 11.95 0 005.664 1.425h.005c6.645 0 12.03-5.388 12.03-12.042S18.677 0 12.031 0zm0 21.84c-1.796 0-3.553-.483-5.097-1.398l-.365-.216-3.784.992.999-3.69-.236-.376A9.972 9.972 0 012.047 12.04C2.047 6.536 6.53 2.05 12.036 2.05s9.984 4.486 9.984 9.99-4.478 9.98-9.989 9.98zm5.485-7.493c-.301-.151-1.782-.88-2.059-.98-.277-.1-.479-.151-.68.151-.201.302-.78 1.025-.956 1.226-.176.202-.352.227-.653.076-1.558-.785-2.673-1.464-3.72-3.235-.176-.301-.019-.464.132-.614.135-.135.301-.352.452-.529.151-.176.201-.301.301-.502.1-.202.05-.378-.025-.529-.076-.151-.68-1.637-.932-2.242-.245-.589-.494-.509-.68-.518-.176-.009-.377-.009-.578-.009-.201 0-.528.075-.804.377-.277.302-1.055 1.03-1.055 2.515s1.08 2.916 1.231 3.117c.151.201 2.126 3.245 5.148 4.549.719.31 1.28.495 1.718.633.721.228 1.378.196 1.895.119.58-.086 1.782-.729 2.033-1.433.251-.704.251-1.307.176-1.433-.076-.126-.277-.202-.578-.352z'
@@ -63,24 +64,23 @@ def line_list(items, css=''):
 
 def card(t, idx):
     name, body, cta, alt = t['cards'][idx]
-    photos = [('languages', 'portrait'), ('study', ''), ('hero', 'room-crop')]
+    photos = [('languages', 'portrait'), ('study', ''), ('small', 'room-crop')]
     image, css = photos[idx]
-    if image == 'hero':
-        image = 'small'
+    status = ''
+    actions = ''
     if idx == 0:
         prices, download = t['spanish_prices']
-        view = button(prices, SPANISH_PRICES_PATH, 'text-link', 'target="_blank" rel="noopener" hreflang="es"')
-        online = button(cta, 'https://speakyu.com', 'text-link', 'target="_blank" rel="noopener noreferrer"')
-        link = (
-            f'<div class="card-actions">{view}'
-            f'<a class="pdf-download" href="{SPANISH_PRICES_PATH}" hreflang="es" download>{escape(download)}</a>'
-            f'{online}</div>'
+        view = button(prices, SPANISH_PRICES_PATH, 'button card-primary', 'target="_blank" rel="noopener" hreflang="es"')
+        online = button(cta, 'https://speakyu.com', 'text-link card-online', 'target="_blank" rel="noopener noreferrer"')
+        actions = (
+            f'<div class="card-actions">{view}{online}'
+            f'<a class="pdf-download" href="{SPANISH_PRICES_PATH}" hreflang="es" download>{DOWNLOAD_ICON}{escape(download)}</a></div>'
         )
     elif idx == 1:
-        link = f'<span class="status">{escape(cta)}</span>'
+        status = f'<span class="status">{escape(cta)}</span>'
     else:
-        link = button(cta, '#contacto', 'text-link', 'data-topic="rental"')
-    return f'<article class="card" data-reveal><div class="image-frame">{photo(image, alt, css)}</div><div class="card-copy"><h3>{name}</h3><p>{body}</p>{link}</div></article>'
+        actions = button(cta, '#contacto', 'text-link card-rental', 'data-topic="rental"')
+    return f'<article class="card" data-reveal><div class="image-frame">{photo(image, alt, css)}</div><div class="card-copy"><h3>{name}</h3>{status}<p>{body}</p>{actions}</div></article>'
 
 
 def room(t, idx):
