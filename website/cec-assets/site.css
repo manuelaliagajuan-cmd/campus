@@ -52,28 +52,34 @@ button{border:0;background:none}
 .button-cut:hover::before{background:var(--wash)}
 .section{padding-block:clamp(54px,7vw,105px)}
 #cursos{padding-top:clamp(42px,5vw,72px)}
+#cursos .section-head{display:block;text-align:center;margin-bottom:clamp(26px,3vw,42px)}
+#cursos h2{margin-top:0;font-size:clamp(1.95rem,3.55vw,2.65rem)}
+#cursos .section-head::after{content:"";display:block;width:68px;height:2px;margin:17px auto 0;background:var(--blue)}
 .section-head{display:flex;justify-content:space-between;align-items:end;gap:28px;margin-bottom:clamp(25px,3.2vw,46px)}
 .section-head h2{margin-top:11px}
 .section-head>p{max-width:33ch}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,34px)}
-.card{min-width:0;border-bottom:1px solid var(--line);display:flex;flex-direction:column}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,1.9vw,28px)}
+.card{min-width:0;display:flex;flex-direction:column;background:var(--white);border:1px solid var(--wash);border-radius:16px;overflow:hidden;box-shadow:0 6px 20px #212a5e12}
 .image-frame{overflow:hidden;background:var(--wash)}
-.card .image-frame,.room-primary{clip-path:polygon(0 0,calc(100% - 40px) 0,100% 40px,100% 100%,0 100%)}
-.card .image-frame{aspect-ratio:1.86}
+.room-primary{clip-path:polygon(0 0,calc(100% - 40px) 0,100% 40px,100% 100%,0 100%)}
+.card .image-frame{aspect-ratio:1.86;clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,0 100%)}
 .room-primary:focus-visible{outline-offset:-4px}
 .image-frame img{height:100%;object-fit:cover;transition:transform .35s ease}
 .image-frame:hover img,.card:hover img{transform:scale(1.035)}
 .card .portrait{object-position:center 36%}
 .card .room-crop{object-position:center 74%}
-.card-copy{padding:21px 0 22px;display:flex;flex:1;flex-direction:column;align-items:start;gap:10px}
-.card-copy p{max-width:34ch}
-.card-copy .text-link{margin-top:auto;padding-top:5px}
-.card-actions{display:grid;justify-items:start;gap:4px;margin-top:auto}
-.card-actions .text-link{margin-top:0}
-.card-actions .text-link:first-child{text-decoration:underline}
-.card-actions .text-link:last-child{margin-top:4px}
-.pdf-download{font-size:.84rem;min-height:30px;display:inline-flex;align-items:center}
-.status{background:var(--wash);padding:3px 8px;font-size:.75rem;font-weight:800}
+.card-copy{padding:clamp(17px,2vw,27px);display:flex;flex:1;flex-direction:column;align-items:start;gap:12px}
+.card-copy h3{text-wrap:wrap}
+.card-copy p{line-height:1.45}
+.card-actions{display:grid;justify-items:start;gap:6px;margin-top:3px;max-width:100%}
+.card-primary{border-radius:9px;min-height:44px;text-align:start}
+.card-online,.card-rental{font-size:.9rem}
+.text-link.card-online{text-decoration:underline}
+.card-rental{margin-top:auto}
+.pdf-download{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:4px 11px;background:var(--wash);border-radius:7px;font-size:.82rem;text-decoration:none}
+.pdf-download:hover{text-decoration:underline}
+.pdf-download svg{flex:none}
+.status{background:var(--wash);border-radius:6px;padding:4px 10px;font-size:.8rem;font-weight:800}
 .text-link{display:inline-flex;align-items:center;gap:10px;min-height:34px;text-decoration:none}
 .text-link:hover{text-decoration:underline}
 .text-link span:last-child{transition:transform .18s}
@@ -150,6 +156,7 @@ dialog::backdrop{background:#212a5edb}
  .hero h1{font-size:clamp(2.45rem,6.1vw,4.2rem)}
 }
 @media(min-width:951px){.menu-toggle{display:none!important}}
+@media(681px <= width <= 900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:680px){
  html{scroll-padding-top:76px}
  .hero,.room,.room.reverse,.cowork,.about-grid,.contact-grid{grid-template-columns:minmax(0,1fr)}
