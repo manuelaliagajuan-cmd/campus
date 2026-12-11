@@ -24,7 +24,8 @@ MAP_PLACE_ID = 'ChIJQ-NWUb83Yg0RD2GPT5xDOxM'
 MAP_FEATURE_ID = quote('0xd6237bf5156e343:0x133b439c4f8f610f', safe='')
 MAP = f'https://www.google.com/maps/search/?api=1&query={MAP_NAME}&query_place_id={MAP_PLACE_ID}'
 LOGO_VERSION = 'cec-45'
-ASSET_VERSION = 'cec-lista-espera'
+STYLE_VERSION = 'cec-como-llegar'
+SCRIPT_VERSION = 'cec-lista-espera'
 SPANISH_PRICES_PATH = '/pdf/precios-espanol-cec-2026-2027.pdf'
 MAP_EMBED = (
     'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!'
@@ -32,6 +33,7 @@ MAP_EMBED = (
     f'!3m3!1m2!1s{MAP_FEATURE_ID}!2s{MAP_NAME}!5e0!3m2!1ses!2ses!4v1791133835151!5m2!1ses!2ses'
 )
 DOWNLOAD_ICON = '<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>'
+TRAM_ICON = '<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2h6m-3 0v3M5 12h14M8 19l-2 3m10-3 2 3M9 16h.01m6 0h.01"/></svg>'
 WAITLIST_LEVELS = ('waitlist-primary', 'waitlist-secondary', 'waitlist-baccalaureate')
 VERSIONS = {lang: DOMAIN + route(lang) for lang in LANGUAGES} | {'x-default': DOMAIN + route('es')}
 
@@ -67,6 +69,16 @@ def logo(white, path):
 
 def line_list(items, css=''):
     return f'<ul class="{css}">' + ''.join(f'<li>{escape(item)}</li>' for item in items) + '</ul>'
+
+
+def travel_options(t):
+    icons = ('P', 'P', TRAM_ICON)
+    rows = ''.join(
+        f'<li><span class="travel-icon" aria-hidden="true">{icon}</span>'
+        f'<div><strong>{escape(label)}</strong><br>{escape(description)}</div></li>'
+        for icon, (label, description) in zip(icons, t['travel_options'], strict=True)
+    )
+    return f'<h4 class="travel-title">{escape(t["travel_title"])}</h4><ul class="travel-options">{rows}</ul>'
 
 
 def waitlist(t):
@@ -209,7 +221,9 @@ def body(lang):
       <div class="location">
         <h3>{t['visit']}</h3><address>{ADDRESS}<br>03009 Alicante, España</address>
         <iframe class="location-map" title="{escape(t['visit'])} · Centro de Estudios Campoamor" src="{escape(MAP_EMBED)}" width="360" height="250" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-        <p>{t['location']}</p>{button(t['map'], escape(MAP), 'text-link', 'target="_blank" rel="noopener"')}
+        <p>{t['location']}</p>
+        {travel_options(t)}
+        {button(t['map'], escape(MAP), 'text-link', 'target="_blank" rel="noopener"')}
       </div>
     </div>
     {form(t, lang)}
@@ -275,8 +289,8 @@ def document(lang):
 {head(lang)}
 <link rel="icon" href="{asset('favicon.png')}">
 <script src="{asset('language.js')}?v=cec-es"></script>
-<link rel="stylesheet" href="{asset('site.css')}?v={ASSET_VERSION}">
-<script src="{asset('site.js')}?v={ASSET_VERSION}" defer></script>
+<link rel="stylesheet" href="{asset('site.css')}?v={STYLE_VERSION}">
+<script src="{asset('site.js')}?v={SCRIPT_VERSION}" defer></script>
 </head><body id="top">{body(lang)}</body></html>'''
 
 
@@ -289,7 +303,7 @@ def build():
             continue
         (target / 'thanks').mkdir(exist_ok=True)
         title, description, back = TEXT[lang]['thanks']
-        (target / 'thanks/index.html').write_text(f'''<!doctype html><html lang="{lang}" dir="{LANGUAGES[lang][2]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,follow"><title>{title} · CEC</title><link rel="stylesheet" href="{asset('site.css')}?v={ASSET_VERSION}"></head><body><main class="wrap section"><h1>{title}</h1><p>{description}</p><div class="actions">{button(back, route(lang))}</div></main></body></html>''')
+        (target / 'thanks/index.html').write_text(f'''<!doctype html><html lang="{lang}" dir="{LANGUAGES[lang][2]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,follow"><title>{title} · CEC</title><link rel="stylesheet" href="{asset('site.css')}?v={STYLE_VERSION}"></head><body><main class="wrap section"><h1>{title}</h1><p>{description}</p><div class="actions">{button(back, route(lang))}</div></main></body></html>''')
 
     xhtml = 'http://www.w3.org/1999/xhtml'
     ET.register_namespace('xhtml', xhtml)

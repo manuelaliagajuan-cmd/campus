@@ -96,6 +96,21 @@
     "about_copy": "CEC pone las aulas y la infraestructura al servicio de estudiantes y profesionales de la enseñanza. Speakyu se encarga de la formación de idiomas, con clases de español.",
     "visit": "Cómo llegar",
     "location": "Estamos en Campoamor, cerca del ADDA y de la Plaza de Toros. Puedes llegar a pie desde Carolinas, Altozano, San Blas, Mercado y el Centro.",
+    "travel_title": "Aparcamiento y transporte",
+    "travel_options": [
+      [
+        "Parking gratuito del ADDA",
+        "Justo enfrente de CEC. Acceso por la avenida de Jijona."
+      ],
+      [
+        "Parking La Lonja",
+        "Aparcamiento de pago cerca de CEC, en Capitán Segarra, 35."
+      ],
+      [
+        "TRAM · Mercado",
+        "A unos 10 minutos a pie de CEC."
+      ]
+    ],
     "map": "Abrir en Google Maps",
     "contact_title": "Hablemos de lo que necesitas",
     "contact_copy": "Para consultar la disponibilidad de un aula, indícanos la fecha, el horario aproximado y el número de asistentes.",
@@ -261,6 +276,21 @@
     "about_copy": "CEC gives students and educators a place to learn and teach. Speakyu runs the language training and currently offers Spanish classes.",
     "visit": "How to find us",
     "location": "We’re in Campoamor, near the ADDA concert hall and the bullring, within walking distance of Carolinas, Altozano, San Blas, Mercado and the city centre.",
+    "travel_title": "Parking and public transport",
+    "travel_options": [
+      [
+        "Free parking at the ADDA",
+        "Opposite CEC. The entrance is on Avenida de Jijona."
+      ],
+      [
+        "La Lonja car park",
+        "Paid parking near CEC at Capitán Segarra, 35."
+      ],
+      [
+        "TRAM · Mercado",
+        "About a 10-minute walk from CEC."
+      ]
+    ],
     "map": "Open in Google Maps",
     "contact_title": "Tell us what you need",
     "contact_copy": "To check classroom availability, tell us the date, approximate times and number of attendees.",
@@ -381,6 +411,21 @@
     "about_copy": "CEC met ses salles et son infrastructure à la disposition des élèves et des professionnels de l’enseignement. Speakyu assure les cours de langue et propose actuellement des cours d’espagnol.",
     "visit": "Comment venir",
     "location": "Nous sommes à Campoamor, près de l’auditorium ADDA et des arènes, accessibles à pied depuis Carolinas, Altozano, San Blas, Mercado et le centre-ville.",
+    "travel_title": "Stationnement et transports",
+    "travel_options": [
+      [
+        "Parking gratuit de l’ADDA",
+        "En face du CEC. Accès par l’avenue de Jijona."
+      ],
+      [
+        "Parking La Lonja",
+        "Parking payant près du CEC, au 35 de la rue Capitán Segarra."
+      ],
+      [
+        "TRAM · Mercado",
+        "À environ 10 minutes à pied du CEC."
+      ]
+    ],
     "map": "Ouvrir dans Google Maps",
     "contact_title": "Parlons de votre projet",
     "contact_copy": "Pour vérifier la disponibilité d’une salle, indiquez-nous la date, les horaires approximatifs et le nombre de participants.",
@@ -546,6 +591,21 @@
     "about_copy": "CEC предоставляет учащимся и преподавателям пространство и оборудование. Языковые занятия проводит Speakyu. Сейчас доступен испанский.",
     "visit": "Как добраться",
     "location": "Мы находимся в Кампоаморе рядом с концертным залом ADDA и ареной для корриды. Можно дойти пешком из районов Каролинас, Альтосано, Сан-Блас, Меркадо и центра города.",
+    "travel_title": "Парковка и транспорт",
+    "travel_options": [
+      [
+        "Бесплатная парковка ADDA",
+        "Напротив CEC. Въезд с проспекта Хихона (Avenida de Jijona)."
+      ],
+      [
+        "Парковка La Lonja",
+        "Платная парковка рядом с CEC, по адресу Capitán Segarra, 35."
+      ],
+      [
+        "TRAM · Mercado",
+        "Около 10 минут пешком до CEC."
+      ]
+    ],
     "map": "Открыть в Google Maps",
     "contact_title": "Расскажите, что вам нужно",
     "contact_copy": "Чтобы узнать о наличии свободной аудитории, укажите дату, примерное время и количество участников.",
@@ -711,6 +771,21 @@
     "about_copy": "CEC надає учням і викладачам простір та обладнання. Мовні заняття проводить Speakyu. Зараз доступні заняття з іспанської.",
     "visit": "Як дістатися",
     "location": "Ми в Кампоаморі, біля концертного залу ADDA та арени для кориди. Пішки можна дістатися з Каролінас, Альтосано, Сан-Блас, Меркадо та центру міста.",
+    "travel_title": "Паркування і транспорт",
+    "travel_options": [
+      [
+        "Безплатна парковка ADDA",
+        "Навпроти CEC. В’їзд з проспекту Хіхона (Avenida de Jijona)."
+      ],
+      [
+        "Парковка La Lonja",
+        "Платна парковка поруч із CEC, за адресою Capitán Segarra, 35."
+      ],
+      [
+        "TRAM · Mercado",
+        "Близько 10 хвилин пішки до CEC."
+      ]
+    ],
     "map": "Відкрити в Google Maps",
     "contact_title": "Розкажіть, що вам потрібно",
     "contact_copy": "Щоб дізнатися про вільну аудиторію, вкажіть дату, приблизний час і кількість учасників.",
@@ -876,6 +951,21 @@
     "about_copy": "CEC 为学员和教育从业者提供教室与设备。语言教学由 Speakyu 负责，目前开设西班牙语课程。",
     "visit": "如何到达",
     "location": "我们位于坎波阿莫尔区，靠近 ADDA 音乐厅和斗牛场。从 Carolinas、Altozano、San Blas、Mercado 或市中心均可步行抵达。",
+    "travel_title": "停车与公共交通",
+    "travel_options": [
+      [
+        "ADDA 免费停车场",
+        "位于 CEC 正对面，从 Avenida de Jijona 进入。"
+      ],
+      [
+        "La Lonja 停车场",
+        "CEC 附近的收费停车场，地址为 Capitán Segarra 35 号。"
+      ],
+      [
+        "TRAM · Mercado 站",
+        "步行约 10 分钟可到 CEC。"
+      ]
+    ],
     "map": "在 Google 地图中打开",
     "contact_title": "告诉我们你的需求",
     "contact_copy": "查询教室是否可用时，请注明日期、大致时间及参加人数。",
@@ -1041,6 +1131,21 @@
     "about_copy": "يوفر CEC القاعات والتجهيزات للطلاب والعاملين في التعليم. تتولى Speakyu تدريس اللغات وتقدم حاليًا دروسًا في الإسبانية.",
     "visit": "كيفية الوصول",
     "location": "نحن في حي كامبوأمور بالقرب من قاعة ADDA وحلبة مصارعة الثيران. يمكن الوصول مشيًا من كاروليناس وألتوثانو وسان بلاس وميركادو ووسط المدينة.",
+    "travel_title": "مواقف السيارات والمواصلات",
+    "travel_options": [
+      [
+        "موقف ADDA المجاني",
+        "مقابل مركز CEC مباشرةً. المدخل من شارع خيخونا (Avenida de Jijona)."
+      ],
+      [
+        "موقف لا لونخا (La Lonja)",
+        "موقف مدفوع بالقرب من مركز CEC، في شارع كابيتان سيغارا، رقم 35."
+      ],
+      [
+        "الترام · محطة ميركادو (Mercado)",
+        "نحو 10 دقائق سيرًا على الأقدام إلى مركز CEC."
+      ]
+    ],
     "map": "افتح في خرائط Google",
     "contact_title": "أخبرنا بما تحتاج إليه",
     "contact_copy": "للاستفسار عن توافر إحدى القاعات، اذكر التاريخ والوقت التقريبي وعدد المشاركين.",
@@ -1206,6 +1311,21 @@
     "about_copy": "CEC विद्यार्थियों और शिक्षकों के लिए कक्षाएँ और ज़रूरी सुविधाएँ उपलब्ध कराता है। भाषा की कक्षाएँ Speakyu चलाता है और फ़िलहाल स्पेनिश सिखाता है।",
     "visit": "कैसे पहुँचें",
     "location": "हम काम्पोआमोर में ADDA कॉन्सर्ट हॉल और बुलरिंग के पास हैं। Carolinas, Altozano, San Blas, Mercado और शहर के केंद्र से यहाँ पैदल आ सकते हैं।",
+    "travel_title": "पार्किंग और सार्वजनिक परिवहन",
+    "travel_options": [
+      [
+        "ADDA की मुफ़्त पार्किंग",
+        "CEC के ठीक सामने। प्रवेश Avenida de Jijona से है।"
+      ],
+      [
+        "ला लोन्जा (La Lonja) पार्किंग",
+        "CEC के पास सशुल्क पार्किंग, Capitán Segarra, 35 पर।"
+      ],
+      [
+        "ट्राम · Mercado",
+        "CEC तक पैदल लगभग 10 मिनट।"
+      ]
+    ],
     "map": "Google Maps में खोलें",
     "contact_title": "बताएँ आपको क्या चाहिए",
     "contact_copy": "कक्षा की उपलब्धता जानने के लिए तारीख, अनुमानित समय और प्रतिभागियों की संख्या बताएँ।",
