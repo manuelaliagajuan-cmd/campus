@@ -27,8 +27,7 @@ button{border:0;background:none}
 .footer .logo{width:clamp(174px,18vw,224px)}
 .nav{display:flex;align-items:center;gap:clamp(16px,2.6vw,36px);font-size:.84rem;font-weight:800}
 .nav>a,.language a{text-decoration:none}
-.nav>a:hover,.language a:hover{text-decoration:underline}
-.language [aria-current]{text-decoration:underline;text-decoration-thickness:2px}
+.nav>a:hover{color:var(--mid)}
 .menu-toggle{display:none;align-items:center;gap:.45rem;min-height:44px;font-weight:800;padding:0 2px}
 .hero{background:var(--blue);color:var(--white);display:grid;grid-template-columns:1fr 1fr;min-height:530px;position:relative}
 .hero-copy{align-self:center;justify-self:end;width:100%;max-width:720px;padding:clamp(48px,4.6vw,74px) clamp(22px,4vw,60px) clamp(48px,4.6vw,74px) var(--pad)}
@@ -79,11 +78,19 @@ button{border:0;background:none}
 .pdf-download{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:4px 11px;background:var(--wash);border-radius:7px;font-size:.82rem;text-decoration:none}
 .pdf-download:hover{text-decoration:underline}
 .pdf-download svg{flex:none}
-.status{background:var(--wash);border-radius:6px;padding:4px 10px;font-size:.8rem;font-weight:800}
+.status{background:var(--wash);border-radius:99px;padding:4px 10px;font-size:.8rem;font-weight:800}
+.waitlist{display:grid;gap:12px;width:100%;margin-top:auto;padding-top:5px}
+.waitlist fieldset{min-width:0;margin:0;padding:0;border:0;border-top:1px solid var(--line)}
+.waitlist legend{margin-inline:auto;padding-inline:10px;font-size:.92rem}
+.waitlist-levels{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.waitlist-levels label{position:relative;display:grid;flex:1 0 auto;min-width:0;cursor:pointer}
+.waitlist-levels input[type=radio]{appearance:none;position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;background:transparent;cursor:pointer}
+.waitlist-levels span{display:grid;place-items:center;min-height:44px;padding:6px 9px;border:1px solid var(--line);border-radius:8px;font-size:.79rem;text-align:center;pointer-events:none}
+.waitlist-levels input:hover+span{border-color:var(--blue)}
+.waitlist-levels input:checked+span{border-color:var(--blue);background:var(--wash);box-shadow:inset 0 0 0 1px var(--blue)}
+.waitlist .button{border-radius:9px}
 .text-link{display:inline-flex;align-items:center;gap:10px;min-height:34px;text-decoration:none}
 .text-link:hover{text-decoration:underline}
-.text-link span:last-child{transition:transform .18s}
-.text-link:hover span:last-child{transform:translateX(3px)}
 .spaces{background:var(--wash)}
 .room{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(27px,6vw,86px);align-items:center;padding-top:clamp(24px,4vw,55px);border-top:1px solid var(--line)}
 .room+.room{margin-top:clamp(34px,6vw,80px)}
@@ -134,7 +141,9 @@ form button:disabled{opacity:.7;cursor:wait}
 .footer{padding:35px 0 22px}
 .footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
 .footer-links{display:flex;flex-wrap:wrap;column-gap:20px;row-gap:12px;align-items:center;font-size:.8rem}
-.footer-links button{padding:0;text-decoration:underline;text-underline-offset:.2em}
+.footer-links a,.footer-links button{text-decoration:none}
+.footer-links button{padding:0}
+.footer-links :is(a,button):hover{color:var(--line)}
 .footer-legal{margin-top:23px;border-top:1px solid var(--mid);padding-top:12px;font-size:.75rem}
 .cookie{position:fixed;inset:auto 0 0;z-index:5;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 24px;border-top:2px solid var(--blue);background:var(--white);color:var(--blue);padding:13px max(16px,env(safe-area-inset-right)) max(13px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));box-shadow:0 0 16px #212a5e30;font-size:.83rem}
 .cookie .actions{margin:0}
@@ -198,8 +207,6 @@ dialog::backdrop{background:#212a5edb}
 .cookie:not([hidden]) ~ .floating-actions .floating-button{bottom:calc(var(--cookie-height, 112px) + 10px)}
 .cookie:not([hidden]) ~ .floating-actions #btn-whatsapp .wa-tooltip{opacity:0}
 [dir=rtl] .hero-copy{padding-inline:var(--pad) clamp(22px,4vw,60px);justify-self:start}
-[dir=rtl] .text-link:hover span:last-child{transform:translateX(-3px)}
-[dir=rtl] .text-link span[aria-hidden], [dir=rtl] .button span[aria-hidden]{scale:-1 1}
 @media(min-width:951px){
  :is([lang=ru],[lang=uk]) .nav{gap:clamp(12px,1.6vw,24px)}
 }

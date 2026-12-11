@@ -19,13 +19,20 @@ ROOMS = [
 CONTACT = 'info@cecalicante.es'
 PHONE = '+34966221516'
 ADDRESS = 'Calle Teniente Llorca, 4'
-MAP = 'https://www.google.com/maps/dir/?api=1&amp;destination=' + quote(ADDRESS + ', 03009 Alicante')
+MAP_NAME = quote('Centro de Estudios Campoamor | CEC Alicante')
+MAP_PLACE_ID = 'ChIJQ-NWUb83Yg0RD2GPT5xDOxM'
+MAP_FEATURE_ID = quote('0xd6237bf5156e343:0x133b439c4f8f610f', safe='')
+MAP = f'https://www.google.com/maps/search/?api=1&query={MAP_NAME}&query_place_id={MAP_PLACE_ID}'
 LOGO_VERSION = 'cec-45'
-STYLE_VERSION = 'cec-tarjetas'
+ASSET_VERSION = 'cec-lista-espera'
 SPANISH_PRICES_PATH = '/pdf/precios-espanol-cec-2026-2027.pdf'
-MAP_EMBED = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3128.78517432987!2d-0.48979642356693726!3d38.3539539785857!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd6237ab3904eaa9%3A0x6651a8028a44e813!2sC.%20Teniente%20Llorca%2C%204%2C%2003009%20Alicante!5e0!3m2!1ses!2ses!4v1791133835151!5m2!1ses!2ses'
-ARROW = '<span aria-hidden="true">→</span>'
+MAP_EMBED = (
+    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!'
+    '1d3128.78517432987!2d-0.4872215!3d38.3539498!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1'
+    f'!3m3!1m2!1s{MAP_FEATURE_ID}!2s{MAP_NAME}!5e0!3m2!1ses!2ses!4v1791133835151!5m2!1ses!2ses'
+)
 DOWNLOAD_ICON = '<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>'
+WAITLIST_LEVELS = ('waitlist-primary', 'waitlist-secondary', 'waitlist-baccalaureate')
 VERSIONS = {lang: DOMAIN + route(lang) for lang in LANGUAGES} | {'x-default': DOMAIN + route('es')}
 
 WHATSAPP_ICON = 'M12.031 0C5.385 0 0 5.388 0 12.042c0 2.124.553 4.195 1.604 6.012L.263 24l6.104-1.603a11.95 11.95 0 005.664 1.425h.005c6.645 0 12.03-5.388 12.03-12.042S18.677 0 12.031 0zm0 21.84c-1.796 0-3.553-.483-5.097-1.398l-.365-.216-3.784.992.999-3.69-.236-.376A9.972 9.972 0 012.047 12.04C2.047 6.536 6.53 2.05 12.036 2.05s9.984 4.486 9.984 9.99-4.478 9.98-9.989 9.98zm5.485-7.493c-.301-.151-1.782-.88-2.059-.98-.277-.1-.479-.151-.68.151-.201.302-.78 1.025-.956 1.226-.176.202-.352.227-.653.076-1.558-.785-2.673-1.464-3.72-3.235-.176-.301-.019-.464.132-.614.135-.135.301-.352.452-.529.151-.176.201-.301.301-.502.1-.202.05-.378-.025-.529-.076-.151-.68-1.637-.932-2.242-.245-.589-.494-.509-.68-.518-.176-.009-.377-.009-.578-.009-.201 0-.528.075-.804.377-.277.302-1.055 1.03-1.055 2.515s1.08 2.916 1.231 3.117c.151.201 2.126 3.245 5.148 4.549.719.31 1.28.495 1.718.633.721.228 1.378.196 1.895.119.58-.086 1.782-.729 2.033-1.433.251-.704.251-1.307.176-1.433-.076-.126-.277-.202-.578-.352z'
@@ -50,7 +57,7 @@ def photo(name, alt, classes='', hero=False, thumbnail=False):
 
 
 def button(label, href, classes='button', attrs=''):
-    return f'<a class="{classes}" href="{href}" {attrs}>{escape(label)}{ARROW}</a>'
+    return f'<a class="{classes}" href="{href}" {attrs}>{escape(label)}</a>'
 
 
 def logo(white, path):
@@ -60,6 +67,18 @@ def logo(white, path):
 
 def line_list(items, css=''):
     return f'<ul class="{css}">' + ''.join(f'<li>{escape(item)}</li>' for item in items) + '</ul>'
+
+
+def waitlist(t):
+    title, action, _, levels = t['waitlist']
+    choices = ''.join(
+        f'<label><input type="radio" name="waitlist-level" value="{key}" required><span>{escape(label)}</span></label>'
+        for key, label in zip(WAITLIST_LEVELS, levels, strict=True)
+    )
+    return f'''<div class="waitlist">
+      <fieldset><legend>{escape(title)}</legend><div class="waitlist-levels">{choices}</div></fieldset>
+      {button(action, '#enquiry', 'button', 'data-waitlist')}
+    </div>'''
 
 
 def card(t, idx):
@@ -78,9 +97,10 @@ def card(t, idx):
         )
     elif idx == 1:
         status = f'<span class="status">{escape(cta)}</span>'
+        actions = waitlist(t)
     else:
         actions = button(cta, '#contacto', 'text-link card-rental', 'data-topic="rental"')
-    return f'<article class="card" data-reveal><div class="image-frame">{photo(image, alt, css)}</div><div class="card-copy"><h3>{name}</h3>{status}<p>{body}</p>{actions}</div></article>'
+    return f'<article class="card" data-reveal><div class="image-frame">{photo(image, alt, css)}</div><div class="card-copy">{status}<h3>{name}</h3><p>{body}</p>{actions}</div></article>'
 
 
 def room(t, idx):
@@ -108,8 +128,13 @@ def room(t, idx):
 def form(t, lang):
     fields = t['form']
     sending, error, email_link = t['form_status']
+    waitlist_title, _, optional_message, levels = t['waitlist']
     options = ''.join(f'<option value="{escape(label)}" data-key="{key}">{escape(label)}</option>'
                       for key, label in zip(('general','languages','rental','small','large'), t['topics']))
+    waitlist_options = ''.join(
+        f'<option value="{key}" data-waitlist-option>{escape(label)}</option>'
+        for key, label in zip(WAITLIST_LEVELS, levels, strict=True)
+    )
     return f'''<form id="enquiry" action="/contacto.php" method="post">
       <input type="hidden" name="_lang" value="{lang}">
       <p class="form-result" role="status" hidden>{sending}</p>
@@ -120,10 +145,10 @@ def form(t, lang):
         <label class="field">{fields[1]}<input name="email" type="email" maxlength="254" autocomplete="email" required></label>
         <label class="field">{fields[2]}<input name="Telefono" type="tel" maxlength="35" autocomplete="tel"></label>
       </div>
-      <label class="field">{fields[3]}<select name="Motivo" id="topic">{options}</select></label>
-      <label class="field">{fields[4]}<textarea name="Mensaje" rows="4" maxlength="3000" required></textarea></label>
+      <label class="field">{fields[3]}<select name="Motivo" id="topic">{options}<optgroup label="{escape(waitlist_title)}">{waitlist_options}</optgroup></select></label>
+      <label class="field"><span data-message-label>{fields[4]}</span><span data-message-optional hidden>{escape(optional_message)}</span><textarea name="Mensaje" rows="4" maxlength="3000" required></textarea></label>
       <label class="consent"><input type="checkbox" name="Acepta_Privacidad" value="Sí" required><span>{fields[5]} <a href="/privacidad" target="_blank" rel="noopener">{fields[6]}</a> {fields[7]}</span></label>
-      <button class="button" type="submit">{fields[8]}{ARROW}</button>
+      <button class="button" type="submit">{fields[8]}</button>
     </form>'''
 
 
@@ -184,7 +209,7 @@ def body(lang):
       <div class="location">
         <h3>{t['visit']}</h3><address>{ADDRESS}<br>03009 Alicante, España</address>
         <iframe class="location-map" title="{escape(t['visit'])} · Centro de Estudios Campoamor" src="{escape(MAP_EMBED)}" width="360" height="250" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-        <p>{t['location']}</p>{button(t['map'], MAP, 'text-link')}
+        <p>{t['location']}</p>{button(t['map'], escape(MAP), 'text-link', 'target="_blank" rel="noopener"')}
       </div>
     </div>
     {form(t, lang)}
@@ -250,8 +275,8 @@ def document(lang):
 {head(lang)}
 <link rel="icon" href="{asset('favicon.png')}">
 <script src="{asset('language.js')}?v=cec-es"></script>
-<link rel="stylesheet" href="{asset('site.css')}?v={STYLE_VERSION}">
-<script src="{asset('site.js')}?v=cec-contacto" defer></script>
+<link rel="stylesheet" href="{asset('site.css')}?v={ASSET_VERSION}">
+<script src="{asset('site.js')}?v={ASSET_VERSION}" defer></script>
 </head><body id="top">{body(lang)}</body></html>'''
 
 
@@ -264,7 +289,7 @@ def build():
             continue
         (target / 'thanks').mkdir(exist_ok=True)
         title, description, back = TEXT[lang]['thanks']
-        (target / 'thanks/index.html').write_text(f'''<!doctype html><html lang="{lang}" dir="{LANGUAGES[lang][2]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,follow"><title>{title} · CEC</title><link rel="stylesheet" href="{asset('site.css')}?v={STYLE_VERSION}"></head><body><main class="wrap section"><h1>{title}</h1><p>{description}</p><div class="actions">{button(back, route(lang))}</div></main></body></html>''')
+        (target / 'thanks/index.html').write_text(f'''<!doctype html><html lang="{lang}" dir="{LANGUAGES[lang][2]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,follow"><title>{title} · CEC</title><link rel="stylesheet" href="{asset('site.css')}?v={ASSET_VERSION}"></head><body><main class="wrap section"><h1>{title}</h1><p>{description}</p><div class="actions">{button(back, route(lang))}</div></main></body></html>''')
 
     xhtml = 'http://www.w3.org/1999/xhtml'
     ET.register_namespace('xhtml', xhtml)

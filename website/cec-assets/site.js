@@ -100,12 +100,39 @@ function initCec() {
 
   const form = document.querySelector('#enquiry');
   const topic = document.querySelector('#topic');
+  const message = form.elements.Mensaje;
+  const messageLabel = form.querySelector('[data-message-label]');
+  const optionalMessage = form.querySelector('[data-message-optional]');
+  function updateMessageRequirement() {
+    const waitlistSelected = topic.selectedOptions[0].hasAttribute('data-waitlist-option');
+    message.required = !waitlistSelected;
+    messageLabel.hidden = waitlistSelected;
+    optionalMessage.hidden = !waitlistSelected;
+  }
+  topic.addEventListener('change', updateMessageRequirement);
+  window.addEventListener('pageshow', updateMessageRequirement);
+  updateMessageRequirement();
   for (const link of document.querySelectorAll('[data-topic]')) {
     link.addEventListener('click', () => {
       const option = [...topic.options].find(item => item.dataset.key === link.dataset.topic);
-      if (option) topic.value = option.value;
+      if (option) {
+        topic.value = option.value;
+        updateMessageRequirement();
+      }
     });
   }
+  const waitlist = document.querySelector('.waitlist');
+  waitlist.querySelector('[data-waitlist]').addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const level = waitlist.querySelector('input:checked');
+    if (!level) {
+      event.preventDefault();
+      waitlist.querySelector('input').reportValidity();
+      return;
+    }
+    topic.value = level.value;
+    updateMessageRequirement();
+  });
   const send = form.querySelector('button[type=submit]');
   const sending = form.querySelector('[role=status]');
   const sendError = form.querySelector('[data-form-error]');
