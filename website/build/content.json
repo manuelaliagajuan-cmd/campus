@@ -24,8 +24,8 @@
     "cards": [
       [
         "Idiomas",
-        "Formación de idiomas de la mano de Speakyu. Actualmente se ofrecen clases de español. El inglés se incorporará próximamente.",
-        "Descubre Speakyu",
+        "Clases presenciales de español en Campoamor y clases online con Speakyu. El inglés se incorporará próximamente.",
+        "Descubre Speakyu · Clases online",
         "Retrato junto al logotipo del Centro de Estudios Campoamor"
       ],
       [
@@ -148,6 +148,10 @@
       "Enviando consulta…",
       "No se ha podido confirmar el envío.",
       "Escríbenos por correo"
+    ],
+    "spanish_prices": [
+      "Ver precios de español presencial",
+      "Descargar PDF"
     ]
   },
   "en": {
@@ -175,8 +179,8 @@
     "cards": [
       [
         "Languages",
-        "Language training with Speakyu. Spanish classes are available now. English classes are coming soon.",
-        "Explore Speakyu",
+        "In-person Spanish classes in Campoamor and online classes with Speakyu. English classes are coming soon.",
+        "Discover Speakyu · Online classes",
         "Portrait beside the Centro de Estudios Campoamor logo"
       ],
       [
@@ -299,6 +303,10 @@
       "Sending your enquiry…",
       "We couldn’t confirm that your enquiry was sent.",
       "Email us"
+    ],
+    "spanish_prices": [
+      "View in-person Spanish prices",
+      "Download PDF"
     ]
   },
   "fr": {
@@ -404,8 +412,8 @@
     "cards": [
       [
         "Langues",
-        "Les cours de langue sont assurés par Speakyu. Les cours d’espagnol sont ouverts. Les cours d’anglais arriveront prochainement.",
-        "Découvrir Speakyu",
+        "Cours d’espagnol en présentiel à Campoamor et cours en ligne avec Speakyu. Des cours d’anglais seront bientôt proposés.",
+        "Découvrir Speakyu · Cours en ligne",
         "Portrait devant le logo de CEC"
       ],
       [
@@ -450,6 +458,10 @@
       "Envoi de votre demande…",
       "L’envoi de votre demande n’a pas pu être confirmé.",
       "Écrivez-nous par e-mail"
+    ],
+    "spanish_prices": [
+      "Voir les tarifs d’espagnol en présentiel",
+      "Télécharger le PDF"
     ]
   },
   "ru": {
@@ -555,8 +567,8 @@
     "cards": [
       [
         "Языки",
-        "Языковые занятия проводит Speakyu. Сейчас доступны занятия испанским. Английский появится позже.",
-        "Узнать о Speakyu",
+        "Очные занятия испанским в Кампоаморе и онлайн-занятия со Speakyu. Скоро появятся занятия английским.",
+        "Откройте Speakyu · Онлайн-занятия",
         "Портрет на фоне логотипа CEC"
       ],
       [
@@ -601,6 +613,10 @@
       "Отправляем ваш запрос…",
       "Не удалось подтвердить отправку запроса.",
       "Напишите нам по почте"
+    ],
+    "spanish_prices": [
+      "Цены на очные занятия испанским",
+      "Скачать PDF"
     ]
   },
   "uk": {
@@ -706,8 +722,8 @@
     "cards": [
       [
         "Мови",
-        "Мовні заняття проводить Speakyu. Зараз доступні заняття з іспанської. Англійська з’явиться згодом.",
-        "Дізнатися про Speakyu",
+        "Очні заняття з іспанської в Кампоаморі й онлайн-заняття зі Speakyu. Незабаром з’являться заняття з англійської.",
+        "Дізнайтеся про Speakyu · Онлайн-заняття",
         "Портрет біля логотипа CEC"
       ],
       [
@@ -752,6 +768,10 @@
       "Надсилаємо ваш запит…",
       "Не вдалося підтвердити надсилання запиту.",
       "Напишіть нам електронною поштою"
+    ],
+    "spanish_prices": [
+      "Ціни на очні заняття з іспанської",
+      "Завантажити PDF"
     ]
   },
   "zh-CN": {
@@ -857,8 +877,8 @@
     "cards": [
       [
         "语言课程",
-        "语言教学由 Speakyu 负责。目前提供西班牙语课程，英语课程即将推出。",
-        "了解 Speakyu",
+        "在坎波阿莫尔参加西班牙语面授课，或通过 Speakyu 上网课。英语课程即将推出。",
+        "了解 Speakyu · 在线课程",
         "CEC 标志旁的人物肖像"
       ],
       [
@@ -903,6 +923,10 @@
       "正在发送咨询…",
       "暂时无法确认咨询是否已发送。",
       "给我们发邮件"
+    ],
+    "spanish_prices": [
+      "查看西班牙语面授课程价格",
+      "下载 PDF"
     ]
   },
   "ar": {
@@ -1008,8 +1032,8 @@
     "cards": [
       [
         "اللغات",
-        "تتولى Speakyu تدريس اللغات. دروس الإسبانية متاحة الآن، وستُقدّم دروس الإنجليزية قريبًا.",
-        "تعرّف على Speakyu",
+        "دروس إسبانية حضورية في كامبوأمور ودروس عبر الإنترنت مع Speakyu. ستتوفر دروس الإنجليزية قريبًا.",
+        "اكتشف Speakyu · دروس عبر الإنترنت",
         "صورة شخصية بجوار شعار مركز CEC"
       ],
       [
@@ -1054,6 +1078,10 @@
       "جارٍ إرسال استفسارك…",
       "تعذّر تأكيد إرسال استفسارك.",
       "راسلنا بالبريد الإلكتروني"
+    ],
+    "spanish_prices": [
+      "عرض أسعار دروس الإسبانية الحضورية",
+      "تنزيل ملف PDF"
     ]
   },
   "hi": {
@@ -1159,8 +1187,8 @@
     "cards": [
       [
         "भाषाएँ",
-        "भाषा की कक्षाएँ Speakyu चलाता है। स्पेनिश की कक्षाएँ उपलब्ध हैं। अंग्रेज़ी की कक्षाएँ जल्द शुरू होंगी।",
-        "Speakyu के बारे में जानें",
+        "काम्पोआमोर में स्पेनिश की आमने-सामने कक्षाएँ और Speakyu के साथ ऑनलाइन कक्षाएँ। अंग्रेज़ी की कक्षाएँ जल्द शुरू होंगी।",
+        "Speakyu देखें · ऑनलाइन कक्षाएँ",
         "CEC के लोगो के पास ली गई तस्वीर"
       ],
       [
@@ -1205,6 +1233,10 @@
       "आपकी पूछताछ भेजी जा रही है…",
       "पूछताछ भेजे जाने की पुष्टि नहीं हो सकी।",
       "हमें ईमेल करें"
+    ],
+    "spanish_prices": [
+      "स्पेनिश की आमने-सामने कक्षाओं की फ़ीस देखें",
+      "PDF डाउनलोड करें"
     ]
   }
 }

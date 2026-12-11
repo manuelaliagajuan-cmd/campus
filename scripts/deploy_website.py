@@ -30,6 +30,7 @@ LOCALE_DIRS = tuple(route(lang).strip('/') for lang in LANGUAGES if lang != 'es'
 PUBLIC_DIRS = ('cec-assets', *(part for directory in LOCALE_DIRS for part in (directory, directory + '/thanks')))
 PROTECTED_URLS = ('aviso-legal', 'cookies', 'gracias')
 CONTACT_ENDPOINT = 'contacto.php'
+SPANISH_PRICES = 'pdf/precios-espanol-cec-2026-2027.pdf'
 OVERWRITTEN = ('index.html', 'robots.txt', 'sitemap.xml', 'comprar.html', 'privacidad.html')
 ORIGINAL = {
     'privacidad.html': 'ae6fc68953417fe2f8a46471ee7e24b5f9852a3954493dffd34f46c749496a87',
@@ -45,13 +46,13 @@ def digest(data):
 
 
 def release_files():
-    names = [CONTACT_ENDPOINT, *OVERWRITTEN]
+    names = [CONTACT_ENDPOINT, SPANISH_PRICES, *OVERWRITTEN]
     names += [f'{directory}/index.html' for directory in PUBLIC_DIRS[1:]]
     names += [p.as_posix() for p in (ROOT / 'cec-assets').iterdir()
               if p.suffix in {'.css', '.js', '.webp', '.svg', '.png', '.woff2', '.woff'}]
     names = [name.removeprefix('website/') for name in names]
     files = {name: (ROOT / name).read_bytes() for name in names}
-    return dict(sorted(files.items(), key=lambda entry: (entry[0] != CONTACT_ENDPOINT, entry[0] == 'index.html', entry[0])))
+    return dict(sorted(files.items(), key=lambda entry: (entry[0] not in {CONTACT_ENDPOINT, SPANISH_PRICES}, entry[0] == 'index.html', entry[0])))
 
 
 def fetch(path, release='', status=200):
@@ -122,6 +123,7 @@ class RemoteFiles:
 
 def publish(remote, release, files):
     remote.directory(REMOTE)
+    remote.directory(REMOTE + '/pdf')
     for name in PUBLIC_DIRS:
         path = REMOTE + '/' + name
         if remote.mode(path) is not None:

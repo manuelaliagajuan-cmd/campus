@@ -21,7 +21,8 @@ PHONE = '+34966221516'
 ADDRESS = 'Calle Teniente Llorca, 4'
 MAP = 'https://www.google.com/maps/dir/?api=1&amp;destination=' + quote(ADDRESS + ', 03009 Alicante')
 LOGO_VERSION = 'cec-45'
-STYLE_VERSION = 'cec-contacto'
+STYLE_VERSION = 'cec-precios'
+SPANISH_PRICES_PATH = '/pdf/precios-espanol-cec-2026-2027.pdf'
 MAP_EMBED = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3128.78517432987!2d-0.48979642356693726!3d38.3539539785857!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd6237ab3904eaa9%3A0x6651a8028a44e813!2sC.%20Teniente%20Llorca%2C%204%2C%2003009%20Alicante!5e0!3m2!1ses!2ses!4v1791133835151!5m2!1ses!2ses'
 ARROW = '<span aria-hidden="true">→</span>'
 VERSIONS = {lang: DOMAIN + route(lang) for lang in LANGUAGES} | {'x-default': DOMAIN + route('es')}
@@ -66,11 +67,19 @@ def card(t, idx):
     image, css = photos[idx]
     if image == 'hero':
         image = 'small'
-    link = {
-        0: button(cta, 'https://speakyu.com', 'text-link', 'target="_blank" rel="noopener noreferrer"'),
-        1: f'<span class="status">{escape(cta)}</span>',
-        2: button(cta, '#contacto', 'text-link', 'data-topic="rental"')
-    }[idx]
+    if idx == 0:
+        prices, download = t['spanish_prices']
+        view = button(prices, SPANISH_PRICES_PATH, 'text-link', 'target="_blank" rel="noopener" hreflang="es"')
+        online = button(cta, 'https://speakyu.com', 'text-link', 'target="_blank" rel="noopener noreferrer"')
+        link = (
+            f'<div class="card-actions">{view}'
+            f'<a class="pdf-download" href="{SPANISH_PRICES_PATH}" hreflang="es" download>{escape(download)}</a>'
+            f'{online}</div>'
+        )
+    elif idx == 1:
+        link = f'<span class="status">{escape(cta)}</span>'
+    else:
+        link = button(cta, '#contacto', 'text-link', 'data-topic="rental"')
     return f'<article class="card" data-reveal><div class="image-frame">{photo(image, alt, css)}</div><div class="card-copy"><h3>{name}</h3><p>{body}</p>{link}</div></article>'
 
 

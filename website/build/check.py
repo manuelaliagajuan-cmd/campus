@@ -63,6 +63,11 @@ for page_path, lang, url in pages:
         assert maps[0]['src'].startswith('https://www.google.com/maps/embed?pb=')
         assert maps[0]['loading'] == 'lazy' and maps[0]['title']
         anchors = page.attrs('a')
+        price_pdf = '/pdf/precios-espanol-cec-2026-2027.pdf'
+        price_links = [a for a in anchors if a.get('href') == price_pdf]
+        assert len(price_links) == 2 and any('download' in a for a in price_links)
+        assert any(a.get('target') == '_blank' for a in price_links)
+        assert (ROOT / price_pdf.lstrip('/')).read_bytes().startswith(b'%PDF-')
         assert {a['data-language'] for a in anchors if 'data-language' in a} == set(LANGUAGES)
         assert any(a.get('id') == 'btn-arriba' and a['href'] == '#top' for a in anchors)
         assert any(a.get('id') == 'btn-whatsapp' and a['href'].startswith('https://wa.me/34966221516?') for a in anchors)
