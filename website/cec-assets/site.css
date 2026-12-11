@@ -1,6 +1,4 @@
-@font-face{font-family:Nexa;src:local("Nexa ExtraLight");font-weight:300;font-display:swap}
-@font-face{font-family:Nexa;src:local("Nexa Heavy");font-weight:800;font-display:swap}
-:root{--blue:#212a5e;--mid:#4d557e;--line:#d3d4df;--wash:#e9eaef;--white:#fff;--black:#000;--pad:clamp(22px,6.2vw,96px);--width:1440px;color:var(--blue);background:var(--white);font:300 17px/1.53 Nexa,Arial,sans-serif}
+:root{--blue:#212a5e;--mid:#4d557e;--line:#d3d4df;--wash:#e9eaef;--white:#fff;--black:#000;--pad:clamp(22px,6.2vw,96px);--width:1440px;color:var(--blue);background:var(--white);font:300 17px/1.53 Arial,Helvetica,sans-serif}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:104px}
 body{margin:0}
@@ -70,6 +68,11 @@ button{border:0;background:none}
 .card-copy{padding:21px 0 22px;display:flex;flex:1;flex-direction:column;align-items:start;gap:10px}
 .card-copy p{max-width:34ch}
 .card-copy .text-link{margin-top:auto;padding-top:5px}
+.card-actions{display:grid;justify-items:start;gap:4px;margin-top:auto}
+.card-actions .text-link{margin-top:0}
+.card-actions .text-link:first-child{text-decoration:underline}
+.card-actions .text-link:last-child{margin-top:4px}
+.pdf-download{font-size:.84rem;min-height:30px;display:inline-flex;align-items:center}
 .status{background:var(--wash);padding:3px 8px;font-size:.75rem;font-weight:800}
 .text-link{display:inline-flex;align-items:center;gap:10px;min-height:34px;text-decoration:none}
 .text-link:hover{text-decoration:underline}
@@ -175,7 +178,7 @@ dialog::backdrop{background:#212a5edb}
 .language summary{display:grid;place-items:center;min-height:44px;min-width:44px;font-size:.82rem;list-style:none;padding-inline:5px}
 .language summary::-webkit-details-marker{display:none}
 .language-options{position:absolute;inset-block-start:100%;inset-inline-end:0;min-width:164px;background:var(--white);border:1px solid var(--line);box-shadow:0 6px 20px #212a5e24;padding:4px;max-height:calc(100dvh - 82px);overflow:auto}
-.language-options a{display:flex;align-items:center;min-height:36px;padding:4px 12px;font:800 .85rem/1.35 Nexa,Arial,sans-serif}
+.language-options a{display:flex;align-items:center;min-height:36px;padding:4px 12px;font:800 .85rem/1.35 Arial,Helvetica,sans-serif}
 .language-options a:hover,.language-options [aria-current]{background:var(--wash);text-decoration:none}
 .floating-button{position:fixed;bottom:max(18px,env(safe-area-inset-bottom));display:grid;place-items:center;width:52px;height:52px;z-index:2;border-radius:50%;border:1px solid var(--wash);background:var(--blue);color:var(--white);box-shadow:0 4px 16px #212a5e35;text-decoration:none}
 .floating-button:hover{background:var(--mid)}
