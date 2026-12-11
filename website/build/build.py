@@ -133,7 +133,7 @@ def room(t, idx):
     return f'''<article class="room{' reverse' if idx else ''}" id="{key}" data-reveal>
     <div class="room-media">{media}</div>
     <div class="room-info"><p class="eyebrow">{capacity}</p><h3>{name}</h3><p>{description}</p>
-    {line_list(features, 'facts')}{button(t["info"], "#contacto", "button", f'data-topic="{key}"')}</div>
+    {line_list(features, 'facts')}{button(t["info"], "#contacto", "button", 'data-topic="rental"')}</div>
     </article>'''
 
 
@@ -142,7 +142,7 @@ def form(t, lang):
     sending, error, email_link = t['form_status']
     waitlist_title, _, optional_message, levels = t['waitlist']
     options = ''.join(f'<option value="{escape(label)}" data-key="{key}">{escape(label)}</option>'
-                      for key, label in zip(('general','languages','rental','small','large'), t['topics']))
+                      for key, label in zip(('general','languages','rental'), t['topics'], strict=True))
     waitlist_options = ''.join(
         f'<option value="{key}" data-waitlist-option>{escape(label)}</option>'
         for key, label in zip(WAITLIST_LEVELS, levels, strict=True)
