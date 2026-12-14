@@ -50,7 +50,10 @@ class TeacherAvailability
                     $from = max($from, (int) (ceil(($now->hour * 60 + $now->minute) / 15) * 15));
                 }$parts = [[$from, $to]];
                 foreach ($feed['busy'] as $busy) {
-                    if ($busy['teacher_id'] !== $w['teacher_id'] || isset($busy['date']) && $busy['date'] !== $date->toDateString() || isset($busy['weekday']) && $busy['weekday'] !== $weekday) {
+                    if ($busy['teacher_id'] !== $w['teacher_id'] || isset($busy['date']) && $busy['date'] !== $date->toDateString() || isset($busy['weekday']) && $busy['weekday'] !== $weekday
+                        || isset($busy['from']) && $busy['from'] > $date->toDateString()
+                        || isset($busy['until']) && $busy['until'] < $date->toDateString()
+                        || in_array($date->toDateString(), $busy['except'] ?? [], true)) {
                         continue;
                     }$a = self::minute($busy['start']);
                     $b = self::minute($busy['end']);
