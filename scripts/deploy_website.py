@@ -27,7 +27,8 @@ sys.path.insert(0, str(ROOT / 'build'))
 from localize import LANGUAGES, route
 
 LOCALE_DIRS = tuple(route(lang).strip('/') for lang in LANGUAGES if lang != 'es')
-PUBLIC_DIRS = ('cec-assets', *(part for directory in LOCALE_DIRS for part in (directory, directory + '/thanks')))
+PUBLIC_DIRS = ('cec-assets', 'refuerzo-academico',
+               *(part for directory in LOCALE_DIRS for part in (directory, directory + '/thanks')))
 PROTECTED_URLS = ('aviso-legal', 'cookies', 'gracias')
 CONTACT_ENDPOINT = 'contacto.php'
 SPANISH_PRICES = 'pdf/precios-espanol-cec-2026-2027.pdf'
@@ -46,7 +47,7 @@ def digest(data):
 
 
 def release_files():
-    names = [CONTACT_ENDPOINT, SPANISH_PRICES, *OVERWRITTEN, 'refuerzo-academico/index.html']
+    names = [CONTACT_ENDPOINT, SPANISH_PRICES, *OVERWRITTEN]
     names += [f'{directory}/index.html' for directory in PUBLIC_DIRS[1:]]
     names += [p.as_posix() for p in (ROOT / 'cec-assets').iterdir()
               if p.suffix in {'.css', '.js', '.webp', '.svg', '.png', '.woff2', '.woff'}]
