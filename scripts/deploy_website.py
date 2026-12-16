@@ -27,7 +27,7 @@ sys.path.insert(0, str(ROOT / 'build'))
 from localize import LANGUAGES, route
 
 LOCALE_DIRS = tuple(route(lang).strip('/') for lang in LANGUAGES if lang != 'es')
-PUBLIC_DIRS = ('cec-assets', 'refuerzo-academico',
+PUBLIC_DIRS = ('cec-assets', 'refuerzo-academico', 'idiomas',
                *(part for directory in LOCALE_DIRS for part in (directory, directory + '/thanks')))
 PROTECTED_URLS = ('aviso-legal', 'cookies', 'gracias')
 CONTACT_ENDPOINT = 'contacto.php'

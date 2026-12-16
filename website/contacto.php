@@ -100,6 +100,7 @@ $phone = cec_field('Telefono');
 $topic = cec_field('Motivo');
 $message = cec_field('Mensaje');
 $lang = cec_field('_lang');
+$englishWaitlist = $topic === 'waitlist-english';
 $waitlistLevel = match ($topic) {
     'waitlist-primary' => 'Primaria',
     'waitlist-secondary' => 'ESO',
@@ -110,7 +111,7 @@ if (($_POST['_honey'] ?? '') !== '' || cec_field('Acepta_Privacidad') !== 'Sí'
     || $name === '' || strlen($name) > 480 || strlen($email) > 254
     || strpbrk($email, "\r\n") !== false || !filter_var($email, FILTER_VALIDATE_EMAIL)
     || strlen($phone) > 140 || $topic === '' || strlen($topic) > 320
-    || ($message === '' && $waitlistLevel === null) || strlen($message) > 12000
+    || ($message === '' && $waitlistLevel === null && !$englishWaitlist) || strlen($message) > 12000
     || !in_array($lang, CEC_LANGUAGES, true)) {
     cec_response(422);
 }
@@ -119,6 +120,10 @@ $mailTopic = $waitlistLevel === null ? $topic : 'Lista de espera · Refuerzo aca
 $subject = $waitlistLevel === null
     ? 'Nueva consulta web | CEC Alicante'
     : 'Lista de espera - ' . $waitlistLevel . ' | CEC Alicante';
+if ($englishWaitlist) {
+    $mailTopic = 'Lista de espera · Inglés';
+    $subject = '=?UTF-8?B?' . base64_encode('Lista de espera - Inglés | CEC Alicante') . '?=';
+}
 $body = implode("\r\n", [
     'Nombre: ' . $name,
     'Correo electrónico: ' . $email,
