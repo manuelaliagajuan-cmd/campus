@@ -17,7 +17,12 @@
 .ref-hero h1{max-width:11ch;margin:.29em 0;line-height:.98;font-size:clamp(3rem,5.8vw,5.6rem)}
 .ref-hero-lead{font-size:clamp(1.05rem,2vw,1.5rem);max-width:33ch}
 .ref-status{margin:1rem 0 1.4rem;font-size:.92rem;color:#e3e7f8}
-.ref-white-button{background:#fff;color:var(--blue)}
+.ref-page .button-cut{position:relative;isolation:isolate;border-color:transparent;background:transparent}
+.ref-page .button-cut:hover{background:transparent}
+.ref-header-action.button-cut::before{background:var(--blue)}
+.ref-header-action.button-cut:hover::before{background:var(--mid)}
+.ref-white-button{color:var(--blue)}
+.ref-white-button:focus-visible{outline-color:var(--white)}
 .ref-hero-media{position:absolute;inset:0 0 0 42%;clip-path:polygon(24% 0,100% 0,100% 100%,0 100%)}
 .ref-hero-media img,.ref-method>img{width:100%;height:100%;object-fit:cover}
 .ref-hero-media img{object-position:center}
