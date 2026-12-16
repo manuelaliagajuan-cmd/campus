@@ -109,6 +109,26 @@ function initCec() {
     messageLabel.hidden = waitlistSelected;
     optionalMessage.hidden = !waitlistSelected;
   }
+  // The refuerzo page links to this form instead of maintaining another copy.
+  const educationStage = address.searchParams.get('etapa');
+  const educationTopics = new Map([
+    ['primaria', 'waitlist-primary'],
+    ['eso', 'waitlist-secondary'],
+    ['bachillerato', 'waitlist-baccalaureate'],
+  ]);
+  if (educationTopics.has(educationStage)) {
+    topic.value = educationTopics.get(educationStage);
+  } else if (educationStage === 'elegir') {
+    const prompt = new Option('Selecciona tu etapa educativa', '', true, true);
+    prompt.disabled = true;
+    topic.prepend(prompt);
+    topic.value = '';
+    topic.required = true;
+  }
+  if (educationTopics.has(educationStage) || educationStage === 'elegir') {
+    address.searchParams.delete('etapa');
+    history.replaceState(null, '', address);
+  }
   topic.addEventListener('change', updateMessageRequirement);
   window.addEventListener('pageshow', updateMessageRequirement);
   updateMessageRequirement();

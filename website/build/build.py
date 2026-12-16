@@ -93,7 +93,7 @@ def waitlist(t):
     </div>'''
 
 
-def card(t, idx):
+def card(t, idx, lang):
     name, body, cta, alt = t['cards'][idx]
     photos = [('languages', 'portrait'), ('study', ''), ('small', 'room-crop')]
     image, css = photos[idx]
@@ -109,7 +109,7 @@ def card(t, idx):
         )
     elif idx == 1:
         status = f'<span class="status">{escape(cta)}</span>'
-        actions = waitlist(t)
+        actions = (button('Conocer el refuerzo académico', '/refuerzo-academico/', 'text-link') if lang == 'es' else '') + waitlist(t)
     else:
         actions = button(cta, '#contacto', 'text-link card-rental', 'data-topic="rental"')
     return f'<article class="card" data-reveal><div class="image-frame">{photo(image, alt, css)}</div><div class="card-copy">{status}<h3>{name}</h3><p>{body}</p>{actions}</div></article>'
@@ -168,6 +168,8 @@ def body(lang):
     t = TEXT[lang]
     home = route(lang)
     nav = ''.join(f'<a href="#{section}">{label}</a>' for section, label in zip(SECTIONS, t['nav']))
+    if lang == 'es':
+        nav = nav.replace('<a href="#cursos">Formación</a>', '<details class="formation-menu"><summary>Formación</summary><div class="formation-links"><a href="#cursos">Toda la formación</a><a href="/refuerzo-academico/">Refuerzo académico</a></div></details>', 1)
     langs = ''.join(
         f'''<a href="{route(locale)}?lang={locale}" data-language="{locale}" hreflang="{locale}" lang="{locale}"{' aria-current="page"' if lang == locale else ''}><bdi>{name}</bdi></a>'''
         for locale, (name, _, _) in LANGUAGES.items()
@@ -200,7 +202,7 @@ def body(lang):
   </section>
   <section class="wrap section" id="cursos">
     <div class="section-head"><h2>{t['areas']}</h2></div>
-    <div class="cards">{''.join(card(t, i) for i in range(3))}</div>
+    <div class="cards">{''.join(card(t, i, lang) for i in range(3))}</div>
   </section>
   <section class="spaces section" id="aulas"><div class="wrap">
     <div class="section-head"><h2>{t['nav'][1]}</h2><p>{t['spaces_intro']}</p></div>
@@ -283,6 +285,8 @@ def head(lang):
 
 
 def document(lang):
+    extra_styles = '<link rel="stylesheet" href="/cec-assets/refuerzo.css?v=1">\n' if lang == 'es' else ''
+    script_version = 'cec-refuerzo' if lang == 'es' else SCRIPT_VERSION
     return f'''<!doctype html>
 <html lang="{lang}" dir="{LANGUAGES[lang][2]}">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -290,7 +294,7 @@ def document(lang):
 <link rel="icon" href="{asset('favicon.png')}">
 <script src="{asset('language.js')}?v=cec-es"></script>
 <link rel="stylesheet" href="{asset('site.css')}?v={STYLE_VERSION}">
-<script src="{asset('site.js')}?v={SCRIPT_VERSION}" defer></script>
+{extra_styles}<script src="{asset('site.js')}?v={script_version}" defer></script>
 </head><body id="top">{body(lang)}</body></html>'''
 
 
@@ -314,6 +318,7 @@ def build():
         for code, url in VERSIONS.items():
             ET.SubElement(entry, f'{{{xhtml}}}link', rel='alternate', hreflang=code, href=url)
     ET.SubElement(ET.SubElement(sitemap, 'url'), 'loc').text = DOMAIN + '/comprar.html'
+    ET.SubElement(ET.SubElement(sitemap, 'url'), 'loc').text = DOMAIN + '/refuerzo-academico/'
     ET.indent(sitemap)
     ET.ElementTree(sitemap).write(PUBLIC / 'sitemap.xml', encoding='utf-8', xml_declaration=True)
 
