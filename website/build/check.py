@@ -95,7 +95,18 @@ for page_path, lang, url in pages:
         for source in attrs.get('srcset', '').split(','):
             if source.strip().startswith('/cec-assets/'):
                 assert (ROOT / source.strip().split()[0].lstrip('/')).is_file(), source
+refuerzo = Page(ROOT / 'refuerzo-academico/index.html')
+assert len(refuerzo.attrs('h1')) == 1
+assert [a['href'] for a in refuerzo.attrs('link') if a.get('rel') == 'canonical'] == [DOMAIN + '/refuerzo-academico/']
+assert refuerzo.schema
+assert not refuerzo.attrs('form')
+assert all('alt' in a and (ROOT / a['src'].split('?')[0].lstrip('/')).is_file() for a in refuerzo.attrs('img'))
+preinscription = [parse_qs(urlsplit(a['href']).query) for a in refuerzo.attrs('a') if 'etapa=' in a.get('href', '')]
+assert {q['etapa'][0] for q in preinscription} == {'primaria', 'eso', 'bachillerato', 'elegir'}
+assert all(q['section'] == ['enquiry'] for q in preinscription)
+home = Page(ROOT / 'index.html')
+assert sum(a.get('href') == '/refuerzo-academico/' for a in home.attrs('a')) >= 2
 sitemap = ET.parse(ROOT / 'sitemap.xml')
-assert {e.text for e in sitemap.findall('.//{*}loc')} == {*VERSIONS.values(), DOMAIN + '/comprar.html'}
+assert {e.text for e in sitemap.findall('.//{*}loc')} == {*VERSIONS.values(), DOMAIN + '/comprar.html', DOMAIN + '/refuerzo-academico/'}
 assert 'Sitemap: https://cecalicante.es/sitemap.xml' in (ROOT / 'robots.txt').read_text()
 print('PASS: public URLs, language hints, canonicals, schema, form target, sitemap and assets.')

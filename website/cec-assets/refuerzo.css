@@ -1,0 +1,78 @@
+/* CEC Alicante · Refuerzo académico */
+.formation-menu{position:relative}
+.formation-menu summary{list-style:none;padding:.55rem 0}
+.formation-menu summary::-webkit-details-marker{display:none}
+.formation-menu[open] .formation-links{display:grid}
+.formation-links{display:none;position:absolute;z-index:4;top:100%;left:0;min-width:13rem;background:#fff;border:1px solid var(--line);padding:.5rem;box-shadow:0 .7rem 2rem #212a5e15}
+.formation-links a{display:block;padding:.68rem;text-decoration:none}
+.formation-links a:hover,.formation-links a:focus-visible{background:var(--wash)}
+.ref-header{background:var(--white);border-bottom:1px solid var(--line)}
+.ref-header-inner{display:flex;align-items:center;gap:clamp(.65rem,2.4vw,2.2rem);min-height:84px}
+.ref-header nav,.ref-footer nav{display:flex;flex-wrap:wrap;gap:clamp(.55rem,2vw,1.5rem);margin-inline-start:auto}
+.ref-header nav a,.ref-footer nav a{font-weight:700;text-decoration:none}
+.ref-header nav a:hover,.ref-footer nav a:hover{text-decoration:underline}
+.ref-header-action{white-space:nowrap}
+.ref-hero{position:relative;display:grid;grid-template-columns:52% 48%;min-height:clamp(420px,36vw,610px);isolation:isolate;background:var(--blue);color:white;overflow:hidden}
+.ref-hero-copy{align-self:center;z-index:1;padding:clamp(3rem,6vw,6.5rem) 2rem clamp(3rem,6vw,6.5rem) max(var(--pad),calc((100vw - var(--width))/2 + var(--pad)))}
+.ref-hero h1{max-width:11ch;margin:.29em 0;line-height:.98;font-size:clamp(3rem,5.8vw,5.6rem)}
+.ref-hero-lead{font-size:clamp(1.05rem,2vw,1.5rem);max-width:33ch}
+.ref-status{margin:1rem 0 1.4rem;font-size:.92rem;color:#e3e7f8}
+.ref-white-button{background:#fff;color:var(--blue)}
+.ref-hero-media{position:absolute;inset:0 0 0 42%;clip-path:polygon(24% 0,100% 0,100% 100%,0 100%)}
+.ref-hero-media img,.ref-method>img{width:100%;height:100%;object-fit:cover}
+.ref-hero-media img{object-position:center}
+.ref-hero-media figcaption{position:absolute;right:1rem;bottom:.65rem;background:var(--blue);color:#fff;padding:.2rem .45rem;font-size:.76rem}
+.ref-section{padding-block:clamp(2.8rem,6vw,6rem)}
+.ref-section h2{max-width:23ch;margin-bottom:1.55rem}
+.ref-stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.1rem,3vw,2.8rem)}
+.ref-stage{border-top:3px solid var(--blue);padding-top:1.15rem;display:flex;flex-direction:column;align-items:flex-start}
+.ref-stage p{margin:.65rem 0 1.25rem}
+.ref-stage .button{margin-top:auto}
+.ref-method{display:grid;grid-template-columns:minmax(0,45fr) minmax(0,55fr);background:var(--wash)}
+.ref-method img{clip-path:polygon(0 0,100% 0,86% 100%,0 100%);object-position:center}
+.ref-method-copy{padding:clamp(2.2rem,4vw,4.4rem) var(--pad) clamp(2.2rem,4vw,4.4rem) 0}
+.ref-method dl{display:grid;gap:.2rem;margin:1.4rem 0 0}
+.ref-method dl>div{border-top:1px solid var(--line);padding:.73rem 0}
+.ref-method dt{font-weight:800;font-size:1.12rem}
+.ref-method dd{margin:.16rem 0 0}
+.ref-team{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:1.1rem}
+.ref-team h2{margin:0}
+.ref-space{background:#f1f3f8}
+.ref-space .eyebrow{margin-bottom:.65rem}
+.ref-intro{max-width:65ch;margin:-.3rem 0 1.35rem}
+.ref-gallery{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:1rem}
+.ref-gallery img{width:100%;aspect-ratio:16 / 10;object-fit:cover;clip-path:polygon(0 0,calc(100% - 1.4rem) 0,100% 1.4rem,100% 100%,0 100%)}
+.ref-gallery figcaption{margin-top:.45rem;color:var(--mid);font-size:.87rem}
+.ref-video{margin-top:1.4rem;padding:1rem 0;border-top:1px solid var(--line)}
+.ref-video p{margin-top:.36rem}
+.ref-faq details{border-top:1px solid var(--line);padding:1rem 0}
+.ref-faq details:last-child{border-bottom:1px solid var(--line)}
+.ref-faq details p{max-width:71ch;margin:.6rem 0 0}
+.ref-final{background:var(--blue);color:white}
+.ref-final .wrap{display:flex;align-items:center;justify-content:space-between;gap:1.2rem;padding-block:2.6rem;flex-wrap:wrap}
+.ref-footer{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap;padding-block:1.5rem}
+.ref-footer .logo{width:175px}
+@media(min-width:861px) and (prefers-reduced-motion:no-preference){
+ .ref-hero-copy{animation:ref-enter .45s ease-out both}
+ @keyframes ref-enter{from{transform:translateY(8px);opacity:.84}to{transform:none;opacity:1}}
+}
+@media(max-width:860px){
+ .formation-links{position:static;box-shadow:none}
+ .ref-header-inner{flex-wrap:wrap;padding-block:.7rem;gap:.7rem}
+ .ref-header nav{order:3;flex-basis:100%;margin:0}
+ .ref-header-action{margin-inline-start:auto}
+ .ref-hero{grid-template-columns:1fr}
+ .ref-hero-copy{padding:2.5rem var(--pad)}
+ .ref-hero-media{position:relative;inset:auto;clip-path:none}
+ .ref-hero-media img{aspect-ratio:16 / 10;height:auto}
+ .ref-method{grid-template-columns:1fr}
+ .ref-method img{clip-path:none;aspect-ratio:16 / 8;height:auto}
+ .ref-method-copy{padding:2.4rem var(--pad)}
+}
+@media(max-width:650px){
+ .ref-stages,.ref-gallery,.ref-team{grid-template-columns:1fr}
+ .ref-stage .button,.ref-final .button{max-width:100%}
+ .ref-header .logo{width:145px}
+ .ref-header-action{padding-inline:.75rem;font-size:.8rem}
+ .ref-footer nav{margin:0}
+}
