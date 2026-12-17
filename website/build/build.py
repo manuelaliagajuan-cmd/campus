@@ -31,7 +31,8 @@ CHROME_ASSETS = '\n'.join((
     '<script src="/cec-assets/language.js?v=cec-nav-1"></script>',
     f'<script src="/cec-assets/site.js?v={SCRIPT_VERSION}" defer></script>',
 ))
-SERVICES = ('idiomas', 'refuerzo-academico', 'alquiler-de-aulas')
+SERVICES = ('idiomas', 'refuerzo-academico', 'alquiler-de-aulas', 'sobre-nosotros')
+ABOUT_BUTTONS = {'es': 'Conócenos', 'en': 'Get to know us', 'fr': 'Découvrez-nous', 'ru': 'Познакомьтесь с нами', 'uk': 'Дізнайтеся про нас', 'zh-CN': '了解我们', 'ar': 'تعرّف علينا', 'hi': 'हमारे बारे में जानें'}
 SERVICE_BUTTONS = {
     'es': ('Ver idiomas', 'Ver refuerzo académico', 'Ver alquiler de aulas'),
     'en': ('Explore languages', 'Explore academic support', 'Explore room hire'),
@@ -192,7 +193,7 @@ def header(lang, current='', is_home=False):
     </details>
     <a href="{home_section('aulas')}" data-section="aulas">{t['nav'][1]}</a>
     <a href="/alquiler-de-aulas/" hreflang="es"{current_attr('alquiler-de-aulas')}>{t['nav'][2]}</a>
-    <a href="{home_section('nosotros')}" data-section="nosotros">{t['nav'][3]}</a>
+    <a href="/sobre-nosotros/" hreflang="es"{current_attr('sobre-nosotros')}>{t['nav'][3]}</a>
     <a href="{home_section('contacto')}" data-section="contacto">{t['nav'][4]}</a>'''
     selected_language = ' aria-current="page"'
     langs = ''.join(
@@ -250,7 +251,7 @@ def body(lang):
     {line_list(t['audience'])}
   </div></section>
   <section class="section wrap about" id="nosotros" data-reveal>
-    <div class="about-grid"><div><p class="eyebrow">{t['nav'][3]}</p><h2>{t['about_title']}</h2><p>{t['about_copy']}</p></div>
+    <div class="about-grid"><div><p class="eyebrow">{t['nav'][3]}</p><h2>{t['about_title']}</h2><p>{t['about_copy']}</p><div class="actions"><a class="button" href="/sobre-nosotros/" hreflang="es">{ABOUT_BUTTONS[lang]}</a></div></div>
     <figure class="founder"><div class="image-frame">{photo('languages', founder)}</div><figcaption>{founder}</figcaption></figure></div>
   </section>
   <section class="section contact" id="contacto"><span id="faqs"></span><div class="wrap contact-grid">

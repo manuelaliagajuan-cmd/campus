@@ -132,6 +132,14 @@ gallery = [a for a in rental.attrs('button') if 'data-gallery' in a]
 assert len(gallery) >= 5 and all((ROOT / a['data-full'].lstrip('/')).is_file() for a in gallery)
 assert any(urlsplit(a['href']).hostname == 'www.google.com' for a in rental.attrs('a'))
 
+about = Page(ROOT / 'sobre-nosotros/index.html')
+assert len(about.attrs('h1')) == 1
+assert [a['href'] for a in about.attrs('link') if a.get('rel') == 'canonical'] == [DOMAIN + '/sobre-nosotros/']
+assert about.schema and any(a.get('href') == '/sobre-nosotros/' and a.get('aria-current') == 'page' for a in about.attrs('a'))
+assert all('alt' in a and (ROOT / urlsplit(a['src']).path.lstrip('/')).is_file() for a in about.attrs('img'))
+assert sum(a.get('href') == '/sobre-nosotros/' for a in home.attrs('a')) >= 2
+assert (ROOT / 'cec-assets/about.css').is_file()
+
 chrome_pages = [*ROOT.glob('*/index.html'), *ROOT.glob('*/thanks/index.html'),
                 *(ROOT / f'{name}.html' for name in ('index', 'comprar', 'aviso-legal', 'privacidad', 'cookies', 'gracias'))]
 for path in chrome_pages:
@@ -140,12 +148,12 @@ for path in chrome_pages:
     assert len([a for a in page.attrs('footer') if 'footer' in a.get('class', '').split()]) == 1, path
     assert {a['data-language'] for a in page.attrs('a') if 'data-language' in a} == set(LANGUAGES), path
     assert all(any(a.get('href') == f'/{slug}/' for a in page.attrs('a'))
-               for slug in ('idiomas', 'refuerzo-academico', 'alquiler-de-aulas')), path
+               for slug in ('idiomas', 'refuerzo-academico', 'alquiler-de-aulas', 'sobre-nosotros')), path
 
 for path in ('cookies', 'privacidad'):
     legal = Page(ROOT / f'{path}.html')
     assert [a['href'] for a in legal.attrs('link') if a.get('rel') == 'canonical'] == [f'{DOMAIN}/{path}']
 sitemap = ET.parse(ROOT / 'sitemap.xml')
-assert {e.text for e in sitemap.findall('.//{*}loc')} == {*VERSIONS.values(), DOMAIN + '/comprar.html', DOMAIN + '/refuerzo-academico/', DOMAIN + '/idiomas/', DOMAIN + '/alquiler-de-aulas/'}
+assert {e.text for e in sitemap.findall('.//{*}loc')} == {*VERSIONS.values(), DOMAIN + '/comprar.html', DOMAIN + '/refuerzo-academico/', DOMAIN + '/idiomas/', DOMAIN + '/alquiler-de-aulas/', DOMAIN + '/sobre-nosotros/'}
 assert 'Sitemap: https://cecalicante.es/sitemap.xml' in (ROOT / 'robots.txt').read_text()
 print('PASS: public URLs, language hints, canonicals, schema, form target, sitemap and assets.')
