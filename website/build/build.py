@@ -234,7 +234,7 @@ def body(lang):
     <div class="hero-copy"><p class="eyebrow">Campoamor · Alicante</p><h1 id="page-title" tabindex="-1">{t['hero']}</h1><p>{t['intro']}</p>
       <div class="actions">{button(t['hero_actions'][0], '#cursos', 'button button-cut')}{button(t['hero_actions'][1], '/alquiler-de-aulas/', 'button outline')}</div>
     </div>
-    <figure class="hero-image">{photo('recepcion-entrada', t['hero_alt'], hero=True)}<figcaption>{t['hero_caption']}</figcaption></figure>
+    <figure class="hero-image">{photo('recepcion-entrada', t['hero_alt'], hero=True)}</figure>
   </section>
   <section class="wrap section" id="cursos">
     <div class="section-head"><h2>{t['areas']}</h2></div>
