@@ -27,11 +27,13 @@ sys.path.insert(0, str(ROOT / 'build'))
 from localize import LANGUAGES, route
 
 LOCALE_DIRS = tuple(route(lang).strip('/') for lang in LANGUAGES if lang != 'es')
-PUBLIC_DIRS = ('cec-assets', 'refuerzo-academico', 'idiomas',
+PUBLIC_DIRS = ('cec-assets', 'refuerzo-academico', 'idiomas', 'alquiler-de-aulas',
                *(part for directory in LOCALE_DIRS for part in (directory, directory + '/thanks')))
-PROTECTED_URLS = ('aviso-legal', 'gracias')
-COOKIE_PATHS = ('cookies', 'cookies.html')
-COOKIE_ORIGINAL = 'a9da21985e35d737dfd679b2c70f772acb54031f901b33a40983f320412217f0'
+LEGACY_ORIGINAL = {
+    'aviso-legal': '08dd9a6ab5447212708619454bd561338229b8c3626bd2dc2ecb99b32b76ddf4',
+    'gracias': '782fa77e536ec308556b198a401b4d3a43bf19cbd4001ea168dbb73741314c21',
+    'cookies': 'a9da21985e35d737dfd679b2c70f772acb54031f901b33a40983f320412217f0',
+}
 CONTACT_ENDPOINT = 'contacto.php'
 SPANISH_PRICES = 'pdf/precios-espanol-cec-2026-2027.pdf'
 OVERWRITTEN = ('index.html', 'robots.txt', 'sitemap.xml', 'comprar.html', 'privacidad.html')
@@ -136,26 +138,30 @@ def publish(remote, release, files):
 
     manifest_bytes = remote.read(MANIFEST)
     managed = json.loads(manifest_bytes) if manifest_bytes else {}
-    # IONOS can expose a legal page under both the extensionless URL and .html.
-    # Update its existing physical files only, and allow only the reviewed original.
-    cookie_document = (ROOT / 'cookies.html').read_bytes()
-    existing_cookie_paths = [name for name in COOKIE_PATHS if remote.mode(REMOTE + '/' + name) is not None]
-    if not existing_cookie_paths:
-        raise RuntimeError('No se encontró el archivo de la política de cookies.')
-    files = {**files, **dict.fromkeys(existing_cookie_paths, cookie_document)}
+    # Keep both public aliases in sync when IONOS has separate physical files.
+    legacy_documents = {}
+    files = dict(files)
+    for slug in LEGACY_ORIGINAL:
+        content = (ROOT / f'{slug}.html').read_bytes()
+        legacy_documents[slug] = content
+        aliases = (slug, f'{slug}.html')
+        existing = [name for name in aliases if remote.mode(REMOTE + '/' + name) is not None]
+        if not existing:
+            raise RuntimeError(f'No se encontró el archivo de {slug}.')
+        for name in existing:
+            files[name] = content
     prior = {name: remote.read(REMOTE + '/' + name) for name in files}
     live = fetch('', release)
     if not prior['index.html'] or digest(live) != digest(prior['index.html']):
         raise RuntimeError('El dominio principal no corresponde al index.html de /public.')
     for name, old in prior.items():
-        original = COOKIE_ORIGINAL if name in COOKIE_PATHS else ORIGINAL.get(name)
+        original = LEGACY_ORIGINAL.get(name.removesuffix('.html'), ORIGINAL.get(name))
         allowed = {original, managed.get(name), digest(files[name])}
         if old is not None and digest(old) not in allowed:
             raise RuntimeError(f'Cambios sin revisar en {name}.')
         if old is None and name in OVERWRITTEN:
             raise RuntimeError(f'Falta el archivo anterior: {name}.')
 
-    protected = {url: digest(fetch(url, release)) for url in PROTECTED_URLS}
     remote.directory(PRIVATE, 0o700, create=True)
     backup = PRIVATE + '/' + time.strftime('%Y%m%d-%H%M%SZ', time.gmtime()) + '-' + release[:12]
     remote.directory(backup, 0o700, create=True)
@@ -190,12 +196,9 @@ def publish(remote, release, files):
                 raise RuntimeError(f'La respuesta pública difiere en {name}.')
         if fetch('privacidad', release) != files['privacidad.html']:
             raise RuntimeError('La versión pública de privacidad no coincide.')
-        for path in COOKIE_PATHS:
-            if fetch(path, release) != cookie_document:
-                raise RuntimeError(f'La versión pública de cookies no coincide en {path}.')
-        for path, checksum in protected.items():
-            if digest(fetch(path, release)) != checksum:
-                raise RuntimeError(f'Cambió la ruta protegida {path}.')
+        for slug, expected in legacy_documents.items():
+            if fetch(slug, release) != expected:
+                raise RuntimeError(f'La respuesta pública difiere en {slug}.')
         remote.write(MANIFEST, json.dumps({**managed, **{n: digest(v) for n, v in files.items()}}).encode(), 0o600)
     except Exception:
         for name in reversed(changed):

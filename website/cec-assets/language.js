@@ -9,7 +9,7 @@
   const key = 'cec-language';
   document.addEventListener('click', event => {
     const link = event.target.closest('a[data-language]');
-    if (!link || !versions.has(link.dataset.language.toLowerCase())) return;
+    if (!link || !link.closest('.language-options') || link.origin !== location.origin) return;
     try { localStorage.setItem(key, link.dataset.language); } catch {}
   });
   let saved;

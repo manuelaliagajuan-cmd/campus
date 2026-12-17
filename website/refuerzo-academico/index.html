@@ -14,25 +14,34 @@
   <meta property="og:url" content="https://cecalicante.es/refuerzo-academico/">
   <meta property="og:image" content="https://cecalicante.es/cec-assets/refuerzo-portada.webp">
   <link rel="icon" href="/cec-assets/favicon.png">
-  <link rel="stylesheet" href="/cec-assets/site.css?v=cec-refuerzo">
+<link rel="stylesheet" href="/cec-assets/site.css?v=cec-nav-1">
+<script src="/cec-assets/language.js?v=cec-nav-1"></script>
+<script src="/cec-assets/site.js?v=cec-nav-1" defer></script>
   <link rel="stylesheet" href="/cec-assets/refuerzo.css?v=2">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://cecalicante.es/refuerzo-academico/#pagina","url":"https://cecalicante.es/refuerzo-academico/","name":"Refuerzo escolar en Alicante | CEC","inLanguage":"es","description":"Apoyo escolar en Campoamor para Primaria, ESO y Bachillerato.","about":{"@id":"https://cecalicante.es/#centro"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CEC Alicante","item":"https://cecalicante.es/"},{"@type":"ListItem","position":2,"name":"Refuerzo académico","item":"https://cecalicante.es/refuerzo-academico/"}]}]}
   </script>
 </head>
-<body class="ref-page">
+<body id="top" class="ref-page">
   <a class="skip" href="#contenido">Saltar al contenido</a>
-  <header class="ref-header">
-    <div class="wrap ref-header-inner">
-      <a class="logo" href="/"><img src="/cec-assets/logo.svg?v=cec-45" width="936" height="254" alt="CEC · Centro de Estudios Campoamor"></a>
-      <nav aria-label="Menú principal">
-        <a href="/?section=cursos#cursos">Formación</a>
-        <a href="/?section=aulas#aulas">Espacios</a>
-        <a href="/?section=contacto#contacto">Contacto</a>
-      </nav>
-      <a class="button button-cut ref-header-action" href="/?section=enquiry&amp;etapa=elegir#enquiry">Lista de espera</a>
-    </div>
-  </header>
+<header class="header cec-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="/"><img src="/cec-assets/logo.svg?v=cec-45" width="936" height="254" alt="CEC · Centro de Estudios Campoamor"></a>
+    <button class="menu-toggle" type="button" aria-controls="nav" aria-expanded="false">Menú <span aria-hidden="true">☰</span></button>
+    <nav class="nav" id="nav" aria-label="Menú"><details class="formation-menu">
+      <summary class="active">Formación <span aria-hidden="true">⌄</span></summary>
+      <div class="formation-links"><a href="/?section=cursos#cursos" data-section="cursos">Toda la formación</a><a href="/idiomas/" hreflang="es">Idiomas</a><a href="/refuerzo-academico/" hreflang="es" aria-current="page">Refuerzo académico</a></div>
+    </details>
+    <a href="/?section=aulas#aulas" data-section="aulas">Nuestros espacios</a>
+    <a href="/alquiler-de-aulas/" hreflang="es">Alquiler de aulas</a>
+    <a href="/?section=nosotros#nosotros" data-section="nosotros">Sobre CEC</a>
+    <a href="/?section=contacto#contacto" data-section="contacto">Contacto</a></nav>
+    <details class="language" translate="no">
+      <summary aria-label="Idioma"><span aria-hidden="true">ES ⌄</span></summary>
+      <div class="language-options"><a href="/refuerzo-academico/" data-language="es" hreflang="es" lang="es" aria-current="page"><bdi>Español</bdi></a><a href="/en/" data-language="en" hreflang="en" lang="en"><bdi>English</bdi></a><a href="/ru/" data-language="ru" hreflang="ru" lang="ru"><bdi>Русский</bdi></a><a href="/fr/" data-language="fr" hreflang="fr" lang="fr"><bdi>Français</bdi></a><a href="/ar/" data-language="ar" hreflang="ar" lang="ar"><bdi>العربية</bdi></a><a href="/hi/" data-language="hi" hreflang="hi" lang="hi"><bdi>हिन्दी</bdi></a><a href="/uk/" data-language="uk" hreflang="uk" lang="uk"><bdi>Українська</bdi></a><a href="/zh-cn/" data-language="zh-CN" hreflang="zh-CN" lang="zh-CN"><bdi>简体中文</bdi></a></div>
+    </details>
+  </div>
+</header>
   <main id="contenido">
     <section class="ref-hero" aria-labelledby="titular">
       <div class="ref-hero-copy">
@@ -40,7 +49,7 @@
         <h1 id="titular">Aprender con confianza</h1>
         <p class="ref-hero-lead">Apoyo escolar presencial en Campoamor para Primaria, ESO y Bachillerato.</p>
         <p class="ref-status">Programa en preparación · Lista de espera abierta</p>
-        <a class="button button-cut ref-white-button" href="/?section=enquiry&amp;etapa=elegir#enquiry">Apuntarme a la lista de espera</a>
+        <a class="button button-cut ref-white-button" href="?section=enquiry&amp;etapa=elegir#enquiry">Apuntarme a la lista de espera</a>
       </div>
       <figure class="ref-hero-media">
         <img src="/cec-assets/refuerzo-portada.webp" width="1440" height="960" alt="Un estudiante repasa sus apuntes junto a una tutora" fetchpriority="high" decoding="async">
@@ -53,17 +62,17 @@
         <article class="ref-stage">
           <h3>Primaria</h3>
           <p>Asentar las bases, ganar autonomía y construir una rutina de estudio adaptada a esta etapa.</p>
-          <a class="button outline" href="/?section=enquiry&amp;etapa=primaria#enquiry">Preinscripción en Primaria</a>
+          <a class="button outline" href="?section=enquiry&amp;etapa=primaria#enquiry">Preinscripción en Primaria</a>
         </article>
         <article class="ref-stage">
           <h3>ESO</h3>
           <p>Organizar tareas y exámenes, resolver dudas y encontrar una forma de estudiar que funcione.</p>
-          <a class="button outline" href="/?section=enquiry&amp;etapa=eso#enquiry">Preinscripción en ESO</a>
+          <a class="button outline" href="?section=enquiry&amp;etapa=eso#enquiry">Preinscripción en ESO</a>
         </article>
         <article class="ref-stage">
           <h3>Bachillerato</h3>
           <p>Planificar el estudio con más autonomía, profundizar en los contenidos y preparar las evaluaciones.</p>
-          <a class="button outline" href="/?section=enquiry&amp;etapa=bachillerato#enquiry">Preinscripción en Bachillerato</a>
+          <a class="button outline" href="?section=enquiry&amp;etapa=bachillerato#enquiry">Preinscripción en Bachillerato</a>
         </article>
       </div>
     </section>
@@ -109,14 +118,53 @@
     <section class="ref-final" aria-labelledby="lista">
       <div class="wrap">
         <h2 id="lista">¿Te avisamos cuando haya plazas?</h2>
-        <a class="button button-cut ref-white-button" href="/?section=enquiry&amp;etapa=elegir#enquiry">Unirme a la lista de espera</a>
+        <a class="button button-cut ref-white-button" href="?section=enquiry&amp;etapa=elegir#enquiry">Unirme a la lista de espera</a>
       </div>
     </section>
-  </main>
-  <footer class="wrap ref-footer">
-    <a class="logo" href="/"><img src="/cec-assets/logo.svg?v=cec-45" width="936" height="254" alt="CEC · Centro de Estudios Campoamor"></a>
-    <p>Calle Teniente Llorca, 4 · 03009 Alicante</p>
-    <nav aria-label="Información del centro"><a href="/?section=contacto#contacto">Contacto</a><a href="/privacidad">Privacidad</a></nav>
-  </footer>
+      <section class="section contact">
+      <div class="wrap contact-grid">
+        <div><h2>Lista de espera de refuerzo</h2><p>Elige la etapa educativa y déjanos un contacto para avisarte cuando haya novedades.</p></div>
+        <form id="enquiry" action="/contacto.php" method="post">
+      <input type="hidden" name="_lang" value="es">
+      <p class="form-result" role="status" hidden>Enviando consulta…</p>
+      <p class="form-result" data-form-error role="alert" hidden>No se ha podido confirmar el envío. <a href="mailto:info@cecalicante.es">Escríbenos por correo</a>.</p>
+      <div hidden><input name="_honey" tabindex="-1" autocomplete="off"></div>
+      <label class="field">Nombre<input name="Nombre" maxlength="120" autocomplete="name" required></label>
+      <div class="form-row">
+        <label class="field">Correo electrónico<input name="email" type="email" maxlength="254" autocomplete="email" required></label>
+        <label class="field">Teléfono (opcional)<input name="Telefono" type="tel" maxlength="35" autocomplete="tel"></label>
+      </div>
+      <label class="field">Etapa educativa<select name="Motivo" id="topic" required><option value="" selected disabled>Selecciona tu etapa educativa</option><option value="waitlist-primary" data-waitlist-option>Primaria</option><option value="waitlist-secondary" data-waitlist-option>ESO</option><option value="waitlist-baccalaureate" data-waitlist-option>Bachillerato</option></select></label>
+      <label class="field"><span data-message-label>Tu mensaje</span><span data-message-optional hidden>Mensaje (opcional)</span><textarea name="Mensaje" rows="4" maxlength="3000" required></textarea></label>
+      <label class="consent"><input type="checkbox" name="Acepta_Privacidad" value="Sí" required><span>He leído y acepto la <a href="/privacidad" target="_blank" rel="noopener">política de privacidad</a> para el tratamiento de mis datos.</span></label>
+      <button class="button" type="submit">Apuntarme a la lista de espera</button>
+    </form>
+      </div>
+    </section>
+</main>
+<footer class="dark footer"><div class="wrap">
+  <div class="footer-inner"><a class="logo" href="/"><img src="/cec-assets/logo-white.svg?v=cec-45" width="936" height="254" alt="CEC · Centro de Estudios Campoamor"></a><div class="footer-links">
+    <a href="https://www.instagram.com/cecalicante/">Instagram</a><a href="https://campus.cecalicante.es">Campus virtual</a><a href="/aviso-legal">Aviso legal</a><a href="/privacidad">Privacidad</a><a href="/cookies">Cookies</a>
+    <a href="https://speakyu.com/" target="_blank" rel="noopener noreferrer">Speakyu</a>
+    <a href="tel:+34966221516">966 22 15 16</a><a href="mailto:info@cecalicante.es">info@cecalicante.es</a>
+    <button type="button" data-cookies-open>Configurar cookies</button>
+  </div></div><p class="footer-legal">Centro de Estudios Campoamor · CEC Alicante</p>
+</div></footer>
+
+<aside class="cookie" id="cookies-panel" aria-label="Preferencias de cookies" hidden>
+  <p>Usamos cookies de Google Analytics si las aceptas. <a href="/cookies">Cookies</a></p>
+  <div class="actions"><button type="button" class="button" data-cookie="si">Aceptar</button><button type="button" class="button" data-cookie="no">Rechazar</button></div>
+</aside>
+<div class="floating-actions">
+  <a id="btn-arriba" class="floating-button" href="#top" aria-label="Volver arriba">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" aria-hidden="true"><path d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+    <span class="visually-hidden">Arriba</span>
+  </a>
+  <a id="btn-whatsapp" class="floating-button" href="https://wa.me/34966221516?text=Hola%2C%20me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n%20sobre%20CEC%20Campoamor." aria-label="Escríbenos por WhatsApp" target="_blank" rel="noopener noreferrer">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.031 0C5.385 0 0 5.388 0 12.042c0 2.124.553 4.195 1.604 6.012L.263 24l6.104-1.603a11.95 11.95 0 005.664 1.425h.005c6.645 0 12.03-5.388 12.03-12.042S18.677 0 12.031 0zm0 21.84c-1.796 0-3.553-.483-5.097-1.398l-.365-.216-3.784.992.999-3.69-.236-.376A9.972 9.972 0 012.047 12.04C2.047 6.536 6.53 2.05 12.036 2.05s9.984 4.486 9.984 9.99-4.478 9.98-9.989 9.98zm5.485-7.493c-.301-.151-1.782-.88-2.059-.98-.277-.1-.479-.151-.68.151-.201.302-.78 1.025-.956 1.226-.176.202-.352.227-.653.076-1.558-.785-2.673-1.464-3.72-3.235-.176-.301-.019-.464.132-.614.135-.135.301-.352.452-.529.151-.176.201-.301.301-.502.1-.202.05-.378-.025-.529-.076-.151-.68-1.637-.932-2.242-.245-.589-.494-.509-.68-.518-.176-.009-.377-.009-.578-.009-.201 0-.528.075-.804.377-.277.302-1.055 1.03-1.055 2.515s1.08 2.916 1.231 3.117c.151.201 2.126 3.245 5.148 4.549.719.31 1.28.495 1.718.633.721.228 1.378.196 1.895.119.58-.086 1.782-.729 2.033-1.433.251-.704.251-1.307.176-1.433-.076-.126-.277-.202-.578-.352z"/></svg>
+    <span class="wa-tooltip" aria-hidden="true">¿Necesitas ayuda?</span>
+  </a>
+</div>
+
 </body>
 </html>

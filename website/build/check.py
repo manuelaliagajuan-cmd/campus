@@ -52,9 +52,10 @@ for page_path, lang, url in pages:
     meta = {a.get('name'): a.get('content') for a in page.attrs('meta')}
     assert meta.get('description') and meta.get('robots')
     assert page.schema
-    speaking_links = [a for a in page.attrs('a') if urlsplit(a.get('href', '')).hostname == 'speakyu.com']
-    assert speaking_links and all(a.get('target') == '_blank' and 'noopener' in a.get('rel', '').split()
-                                  for a in speaking_links)
+    if page_path == 'comprar.html':
+        speaking_links = [a for a in page.attrs('a') if urlsplit(a.get('href', '')).hostname == 'speakyu.com']
+        assert speaking_links and all(a.get('target') == '_blank' and 'noopener' in a.get('rel', '').split()
+                                      for a in speaking_links)
     if page_path != 'comprar.html':
         links = {a['hreflang']: a['href'] for a in page.attrs('link') if a.get('rel') == 'alternate'}
         assert links == VERSIONS
@@ -68,11 +69,8 @@ for page_path, lang, url in pages:
         map_links = [urlsplit(a['href']) for a in anchors if a['href'].startswith('https://www.google.com/maps/')]
         assert len(map_links) == 1 and map_links[0].path == '/maps/search/'
         assert parse_qs(map_links[0].query)['query_place_id'] == [MAP_PLACE_ID]
-        price_pdf = '/pdf/precios-espanol-cec-2026-2027.pdf'
-        price_links = [a for a in anchors if a.get('href') == price_pdf]
-        assert len(price_links) == 2 and any('download' in a for a in price_links)
-        assert any(a.get('target') == '_blank' for a in price_links)
-        assert (ROOT / price_pdf.lstrip('/')).read_bytes().startswith(b'%PDF-')
+        cards = [a for a in anchors if 'service-card' in a.get('class', '').split()]
+        assert [a['href'] for a in cards] == ['/idiomas/', '/refuerzo-academico/', '/alquiler-de-aulas/']
         assert {a['data-language']: a['href'] for a in anchors if 'data-language' in a} == {
             locale: route(locale) for locale in LANGUAGES
         }
@@ -81,9 +79,7 @@ for page_path, lang, url in pages:
         assert 'EducationalOrganization' in page.schema[0]['@type']
         form = page.attrs('form')[0]
         assert form['method'] == 'post' and form['action'] == '/contacto.php'
-        assert [a['value'] for a in page.attrs('input') if a.get('name') == 'waitlist-level'] == list(WAITLIST_LEVELS)
         assert [a['value'] for a in page.attrs('option') if 'data-waitlist-option' in a] == list(WAITLIST_LEVELS)
-        assert [a['href'] for a in anchors if 'data-waitlist' in a] == ['#enquiry']
         confirm = '/gracias' if lang == 'es' else route(lang) + 'thanks/'
         assert any(a.get('name') == '_lang' and a['value'] == lang for a in page.attrs('input'))
         if lang != 'es':
@@ -101,8 +97,9 @@ refuerzo = Page(ROOT / 'refuerzo-academico/index.html')
 assert len(refuerzo.attrs('h1')) == 1
 assert [a['href'] for a in refuerzo.attrs('link') if a.get('rel') == 'canonical'] == [DOMAIN + '/refuerzo-academico/']
 assert refuerzo.schema
-assert not refuerzo.attrs('form')
-assert all('alt' in a and (ROOT / a['src'].split('?')[0].lstrip('/')).is_file() for a in refuerzo.attrs('img'))
+assert [a['action'] for a in refuerzo.attrs('form')] == ['/contacto.php']
+assert [a['value'] for a in refuerzo.attrs('option') if 'data-waitlist-option' in a] == list(WAITLIST_LEVELS)
+assert all('alt' in a and (ROOT / urlsplit(a['src']).path.lstrip('/')).is_file() for a in refuerzo.attrs('img'))
 preinscription = [parse_qs(urlsplit(a['href']).query) for a in refuerzo.attrs('a') if 'etapa=' in a.get('href', '')]
 assert {q['etapa'][0] for q in preinscription} == {'primaria', 'eso', 'bachillerato', 'elegir'}
 assert all(q['section'] == ['enquiry'] for q in preinscription)
@@ -121,10 +118,34 @@ assert all('alt' in a and (ROOT / urlsplit(a['src']).path.lstrip('/')).is_file()
 assert {'/comprar.html', 'https://campus.cecalicante.es/prueba-espanol.html', 'https://speakyu.com/'} <= {
     a['href'] for a in idiomas.attrs('a')
 }
+price_pdf = '/pdf/precios-espanol-cec-2026-2027.pdf'
+price_links = [a for a in idiomas.attrs('a') if a.get('href') == price_pdf]
+assert price_links and sum('download' in a for a in price_links) == 1
+assert (ROOT / price_pdf.lstrip('/')).read_bytes().startswith(b'%PDF-')
+
+rental = Page(ROOT / 'alquiler-de-aulas/index.html')
+assert len(rental.attrs('h1')) == 1
+assert [a['href'] for a in rental.attrs('link') if a.get('rel') == 'canonical'] == [DOMAIN + '/alquiler-de-aulas/']
+assert rental.schema and [a['action'] for a in rental.attrs('form')] == ['/contacto.php']
+assert any(a.get('name') == 'Motivo' and a.get('value') == 'Alquiler de aulas' for a in rental.attrs('input'))
+gallery = [a for a in rental.attrs('button') if 'data-gallery' in a]
+assert len(gallery) >= 5 and all((ROOT / a['data-full'].lstrip('/')).is_file() for a in gallery)
+assert any(urlsplit(a['href']).hostname == 'www.google.com' for a in rental.attrs('a'))
+
+chrome_pages = [*ROOT.glob('*/index.html'), *ROOT.glob('*/thanks/index.html'),
+                *(ROOT / f'{name}.html' for name in ('index', 'comprar', 'aviso-legal', 'privacidad', 'cookies', 'gracias'))]
+for path in chrome_pages:
+    page = Page(path)
+    assert len([a for a in page.attrs('header') if 'cec-header' in a.get('class', '').split()]) == 1, path
+    assert len([a for a in page.attrs('footer') if 'footer' in a.get('class', '').split()]) == 1, path
+    assert {a['data-language'] for a in page.attrs('a') if 'data-language' in a} == set(LANGUAGES), path
+    assert all(any(a.get('href') == f'/{slug}/' for a in page.attrs('a'))
+               for slug in ('idiomas', 'refuerzo-academico', 'alquiler-de-aulas')), path
+
 for path in ('cookies', 'privacidad'):
     legal = Page(ROOT / f'{path}.html')
     assert [a['href'] for a in legal.attrs('link') if a.get('rel') == 'canonical'] == [f'{DOMAIN}/{path}']
 sitemap = ET.parse(ROOT / 'sitemap.xml')
-assert {e.text for e in sitemap.findall('.//{*}loc')} == {*VERSIONS.values(), DOMAIN + '/comprar.html', DOMAIN + '/refuerzo-academico/', DOMAIN + '/idiomas/'}
+assert {e.text for e in sitemap.findall('.//{*}loc')} == {*VERSIONS.values(), DOMAIN + '/comprar.html', DOMAIN + '/refuerzo-academico/', DOMAIN + '/idiomas/', DOMAIN + '/alquiler-de-aulas/'}
 assert 'Sitemap: https://cecalicante.es/sitemap.xml' in (ROOT / 'robots.txt').read_text()
 print('PASS: public URLs, language hints, canonicals, schema, form target, sitemap and assets.')
