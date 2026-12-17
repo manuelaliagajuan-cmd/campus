@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Política de Cookies | Centro de Estudios Campoamor</title>
+    
+    <link rel="canonical" href="https://cecalicante.es/cookies">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="img/favicon-blanco.svg" media="(prefers-color-scheme: light)">
+    <link rel="icon" type="image/svg+xml" href="img/favicon-oscuro.svg" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/x-icon" href="img/favicon.ico">
+
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        /* PALETA DE COLOR CORPORATIVA COMPLETA (Sección 8.1 y 8.2) */
+                        campoamor: '#212A5E',    
+                        campoamor80: '#4D557E',  
+                        campoamor60: '#7A7F9E',  
+                        campoamor40: '#A6AABF',  
+                        campoamor20: '#D3D4DF',  
+                        campoamor10: '#E9EAEF',  
+                    },
+                    fontFamily: {
+                        /* Uso oficial de Arial como tipografía de sustitución (Sección 9.4) */
+                        sans: ['Arial', 'Helvetica', 'sans-serif'],
+                    },
+                    /* Jerarquia tipografica corporativa (Sec 9.2 y 9.3) */
+                    fontSize: {
+                        'impacto': ['48px', '1.15'],
+                        't1': ['39px', '1.15'],
+                        't2': ['31px', '1.2'],
+                        't3': ['25px', '1.3'],
+                        'entradilla': ['20px', '1.5'],
+                        'texto': ['16px', '1.5'],
+                        'nota': ['13px', '1.5'],
+                    },
+                    letterSpacing: {
+                        'titulares': '0.02em', 
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-white text-campoamor antialiased flex flex-col min-h-screen text-left">
+
+    <!-- Navegación Fija -->
+    <nav class="bg-white border-b border-campoamor10 sticky top-0 z-[100] shadow-sm transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 md:h-24 items-center overflow-visible">
+                <!-- Logotipo Principal SVG -->
+                <a href="/" class="flex-shrink-0 flex items-center hover:opacity-80 transition overflow-visible h-full py-2">
+                    <img src="img/logo.svg" alt="Logotipo Centro de Estudios Campoamor" class="h-10 md:h-12 w-auto transform scale-[3.5] md:scale-[4.5] origin-left my-2">
+                </a>
+                
+                <div class="flex items-center">
+                    <a href="/" class="text-campoamor text-texto font-bold hover:text-campoamor60 transition">
+                        &larr; Volver a la web
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenido Legal -->
+    <main class="flex-grow max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 w-full">
+        <!-- Título H1 adaptado al nivel t1 ExtraBold del manual -->
+        <h1 class="text-t1 font-extrabold text-campoamor uppercase tracking-titulares mb-12 border-b-4 border-campoamor pb-4 inline-block">Política de Cookies</h1>
+        
+        <div class="space-y-8 text-black text-texto font-normal">
+            <p>Una cookie es un pequeño archivo de texto que se guarda en tu navegador cuando visitas casi cualquier página web. Su utilidad es que la web sea capaz de recordar tu visita cuando vuelvas a navegar por esa página.</p>
+            
+            <section>
+                <h2 class="text-t3 font-bold text-campoamor mb-4 uppercase tracking-titulares">1. Cookies que utilizamos en esta web</h2>
+                <p class="mb-4">En el Centro de Estudios Campoamor hemos diseñado una web limpia y enfocada en la privacidad, por lo que <strong>no utilizamos cookies publicitarias invasivas</strong>. Sin embargo, utilizamos servicios de terceros que pueden instalar cookies técnicas o analíticas en tu navegador:</p>
+                <!-- Viñetas corporativas (rombos a 45º) -->
+                <ul class="space-y-3 text-black">
+                    <li class="flex items-start">
+                        <span class="w-2 h-2 bg-campoamor transform rotate-45 mr-3 mt-1.5 flex-shrink-0"></span>
+                        <div><strong>Google Analytics:</strong> Utilizamos cookies analíticas de Google para medir de forma agregada las visitas a nuestra web, <em>siempre y cuando hayas dado tu consentimiento previo en nuestro banner de inicio</em>.</div>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="w-2 h-2 bg-campoamor transform rotate-45 mr-3 mt-1.5 flex-shrink-0"></span>
+                        <div><strong>Google Translate:</strong> Utilizamos el widget de traducción de Google. Google puede instalar cookies para recordar el idioma que has seleccionado y garantizar el correcto funcionamiento del servicio de traducción.</div>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="w-2 h-2 bg-campoamor transform rotate-45 mr-3 mt-1.5 flex-shrink-0"></span>
+                        <div><strong>WhatsApp:</strong> El botón flotante enlaza con el servicio de WhatsApp, el cual puede instalar cookies técnicas de sesión en caso de que abras la aplicación en versión de escritorio (WhatsApp Web) a través de nuestro enlace.</div>
+                    </li>
+                </ul>
+            </section>
+
+            <section>
+                <h2 class="text-t3 font-bold text-campoamor mb-4 uppercase tracking-titulares">2. ¿Cómo gestionar o desactivar las cookies?</h2>
+                <p class="mb-4">Puedes restringir, bloquear o borrar las cookies de este sitio web o cualquier otro utilizando tu navegador. En cada navegador la operativa es diferente, la función de 'Ayuda' te mostrará cómo hacerlo:</p>
+                <ul class="space-y-3 text-black">
+                    <li class="flex items-start">
+                        <span class="w-2 h-2 bg-campoamor transform rotate-45 mr-3 mt-1.5 flex-shrink-0"></span>
+                        <div><strong>Google Chrome:</strong> Configuración > Privacidad y seguridad > Cookies y otros datos de sitios.</div>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="w-2 h-2 bg-campoamor transform rotate-45 mr-3 mt-1.5 flex-shrink-0"></span>
+                        <div><strong>Safari:</strong> Preferencias > Privacidad.</div>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="w-2 h-2 bg-campoamor transform rotate-45 mr-3 mt-1.5 flex-shrink-0"></span>
+                        <div><strong>Firefox:</strong> Ajustes > Privacidad & Seguridad.</div>
+                    </li>
+                </ul>
+            </section>
+        </div>
+    </main>
+
+    <!-- Pie de página simple para páginas legales -->
+    <footer class="bg-campoamor text-white py-8 border-t border-white/10">
+        <div class="max-w-4xl mx-auto px-4 text-left">
+            <p class="text-nota font-light text-campoamor80">&copy; 2026 Centro de Estudios Campoamor (CEC Alicante). Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

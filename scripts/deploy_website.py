@@ -29,7 +29,9 @@ from localize import LANGUAGES, route
 LOCALE_DIRS = tuple(route(lang).strip('/') for lang in LANGUAGES if lang != 'es')
 PUBLIC_DIRS = ('cec-assets', 'refuerzo-academico', 'idiomas',
                *(part for directory in LOCALE_DIRS for part in (directory, directory + '/thanks')))
-PROTECTED_URLS = ('aviso-legal', 'cookies', 'gracias')
+PROTECTED_URLS = ('aviso-legal', 'gracias')
+COOKIE_PATHS = ('cookies', 'cookies.html')
+COOKIE_ORIGINAL = 'a9da21985e35d737dfd679b2c70f772acb54031f901b33a40983f320412217f0'
 CONTACT_ENDPOINT = 'contacto.php'
 SPANISH_PRICES = 'pdf/precios-espanol-cec-2026-2027.pdf'
 OVERWRITTEN = ('index.html', 'robots.txt', 'sitemap.xml', 'comprar.html', 'privacidad.html')
@@ -134,12 +136,20 @@ def publish(remote, release, files):
 
     manifest_bytes = remote.read(MANIFEST)
     managed = json.loads(manifest_bytes) if manifest_bytes else {}
+    # IONOS can expose a legal page under both the extensionless URL and .html.
+    # Update its existing physical files only, and allow only the reviewed original.
+    cookie_document = (ROOT / 'cookies.html').read_bytes()
+    existing_cookie_paths = [name for name in COOKIE_PATHS if remote.mode(REMOTE + '/' + name) is not None]
+    if not existing_cookie_paths:
+        raise RuntimeError('No se encontró el archivo de la política de cookies.')
+    files = {**files, **dict.fromkeys(existing_cookie_paths, cookie_document)}
     prior = {name: remote.read(REMOTE + '/' + name) for name in files}
     live = fetch('', release)
     if not prior['index.html'] or digest(live) != digest(prior['index.html']):
         raise RuntimeError('El dominio principal no corresponde al index.html de /public.')
     for name, old in prior.items():
-        allowed = {ORIGINAL.get(name), managed.get(name), digest(files[name])}
+        original = COOKIE_ORIGINAL if name in COOKIE_PATHS else ORIGINAL.get(name)
+        allowed = {original, managed.get(name), digest(files[name])}
         if old is not None and digest(old) not in allowed:
             raise RuntimeError(f'Cambios sin revisar en {name}.')
         if old is None and name in OVERWRITTEN:
@@ -180,6 +190,9 @@ def publish(remote, release, files):
                 raise RuntimeError(f'La respuesta pública difiere en {name}.')
         if fetch('privacidad', release) != files['privacidad.html']:
             raise RuntimeError('La versión pública de privacidad no coincide.')
+        for path in COOKIE_PATHS:
+            if fetch(path, release) != cookie_document:
+                raise RuntimeError(f'La versión pública de cookies no coincide en {path}.')
         for path, checksum in protected.items():
             if digest(fetch(path, release)) != checksum:
                 raise RuntimeError(f'Cambió la ruta protegida {path}.')

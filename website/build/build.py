@@ -179,7 +179,7 @@ def body(lang):
     if lang == 'es':
         nav = nav.replace('<a href="#cursos">Formación</a>', '<details class="formation-menu"><summary>Formación</summary><div class="formation-links"><a href="#cursos">Toda la formación</a><a href="/idiomas/">Idiomas</a><a href="/refuerzo-academico/">Refuerzo académico</a></div></details>', 1)
     langs = ''.join(
-        f'''<a href="{route(locale)}?lang={locale}" data-language="{locale}" hreflang="{locale}" lang="{locale}"{' aria-current="page"' if lang == locale else ''}><bdi>{name}</bdi></a>'''
+        f'''<a href="{route(locale)}" data-language="{locale}" hreflang="{locale}" lang="{locale}"{' aria-current="page"' if lang == locale else ''}><bdi>{name}</bdi></a>'''
         for locale, (name, _, _) in LANGUAGES.items()
     )
     wa = 'https://wa.me/' + PHONE[1:] + '?text=' + quote(t['whatsapp_text'])
@@ -300,7 +300,7 @@ def document(lang):
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 {head(lang)}
 <link rel="icon" href="{asset('favicon.png')}">
-<script src="{asset('language.js')}?v=cec-es"></script>
+<script src="{asset('language.js')}?v=cec-canon"></script>
 <link rel="stylesheet" href="{asset('site.css')}?v={STYLE_VERSION}">
 {extra_styles}<script src="{asset('site.js')}?v={script_version}" defer></script>
 </head><body id="top">{body(lang)}</body></html>'''
