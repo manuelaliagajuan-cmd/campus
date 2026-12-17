@@ -153,7 +153,15 @@ for path in chrome_pages:
 for path in ('cookies', 'privacidad'):
     legal = Page(ROOT / f'{path}.html')
     assert [a['href'] for a in legal.attrs('link') if a.get('rel') == 'canonical'] == [f'{DOMAIN}/{path}']
+for route_path, lang in [('inscripciones/', 'es'), ('inscripciones/en/', 'en')]:
+    pre = Page(ROOT / route_path / 'index.html')
+    assert pre.attrs('html')[0]['lang'] == lang
+    assert [a['href'] for a in pre.attrs('link') if a.get('rel') == 'canonical'] == [DOMAIN + '/' + route_path]
+    assert [a['id'] for a in pre.attrs('form')] == ['pre-form']
+    assert {'name', 'phone', 'email', 'privacy'} <= {a.get('name') for a in pre.attrs('input')}
+    assert any(urlsplit(a.get('src', '')).path == '/cec-assets/inscripciones.js' for a in pre.attrs('script'))
+
 sitemap = ET.parse(ROOT / 'sitemap.xml')
-assert {e.text for e in sitemap.findall('.//{*}loc')} == {*VERSIONS.values(), DOMAIN + '/comprar.html', DOMAIN + '/refuerzo-academico/', DOMAIN + '/idiomas/', DOMAIN + '/alquiler-de-aulas/', DOMAIN + '/sobre-nosotros/'}
+assert {e.text for e in sitemap.findall('.//{*}loc')} == {*VERSIONS.values(), DOMAIN + '/comprar.html', DOMAIN + '/refuerzo-academico/', DOMAIN + '/idiomas/', DOMAIN + '/alquiler-de-aulas/', DOMAIN + '/sobre-nosotros/', DOMAIN + '/inscripciones/', DOMAIN + '/inscripciones/en/'}
 assert 'Sitemap: https://cecalicante.es/sitemap.xml' in (ROOT / 'robots.txt').read_text()
 print('PASS: public URLs, language hints, canonicals, schema, form target, sitemap and assets.')

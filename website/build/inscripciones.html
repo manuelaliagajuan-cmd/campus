@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}} | CEC Alicante</title>
+<meta name="description" content="{{intro}}">
+<link rel="canonical" href="{{canonical}}">
+<link rel="alternate" hreflang="es" href="https://cecalicante.es/inscripciones/">
+<link rel="alternate" hreflang="en" href="https://cecalicante.es/inscripciones/en/">
+<link rel="alternate" hreflang="x-default" href="https://cecalicante.es/inscripciones/">
+<link rel="icon" href="/cec-assets/favicon.png">
+<!-- CEC_CHROME_ASSETS -->
+<link rel="stylesheet" href="/cec-assets/inscripciones.css?v=1">
+<script src="/cec-assets/inscripciones.js?v=1" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">{{skip}}</a>
+<!-- CEC_HEADER -->
+<main id="main">
+<section class="hero pre-hero">
+<div class="hero-copy"><p class="eyebrow">Campoamor · Alicante</p>
+<h1 id="page-title" tabindex="-1">{{headline}}</h1><h2>{{free}}</h2><p>{{intro}}</p>
+<div class="actions"><a class="button button-cut" href="#formulario">{{cta}}</a><a class="button outline" href="{{other}}">{{language_link}}</a></div>
+</div>
+<figure class="hero-image"><img src="/cec-assets/small-actual-960.webp" srcset="/cec-assets/small-actual-420.webp 420w, /cec-assets/small-actual-960.webp 960w" sizes="(max-width:680px) 100vw, 50vw" alt="{{photo}}" fetchpriority="high"></figure>
+</section>
+<section id="formulario" class="pre-section"><div class="wrap">
+<form class="pre-form" id="pre-form" method="post" aria-labelledby="pre-title" data-success="{{success}}" data-error="{{error}}" data-invalid="{{invalid}}" data-limit="{{limit}}">
+<h2 id="pre-title">{{heading}}</h2>
+<p>{{required}}</p>
+<div class="pre-grid">
+<label class="field">{{name}}<input name="name" autocomplete="name" required maxlength="120"></label>
+<label class="field">{{phone}}<input type="tel" name="phone" autocomplete="tel" inputmode="tel" required maxlength="38" placeholder="+34 600 123 456"></label>
+<label class="field pre-full">{{email}}<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+</div>
+<fieldset class="pre-options"><legend>{{type}}</legend>
+<label><input name="type" type="radio" value="Español" checked> {{spanish}}</label>
+<label><input name="type" type="radio" value="Refuerzo escolar"> {{support}}</label>
+</fieldset>
+<fieldset class="pre-options"><legend>{{mode}}</legend>
+<label><input name="mode" type="radio" value="Presencial" required> {{onsite}}</label>
+<label><input name="mode" type="radio" value="Online"> {{online}}</label>
+<label><input name="mode" type="radio" value="Indistinta"> {{either}}</label>
+</fieldset>
+<fieldset class="pre-detail" data-training="Español"><legend>{{spanish}}</legend><div class="pre-grid">
+<label class="field">{{level}}<select name="level" required>{{levels}}</select></label>
+<label class="field">{{desired}}<select name="desired" required>{{levels}}</select></label>
+</div></fieldset>
+<fieldset class="pre-detail" data-training="Refuerzo escolar" hidden disabled><legend>{{support}}</legend><div class="pre-grid">
+<label class="field">{{course}}<select name="course" required>{{courses}}</select></label>
+<label class="field">{{subjects}}<input name="subjects" maxlength="160" required placeholder="{{subjects_example}}"></label>
+</div></fieldset>
+<fieldset class="pre-detail"><legend>{{availability}}</legend><p>{{timing}}</p>
+<div id="pre-slots"></div>
+<template id="pre-slot"><div class="pre-slot">
+<label class="field">{{day}}<select name="day" required>{{days}}</select></label>
+<label class="field">{{start}}<input type="time" name="start" required></label>
+<label class="field">{{end}}<input type="time" name="end" required></label>
+<button type="button" class="button pre-outline" data-remove>{{remove}}</button></div></template>
+<button type="button" class="button pre-outline" id="pre-add">{{add}}</button>
+</fieldset>
+<label class="field">{{notes}}<textarea name="notes" rows="3" maxlength="1000"></textarea></label>
+<div hidden><input name="website" tabindex="-1" autocomplete="off"></div>
+<label class="consent"><input name="privacy" type="checkbox" required><span>{{consent}} <a href="/privacidad" target="_blank" rel="noopener">{{privacy}}</a>.</span></label>
+<button class="button pre-submit" type="submit" disabled>{{send}}</button>
+<p class="pre-caption">{{commitment}}</p>
+<p id="pre-status" class="pre-status" role="status" tabindex="-1" hidden></p>
+<noscript><p>{{noscript}} <a href="mailto:info@cecalicante.es">info@cecalicante.es</a>.</p></noscript>
+</form>
+</div></section>
+</main>
+<!-- CEC_FOOTER -->
+<!-- CEC_CONTROLS -->
+</body></html>
