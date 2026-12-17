@@ -227,3 +227,39 @@ dialog::backdrop{background:#212a5edb}
  .header-inner>.logo{width:155px}
  .menu-toggle{font-size:.85rem}
 }
+
+/* Shared navigation and service cards */
+.cec-header,.footer{font-family:Arial,Helvetica,sans-serif}
+.cec-header{z-index:8;color:var(--blue)}
+.cec-header .nav a,.cec-header summary{font-weight:800;text-decoration:none}
+.cec-header [aria-current]:not([data-language]),.cec-header summary.active{background:var(--wash);box-shadow:0 0 0 .35rem var(--wash)}
+.cec-header .nav>a,.formation-menu summary{display:flex;align-items:center;gap:.35rem;min-height:44px}
+.formation-menu{position:relative}
+.formation-menu summary{list-style:none}
+.formation-menu summary::-webkit-details-marker{display:none}
+.formation-links{position:absolute;z-index:4;inset-block-start:100%;inset-inline-start:0;min-width:13rem;background:var(--white);border:1px solid var(--line);padding:.5rem;box-shadow:0 .7rem 2rem #212a5e15}
+.formation-links a{display:block;padding:.68rem}
+.formation-links a:hover,.formation-links a:focus-visible{background:var(--wash)}
+.service-card{color:inherit;text-decoration:none}
+.service-card .card-copy{display:flex;flex-direction:column;align-items:flex-start;flex:1}
+.service-card .button{margin-top:auto}
+.service-card .card-copy p{margin-bottom:1.15rem}
+.service-card:hover .button,.service-card:focus-visible .button{background:var(--mid)}
+.rent-hero-image{clip-path:polygon(5rem 0,100% 0,100% 100%,0 100%,0 5rem)}
+.rent-page .hero h1{max-width:15ch}
+.rent-page .room-text-only{grid-template-columns:1fr}
+.rent-contact input,.rent-contact textarea{min-width:0}
+.rent-faq h2{margin-bottom:1.2rem}
+.rent-faq details{border-top:1px solid var(--line);padding-block:1rem}
+.rent-faq details p{margin:.5rem 0 0}
+@media(min-width:951px){
+ :is([lang=fr],[lang=ru],[lang=uk]) .cec-header .nav{gap:clamp(.65rem,1.5vw,1.5rem)}
+}
+@media(max-width:950px){
+ .cec-header .header-inner{padding-block:.35rem}
+ .cec-header .nav{align-items:flex-start;flex-direction:column;gap:.2rem;max-height:calc(100dvh - 90px);overflow:auto;padding:.45rem 0 .8rem}
+ .cec-header .nav>a{width:100%}
+ .cec-header .formation-menu{width:100%}
+ .cec-header .formation-links{position:static;box-shadow:none;margin-block:.1rem .5rem}
+ .rent-hero-image{clip-path:none}
+}

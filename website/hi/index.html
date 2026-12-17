@@ -20,16 +20,23 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": ["EducationalOrganization", "LocalBusiness"], "@id": "https://cecalicante.es/#centro", "name": "Centro de Estudios Campoamor", "alternateName": "CEC Alicante", "url": "https://cecalicante.es/", "logo": "https://cecalicante.es/cec-assets/logo.svg", "image": "https://cecalicante.es/cec-assets/hero-1152.webp", "email": "info@cecalicante.es", "telephone": "+34966221516", "address": {"@type": "PostalAddress", "streetAddress": "Calle Teniente Llorca, 4", "postalCode": "03009", "addressLocality": "Alicante", "addressCountry": "ES"}, "sameAs": ["https://www.instagram.com/cecalicante/"]}</script>
 <link rel="icon" href="/cec-assets/favicon.png">
-<script src="/cec-assets/language.js?v=cec-canon"></script>
-<link rel="stylesheet" href="/cec-assets/site.css?v=cec-como-llegar">
-<script src="/cec-assets/site.js?v=cec-lista-espera" defer></script>
+<link rel="stylesheet" href="/cec-assets/site.css?v=cec-nav-1">
+<script src="/cec-assets/language.js?v=cec-nav-1"></script>
+<script src="/cec-assets/site.js?v=cec-nav-1" defer></script>
 </head><body id="top">
 <a class="skip" href="#main">मुख्य सामग्री पर जाएँ</a>
-<header class="header">
+<header class="header cec-header">
   <div class="wrap header-inner">
     <a class="logo" href="/hi/"><img src="/cec-assets/logo.svg?v=cec-45" width="936" height="254" alt="CEC · Centro de Estudios Campoamor"></a>
     <button class="menu-toggle" type="button" aria-controls="nav" aria-expanded="false">मेनू <span aria-hidden="true">☰</span></button>
-    <nav class="nav" id="nav" aria-label="मेनू"><a href="#cursos">पाठ्यक्रम</a><a href="#aulas">हमारी कक्षाएँ</a><a href="#alquiler">कक्षा किराए पर लें</a><a href="#nosotros">CEC के बारे में</a><a href="#contacto">संपर्क</a></nav>
+    <nav class="nav" id="nav" aria-label="मेनू"><details class="formation-menu">
+      <summary>पाठ्यक्रम <span aria-hidden="true">⌄</span></summary>
+      <div class="formation-links"><a href="#cursos" data-section="cursos">पाठ्यक्रम</a><a href="/idiomas/" hreflang="es">भाषाएँ</a><a href="/refuerzo-academico/" hreflang="es">पढ़ाई में सहायता</a></div>
+    </details>
+    <a href="#aulas" data-section="aulas">हमारी कक्षाएँ</a>
+    <a href="/alquiler-de-aulas/" hreflang="es">कक्षा किराए पर लें</a>
+    <a href="#nosotros" data-section="nosotros">CEC के बारे में</a>
+    <a href="#contacto" data-section="contacto">संपर्क</a></nav>
     <details class="language" translate="no">
       <summary aria-label="भाषा"><span aria-hidden="true">HI ⌄</span></summary>
       <div class="language-options"><a href="/" data-language="es" hreflang="es" lang="es"><bdi>Español</bdi></a><a href="/en/" data-language="en" hreflang="en" lang="en"><bdi>English</bdi></a><a href="/ru/" data-language="ru" hreflang="ru" lang="ru"><bdi>Русский</bdi></a><a href="/fr/" data-language="fr" hreflang="fr" lang="fr"><bdi>Français</bdi></a><a href="/ar/" data-language="ar" hreflang="ar" lang="ar"><bdi>العربية</bdi></a><a href="/hi/" data-language="hi" hreflang="hi" lang="hi" aria-current="page"><bdi>हिन्दी</bdi></a><a href="/uk/" data-language="uk" hreflang="uk" lang="uk"><bdi>Українська</bdi></a><a href="/zh-cn/" data-language="zh-CN" hreflang="zh-CN" lang="zh-CN"><bdi>简体中文</bdi></a></div>
@@ -39,32 +46,35 @@
 <main id="main">
   <section class="hero">
     <div class="hero-copy"><p class="eyebrow">Campoamor · Alicante</p><h1 id="page-title" tabindex="-1">सीखने, सिखाने और आगे बढ़ने की जगह।</h1><p>एक आधुनिक और सहज शिक्षा केंद्र, जहाँ विद्यार्थी, शिक्षक और शिक्षा क्षेत्र के पेशेवर साथ आते हैं।</p>
-      <div class="actions"><a class="button button-cut" href="#cursos" >पाठ्यक्रम देखें</a><a class="button outline" href="#alquiler" >कक्षा किराए पर लें</a></div>
+      <div class="actions"><a class="button button-cut" href="#cursos" >पाठ्यक्रम देखें</a><a class="button outline" href="/alquiler-de-aulas/" >कक्षा किराए पर लें</a></div>
     </div>
     <figure class="hero-image"><img src="/cec-assets/hero-800.webp" alt="CEC की छोटी कक्षा में गोल मेज़ और चार कुर्सियाँ" class="" srcset="/cec-assets/hero-480.webp 480w, /cec-assets/hero-800.webp 800w, /cec-assets/hero-1152.webp 1152w" sizes="(max-width: 680px) 100vw, 50vw" fetchpriority="high"><figcaption>छोटी कक्षा · CEC Campoamor</figcaption></figure>
   </section>
   <section class="wrap section" id="cursos">
     <div class="section-head"><h2>CEC में अपने लिए जगह ढूँढें</h2></div>
-    <div class="cards"><article class="card" data-reveal><div class="image-frame"><img src="/cec-assets/languages-960.webp" alt="CEC के लोगो के पास ली गई तस्वीर" class="portrait" srcset="/cec-assets/languages-420.webp 420w, /cec-assets/languages-960.webp 960w" sizes="(max-width: 680px) 90vw, 46vw" loading="lazy" decoding="async"></div><div class="card-copy"><h3>भाषाएँ</h3><p>काम्पोआमोर में स्पेनिश की आमने-सामने कक्षाएँ और Speakyu के साथ ऑनलाइन कक्षाएँ। अंग्रेज़ी की कक्षाएँ जल्द शुरू होंगी।</p><div class="card-actions"><a class="button card-primary" href="/pdf/precios-espanol-cec-2026-2027.pdf" target="_blank" rel="noopener" hreflang="es">स्पेनिश की आमने-सामने कक्षाओं की फ़ीस देखें</a><a class="text-link card-online" href="https://speakyu.com" target="_blank" rel="noopener noreferrer">Speakyu देखें · ऑनलाइन कक्षाएँ</a><a class="pdf-download" href="/pdf/precios-espanol-cec-2026-2027.pdf" hreflang="es" download><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>PDF डाउनलोड करें</a></div></div></article><article class="card" data-reveal><div class="image-frame"><img src="/cec-assets/study.webp" alt="साझा मेज़ पर पढ़ते विद्यार्थियों का ऊपर से लिया गया दृश्य" class="" loading="lazy" decoding="async"></div><div class="card-copy"><span class="status">जल्द उपलब्ध</span><h3>पढ़ाई में सहायता</h3><p>ज्ञान को मज़बूत करने, प्रदर्शन सुधारने और पढ़ाई के कौशल विकसित करने की जगह।</p><div class="waitlist">
-      <fieldset><legend>प्रतीक्षा सूची</legend><div class="waitlist-levels"><label><input type="radio" name="waitlist-level" value="waitlist-primary" required><span>प्राथमिक</span></label><label><input type="radio" name="waitlist-level" value="waitlist-secondary" required><span>ESO</span></label><label><input type="radio" name="waitlist-level" value="waitlist-baccalaureate" required><span>Bachillerato</span></label></div></fieldset>
-      <a class="button" href="#enquiry" data-waitlist>प्रतीक्षा सूची में शामिल हों</a>
-    </div></div></article><article class="card" data-reveal><div class="image-frame"><img src="/cec-assets/small-960.webp" alt="CEC की छोटी कक्षा में समूह के लिए मेज़" class="room-crop" srcset="/cec-assets/small-420.webp 420w, /cec-assets/small-960.webp 960w" sizes="(max-width: 680px) 90vw, 46vw" loading="lazy" decoding="async"></div><div class="card-copy"><h3>कक्षा किराए पर लें</h3><p>शिक्षकों, प्रशिक्षकों और शिक्षा क्षेत्र के पेशेवरों के लिए सुविधायुक्त कक्षाएँ।</p><a class="text-link card-rental" href="#contacto" data-topic="rental">उपलब्धता पूछें</a></div></article></div>
+    <div class="cards"><a class="card service-card" href="/idiomas/" hreflang="es" data-reveal>
+    <div class="image-frame"><img src="/cec-assets/languages-960.webp" alt="CEC के लोगो के पास ली गई तस्वीर" class="portrait" srcset="/cec-assets/languages-420.webp 420w, /cec-assets/languages-960.webp 960w" sizes="(max-width: 680px) 90vw, 46vw" loading="lazy" decoding="async"></div><div class="card-copy">
+    <h3>भाषाएँ</h3><p>काम्पोआमोर में स्पेनिश की आमने-सामने कक्षाएँ और Speakyu के साथ ऑनलाइन कक्षाएँ। अंग्रेज़ी की कक्षाएँ जल्द शुरू होंगी।</p><span class="button">भाषाएँ देखें</span></div></a><a class="card service-card" href="/refuerzo-academico/" hreflang="es" data-reveal>
+    <div class="image-frame"><img src="/cec-assets/study.webp" alt="साझा मेज़ पर पढ़ते विद्यार्थियों का ऊपर से लिया गया दृश्य" class="" loading="lazy" decoding="async"></div><div class="card-copy"><span class="status">जल्द उपलब्ध</span>
+    <h3>पढ़ाई में सहायता</h3><p>ज्ञान को मज़बूत करने, प्रदर्शन सुधारने और पढ़ाई के कौशल विकसित करने की जगह।</p><span class="button">शैक्षणिक सहायता देखें</span></div></a><a class="card service-card" href="/alquiler-de-aulas/" hreflang="es" data-reveal>
+    <div class="image-frame"><img src="/cec-assets/small-960.webp" alt="CEC की छोटी कक्षा में समूह के लिए मेज़" class="room-crop" srcset="/cec-assets/small-420.webp 420w, /cec-assets/small-960.webp 960w" sizes="(max-width: 680px) 90vw, 46vw" loading="lazy" decoding="async"></div><div class="card-copy">
+    <h3>कक्षा किराए पर लें</h3><p>शिक्षकों, प्रशिक्षकों और शिक्षा क्षेत्र के पेशेवरों के लिए सुविधायुक्त कक्षाएँ।</p><span class="button">कक्षा किराया देखें</span></div></a></div>
   </section>
   <section class="spaces section" id="aulas"><div class="wrap">
     <div class="section-head"><h2>हमारी कक्षाएँ</h2><p>पढ़ाने, छोटे समूहों में काम करने और कार्यशालाओं के लिए दो सुविधायुक्त कक्षाएँ।</p></div>
     <article class="room" id="small" data-reveal>
     <div class="room-media"><button type="button" class="image-frame room-primary" data-gallery="small" data-full="/cec-assets/small-960.webp" data-alt="गोल मेज़ और चुंबकीय व्हाइटबोर्ड वाली छोटी कक्षा" aria-label="तस्वीरें देखें · गोल मेज़ और चुंबकीय व्हाइटबोर्ड वाली छोटी कक्षा"><img src="/cec-assets/small-960.webp" alt="" class="" srcset="/cec-assets/small-420.webp 420w, /cec-assets/small-960.webp 960w" sizes="(max-width: 680px) 90vw, 46vw" loading="lazy" decoding="async"><span class="photo-label">तस्वीरें देखें (5)</span></button><div class="thumbs"><button type="button" class="image-frame" data-gallery="small" data-full="/cec-assets/small-door-960.webp" data-alt="प्रवेश द्वार से दिखती छोटी कक्षा" aria-label="तस्वीरें देखें · प्रवेश द्वार से दिखती छोटी कक्षा"><img src="/cec-assets/small-door-420.webp" alt="" class="" loading="lazy" decoding="async"></button><button type="button" class="image-frame" data-gallery="small" data-full="/cec-assets/small-board-960.webp" data-alt="छोटी कक्षा में चुंबकीय व्हाइटबोर्ड और मेज़" aria-label="तस्वीरें देखें · छोटी कक्षा में चुंबकीय व्हाइटबोर्ड और मेज़"><img src="/cec-assets/small-board-420.webp" alt="" class="" loading="lazy" decoding="async"></button><button type="button" class="image-frame" data-gallery="small" data-full="/cec-assets/small-coffee-960.webp" data-alt="कॉफ़ी मशीन, सिंक और अंदर लगा फ़्रिज" aria-label="तस्वीरें देखें · कॉफ़ी मशीन, सिंक और अंदर लगा फ़्रिज"><img src="/cec-assets/small-coffee-420.webp" alt="" class="" loading="lazy" decoding="async"></button><button type="button" class="image-frame" data-gallery="small" data-full="/cec-assets/small-wide-960.webp" data-alt="छोटी कक्षा और कॉफ़ी का कोना" aria-label="तस्वीरें देखें · छोटी कक्षा और कॉफ़ी का कोना"><img src="/cec-assets/small-wide-420.webp" alt="" class="" loading="lazy" decoding="async"></button></div></div>
     <div class="room-info"><p class="eyebrow">चार लोगों तक</p><h3>छोटी कक्षा</h3><p>व्यक्तिगत कक्षाओं, ट्यूशन और छोटे समूहों के लिए उपयुक्त।</p>
-    <ul class="facts"><li>चुंबकीय व्हाइटबोर्ड</li><li>कॉफ़ी मशीन</li><li>अंदर लगा फ़्रिज</li><li>नल</li><li>ध्वनि नियंत्रण पैनल</li></ul><a class="button" href="#contacto" data-topic="rental">इस कक्षा की जानकारी लें</a></div>
+    <ul class="facts"><li>चुंबकीय व्हाइटबोर्ड</li><li>कॉफ़ी मशीन</li><li>अंदर लगा फ़्रिज</li><li>नल</li><li>ध्वनि नियंत्रण पैनल</li></ul><a class="button" href="/alquiler-de-aulas/" >इस कक्षा की जानकारी लें</a></div>
     </article><article class="room reverse" id="large" data-reveal>
     <div class="room-media"><div class="room-placeholder"><p>बड़ी कक्षा की तस्वीरें जल्द उपलब्ध होंगी</p></div></div>
     <div class="room-info"><p class="eyebrow">मुख्य मेज़ और आठ कुर्सियाँ</p><h3>बड़ी कक्षा</h3><p>इंटरैक्टिव स्क्रीन और अलग कार्य-मेज़ वाली प्रशिक्षण और कार्यशाला की कक्षा।</p>
-    <ul class="facts"><li>इंटरैक्टिव स्क्रीन</li><li>अलग कार्य-मेज़</li><li>ध्वनि नियंत्रण पैनल</li></ul><a class="button" href="#contacto" data-topic="rental">इस कक्षा की जानकारी लें</a></div>
+    <ul class="facts"><li>इंटरैक्टिव स्क्रीन</li><li>अलग कार्य-मेज़</li><li>ध्वनि नियंत्रण पैनल</li></ul><a class="button" href="/alquiler-de-aulas/" >इस कक्षा की जानकारी लें</a></div>
     </article>
   </div></section>
   <section class="dark section band-cut" id="alquiler"><span id="actividades"></span><div class="wrap cowork" data-reveal>
     <div><p class="eyebrow">कक्षा किराए पर लें</p><h2>काम्पोआमोर में शिक्षा के लिए साझा कार्यस्थल</h2><p>सुविधायुक्त और लचीली जगह में अपने सत्र आयोजित करें। अपनी योजना और तारीखें बताएँ, ताकि हम उपयुक्त कक्षा चुनने में मदद कर सकें।</p>
-    <div class="actions"><a class="button button-cut" href="#contacto" data-topic="rental">उपलब्धता पूछें</a></div></div>
+    <div class="actions"><a class="button button-cut" href="/alquiler-de-aulas/" >कक्षा किराया देखें</a></div></div>
     <ul class=""><li>निजी शिक्षक</li><li>भाषा शिक्षक</li><li>प्रशिक्षक</li><li>शिक्षा क्षेत्र के पेशेवर</li><li>कार्यशाला आयोजक</li></ul>
   </div></section>
   <section class="section wrap about" id="nosotros" data-reveal>
@@ -102,9 +112,12 @@
 <footer class="dark footer"><div class="wrap">
   <div class="footer-inner"><a class="logo" href="/hi/"><img src="/cec-assets/logo-white.svg?v=cec-45" width="936" height="254" alt="CEC · Centro de Estudios Campoamor"></a><div class="footer-links">
     <a href="https://www.instagram.com/cecalicante/">Instagram</a><a href="https://campus.cecalicante.es">वर्चुअल कैंपस</a><a href="/aviso-legal">कानूनी सूचना</a><a href="/privacidad">गोपनीयता</a><a href="/cookies">कुकीज़</a>
+    <a href="https://speakyu.com/" target="_blank" rel="noopener noreferrer">Speakyu</a>
+    <a href="tel:+34966221516">966 22 15 16</a><a href="mailto:info@cecalicante.es">info@cecalicante.es</a>
     <button type="button" data-cookies-open>कुकी सेटिंग</button>
   </div></div><p class="footer-legal">Centro de Estudios Campoamor · CEC Alicante</p>
 </div></footer>
+
 <aside class="cookie" id="cookies-panel" aria-label="कुकी सेटिंग" hidden>
   <p>आपकी सहमति से ही हम Google Analytics की कुकीज़ का इस्तेमाल करते हैं। <a href="/cookies">कुकीज़</a></p>
   <div class="actions"><button type="button" class="button" data-cookie="si">स्वीकार करें</button><button type="button" class="button" data-cookie="no">अस्वीकार करें</button></div>
@@ -119,8 +132,10 @@
     <span class="wa-tooltip" aria-hidden="true">मदद चाहिए?</span>
   </a>
 </div>
+
 <dialog id="gallery" aria-label="तस्वीरें देखें" data-of="/">
   <div class="gallery-tools"><strong id="gallery-caption"></strong><button type="button" data-gallery-close aria-label="गैलरी बंद करें">✕</button></div>
   <img class="gallery-image" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
   <div class="gallery-tools"><button type="button" data-step="-1" aria-label="पिछली तस्वीर">←</button><span id="gallery-count" aria-live="polite"></span><button type="button" data-step="1" aria-label="अगली तस्वीर">→</button></div>
-</dialog></body></html>
+</dialog>
+</body></html>

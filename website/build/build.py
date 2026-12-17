@@ -3,6 +3,7 @@ from html import escape
 from pathlib import Path
 from urllib.parse import quote
 import json
+import re
 from xml.etree import ElementTree as ET
 
 from localize import LANGUAGES, route
@@ -24,15 +25,28 @@ MAP_PLACE_ID = 'ChIJQ-NWUb83Yg0RD2GPT5xDOxM'
 MAP_FEATURE_ID = quote('0xd6237bf5156e343:0x133b439c4f8f610f', safe='')
 MAP = f'https://www.google.com/maps/search/?api=1&query={MAP_NAME}&query_place_id={MAP_PLACE_ID}'
 LOGO_VERSION = 'cec-45'
-STYLE_VERSION = 'cec-como-llegar'
-SCRIPT_VERSION = 'cec-lista-espera'
-SPANISH_PRICES_PATH = '/pdf/precios-espanol-cec-2026-2027.pdf'
+SCRIPT_VERSION = 'cec-nav-1'
+CHROME_ASSETS = '\n'.join((
+    '<link rel="stylesheet" href="/cec-assets/site.css?v=cec-nav-1">',
+    '<script src="/cec-assets/language.js?v=cec-nav-1"></script>',
+    f'<script src="/cec-assets/site.js?v={SCRIPT_VERSION}" defer></script>',
+))
+SERVICES = ('idiomas', 'refuerzo-academico', 'alquiler-de-aulas')
+SERVICE_BUTTONS = {
+    'es': ('Ver idiomas', 'Ver refuerzo académico', 'Ver alquiler de aulas'),
+    'en': ('Explore languages', 'Explore academic support', 'Explore room hire'),
+    'fr': ('Découvrir les langues', 'Découvrir le soutien scolaire', 'Découvrir la location'),
+    'ru': ('Языки', 'Учебная поддержка', 'Аренда аудиторий'),
+    'uk': ('Мови', 'Навчальна підтримка', 'Оренда аудиторій'),
+    'zh-CN': ('查看语言课程', '查看学业辅导', '查看教室租赁'),
+    'ar': ('استكشف اللغات', 'استكشف الدعم الدراسي', 'استكشف تأجير القاعات'),
+    'hi': ('भाषाएँ देखें', 'शैक्षणिक सहायता देखें', 'कक्षा किराया देखें'),
+}
 MAP_EMBED = (
     'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!'
     '1d3128.78517432987!2d-0.4872215!3d38.3539498!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1'
     f'!3m3!1m2!1s{MAP_FEATURE_ID}!2s{MAP_NAME}!5e0!3m2!1ses!2ses!4v1791133835151!5m2!1ses!2ses'
 )
-DOWNLOAD_ICON = '<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>'
 TRAM_ICON = '<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2h6m-3 0v3M5 12h14M8 19l-2 3m10-3 2 3M9 16h.01m6 0h.01"/></svg>'
 WAITLIST_LEVELS = ('waitlist-primary', 'waitlist-secondary', 'waitlist-baccalaureate')
 VERSIONS = {lang: DOMAIN + route(lang) for lang in LANGUAGES} | {'x-default': DOMAIN + route('es')}
@@ -81,42 +95,16 @@ def travel_options(t):
     return f'<h4 class="travel-title">{escape(t["travel_title"])}</h4><ul class="travel-options">{rows}</ul>'
 
 
-def waitlist(t):
-    title, action, _, levels = t['waitlist']
-    choices = ''.join(
-        f'<label><input type="radio" name="waitlist-level" value="{key}" required><span>{escape(label)}</span></label>'
-        for key, label in zip(WAITLIST_LEVELS, levels, strict=True)
-    )
-    return f'''<div class="waitlist">
-      <fieldset><legend>{escape(title)}</legend><div class="waitlist-levels">{choices}</div></fieldset>
-      {button(action, '#enquiry', 'button', 'data-waitlist')}
-    </div>'''
-
-
 def card(t, idx, lang):
     name, body, cta, alt = t['cards'][idx]
-    photos = [('languages', 'portrait'), ('study', ''), ('small', 'room-crop')]
-    image, css = photos[idx]
-    status = ''
-    actions = ''
-    if idx == 0:
-        prices, download = t['spanish_prices']
-        view = button(prices, SPANISH_PRICES_PATH, 'button card-primary', 'target="_blank" rel="noopener" hreflang="es"')
-        online = button(cta, 'https://speakyu.com', 'text-link card-online', 'target="_blank" rel="noopener noreferrer"')
-        landing = button('Ver idiomas', '/idiomas/', 'text-link') if lang == 'es' else ''
-        actions = (
-            f'<div class="card-actions">{landing}{view}{online}'
-            f'<a class="pdf-download" href="{SPANISH_PRICES_PATH}" hreflang="es" download>{DOWNLOAD_ICON}{escape(download)}</a></div>'
-        )
-    elif idx == 1:
-        status = f'<span class="status">{escape(cta)}</span>'
-        actions = (button('Conocer el refuerzo académico', '/refuerzo-academico/', 'text-link') if lang == 'es' else '') + waitlist(t)
-    else:
-        actions = button(cta, '#contacto', 'text-link card-rental', 'data-topic="rental"')
-    return f'<article class="card" data-reveal><div class="image-frame">{photo(image, alt, css)}</div><div class="card-copy">{status}<h3>{name}</h3><p>{body}</p>{actions}</div></article>'
+    image, css = (('languages', 'portrait'), ('study', ''), ('small', 'room-crop'))[idx]
+    status = f'<span class="status">{escape(cta)}</span>' if idx == 1 else ''
+    return f'''<a class="card service-card" href="/{SERVICES[idx]}/" hreflang="es" data-reveal>
+    <div class="image-frame">{photo(image, alt, css)}</div><div class="card-copy">{status}
+    <h3>{name}</h3><p>{body}</p><span class="button">{SERVICE_BUTTONS[lang][idx]}</span></div></a>'''
 
 
-def room(t, idx):
+def room(t, idx, renting=False):
     key, images = ROOMS[idx]
     name, capacity, description, features = t['rooms'][idx]
     alts = t[f'{key}_alts']
@@ -130,15 +118,20 @@ def room(t, idx):
             triggers.append(f'<button type="button" class="image-frame{css}" data-gallery="{key}" data-full="{asset(image+"-960.webp")}" data-alt="{escape(alt)}" aria-label="{view} · {escape(alt)}">{photo(image, "", thumbnail=i>0)}{caption}</button>')
         media = triggers[0] + '<div class="thumbs">' + ''.join(triggers[1:]) + '</div>'
     else:
-        media = f'<div class="room-placeholder"><p>{t["missing_images"]}</p></div>'
-    return f'''<article class="room{' reverse' if idx else ''}" id="{key}" data-reveal>
-    <div class="room-media">{media}</div>
+        media = '' if renting else f'<div class="room-placeholder"><p>{t["missing_images"]}</p></div>'
+    href = '#enquiry' if renting else '/alquiler-de-aulas/'
+    action = 'Consultar disponibilidad' if renting else t['info']
+    layout = " reverse" if media and idx else ""
+    if not media:
+        layout = " room-text-only"
+    return f'''<article class="room{layout}" id="{key}" data-reveal>
+    {f'<div class="room-media">{media}</div>' if media else ''}
     <div class="room-info"><p class="eyebrow">{capacity}</p><h3>{name}</h3><p>{description}</p>
-    {line_list(features, 'facts')}{button(t["info"], "#contacto", "button", 'data-topic="rental"')}</div>
+    {line_list(features, 'facts')}{button(action, href, "button")}</div>
     </article>'''
 
 
-def form(t, lang, *, english_waitlist=False):
+def form(t, lang, *, english_waitlist=False, rental=False, refuerzo=False):
     fields = t['form']
     sending, error, email_link = t['form_status']
     waitlist_title, _, optional_message, levels = t['waitlist']
@@ -151,6 +144,13 @@ def form(t, lang, *, english_waitlist=False):
     topic = f'<label class="field">{fields[3]}<select name="Motivo" id="topic">{options}<optgroup label="{escape(waitlist_title)}">{waitlist_options}</optgroup></select></label>'
     message = f'<label class="field"><span data-message-label>{fields[4]}</span><span data-message-optional hidden>{escape(optional_message)}</span><textarea name="Mensaje" rows="4" maxlength="3000" required></textarea></label>'
     submit = fields[8]
+    if refuerzo:
+        topic = f'<label class="field">Etapa educativa<select name="Motivo" id="topic" required><option value="" selected disabled>Selecciona tu etapa educativa</option>{waitlist_options}</select></label>'
+        submit = 'Apuntarme a la lista de espera'
+    if rental:
+        topic = '<input type="hidden" name="Motivo" value="Alquiler de aulas">'
+        message = '<label class="field">Fecha, horario y número de asistentes<textarea name="Mensaje" rows="4" maxlength="3000" required></textarea></label>'
+        submit = 'Consultar disponibilidad' 
     if english_waitlist:
         topic = '<input type="hidden" name="Motivo" value="waitlist-english">'
         message = f'<label class="field">{escape(optional_message)}<textarea name="Mensaje" rows="3" maxlength="3000"></textarea></label>'
@@ -172,25 +172,37 @@ def form(t, lang, *, english_waitlist=False):
     </form>'''
 
 
-def body(lang):
+def header(lang, current='', is_home=False):
     t = TEXT[lang]
     home = route(lang)
-    nav = ''.join(f'<a href="#{section}">{label}</a>' for section, label in zip(SECTIONS, t['nav']))
-    if lang == 'es':
-        nav = nav.replace('<a href="#cursos">Formación</a>', '<details class="formation-menu"><summary>Formación</summary><div class="formation-links"><a href="#cursos">Toda la formación</a><a href="/idiomas/">Idiomas</a><a href="/refuerzo-academico/">Refuerzo académico</a></div></details>', 1)
+
+    def home_section(section):
+        return f'#{section}' if is_home else f'{home}?section={section}#{section}'
+
+    def current_attr(page):
+        return ' aria-current="page"' if current == page else ''
+
+    service_links = ''.join(
+        f'<a href="/{slug}/" hreflang="es"{current_attr(slug)}>{t["cards"][i][0]}</a>'
+        for i, slug in enumerate(SERVICES[:2])
+    )
+    nav = f'''<details class="formation-menu">
+      <summary{' class="active"' if current in SERVICES[:2] else ''}>{t['nav'][0]} <span aria-hidden="true">⌄</span></summary>
+      <div class="formation-links"><a href="{home_section('cursos')}" data-section="cursos">{'Toda la formación' if lang == 'es' else t['nav'][0]}</a>{service_links}</div>
+    </details>
+    <a href="{home_section('aulas')}" data-section="aulas">{t['nav'][1]}</a>
+    <a href="/alquiler-de-aulas/" hreflang="es"{current_attr('alquiler-de-aulas')}>{t['nav'][2]}</a>
+    <a href="{home_section('nosotros')}" data-section="nosotros">{t['nav'][3]}</a>
+    <a href="{home_section('contacto')}" data-section="contacto">{t['nav'][4]}</a>'''
+    selected_language = ' aria-current="page"'
     langs = ''.join(
-        f'''<a href="{route(locale)}" data-language="{locale}" hreflang="{locale}" lang="{locale}"{' aria-current="page"' if lang == locale else ''}><bdi>{name}</bdi></a>'''
+        f'<a href="{current_url(current) if locale == lang and current else route(locale)}"'
+        f' data-language="{locale}" hreflang="{locale}" lang="{locale}"'
+        f'{selected_language if locale == lang else ""}>'
+        f'<bdi>{name}</bdi></a>'
         for locale, (name, _, _) in LANGUAGES.items()
     )
-    wa = 'https://wa.me/' + PHONE[1:] + '?text=' + quote(t['whatsapp_text'])
-    legal_paths = ['/aviso-legal', '/privacidad', '/cookies']
-    legal = ''.join(f'<a href="{link}">{label}</a>' for link, label in zip(legal_paths, t['legal']))
-    gallery = t['gallery']
-    founder = t['founder']
-    to_top, help_text, top_text = t['controls']
-    return f'''
-<a class="skip" href="#main">{t['skip']}</a>
-<header class="header">
+    return f'''<header class="header cec-header">
   <div class="wrap header-inner">
     {logo(False, home)}
     <button class="menu-toggle" type="button" aria-controls="nav" aria-expanded="false">{t['menu']} <span aria-hidden="true">☰</span></button>
@@ -200,11 +212,27 @@ def body(lang):
       <div class="language-options">{langs}</div>
     </details>
   </div>
-</header>
+</header>'''
+
+
+def current_url(page):
+    if page in SERVICES:
+        return f'/{page}/'
+    return {'comprar': '/comprar.html', 'aviso-legal': '/aviso-legal', 'privacidad': '/privacidad',
+            'cookies': '/cookies', 'gracias': '/gracias'}.get(page, '/')
+
+
+def body(lang):
+    t = TEXT[lang]
+    wa = 'https://wa.me/' + PHONE[1:] + '?text=' + quote(t['whatsapp_text'])
+    founder = t['founder']
+    return f'''
+<a class="skip" href="#main">{t['skip']}</a>
+{header(lang, is_home=True)}
 <main id="main">
   <section class="hero">
     <div class="hero-copy"><p class="eyebrow">Campoamor · Alicante</p><h1 id="page-title" tabindex="-1">{t['hero']}</h1><p>{t['intro']}</p>
-      <div class="actions">{button(t['hero_actions'][0], '#cursos', 'button button-cut')}{button(t['hero_actions'][1], '#alquiler', 'button outline')}</div>
+      <div class="actions">{button(t['hero_actions'][0], '#cursos', 'button button-cut')}{button(t['hero_actions'][1], '/alquiler-de-aulas/', 'button outline')}</div>
     </div>
     <figure class="hero-image">{photo('hero', t['hero_alt'], hero=True)}<figcaption>{t['hero_caption']}</figcaption></figure>
   </section>
@@ -218,7 +246,7 @@ def body(lang):
   </div></section>
   <section class="dark section band-cut" id="alquiler"><span id="actividades"></span><div class="wrap cowork" data-reveal>
     <div><p class="eyebrow">{t['nav'][2]}</p><h2>{t['cowork_title']}</h2><p>{t['cowork_intro']}</p>
-    <div class="actions">{button(t['cards'][2][2], '#contacto', 'button button-cut', 'data-topic="rental"')}</div></div>
+    <div class="actions">{button(SERVICE_BUTTONS[lang][2], '/alquiler-de-aulas/', 'button button-cut')}</div></div>
     {line_list(t['audience'])}
   </div></section>
   <section class="section wrap about" id="nosotros" data-reveal>
@@ -239,13 +267,33 @@ def body(lang):
     {form(t, lang)}
   </div></section>
 </main>
-<footer class="dark footer"><div class="wrap">
+{footer(lang)}
+{controls(lang)}
+{gallery(t)}
+'''
+
+
+def footer(lang):
+    t = TEXT[lang]
+    home = route(lang)
+    legal = ''.join(f'<a href="{link}">{label}</a>' for link, label in zip(
+        ['/aviso-legal', '/privacidad', '/cookies'], t['legal']))
+    return f'''<footer class="dark footer"><div class="wrap">
   <div class="footer-inner">{logo(True, home)}<div class="footer-links">
     <a href="https://www.instagram.com/cecalicante/">Instagram</a><a href="https://campus.cecalicante.es">{t['legal'][4]}</a>{legal}
+    <a href="https://speakyu.com/" target="_blank" rel="noopener noreferrer">Speakyu</a>
+    <a href="tel:{PHONE}">966 22 15 16</a><a href="mailto:{CONTACT}">{CONTACT}</a>
     <button type="button" data-cookies-open>{t['legal'][3]}</button>
   </div></div><p class="footer-legal">Centro de Estudios Campoamor · CEC Alicante</p>
 </div></footer>
-<aside class="cookie" id="cookies-panel" aria-label="{t['cookie'][0]}" hidden>
+'''
+
+
+def controls(lang):
+    t = TEXT[lang]
+    wa = 'https://wa.me/' + PHONE[1:] + '?text=' + quote(t['whatsapp_text'])
+    to_top, help_text, top_text = t['controls']
+    return f'''<aside class="cookie" id="cookies-panel" aria-label="{t['cookie'][0]}" hidden>
   <p>{t['cookie'][1]} <a href="/cookies">{t['legal'][2]}</a></p>
   <div class="actions"><button type="button" class="button" data-cookie="si">{t['cookie'][2]}</button><button type="button" class="button" data-cookie="no">{t['cookie'][3]}</button></div>
 </aside>
@@ -259,7 +307,12 @@ def body(lang):
     <span class="wa-tooltip" aria-hidden="true">{help_text}</span>
   </a>
 </div>
-<dialog id="gallery" aria-label="{gallery[0]}" data-of="{gallery[4]}">
+'''
+
+
+def gallery(t):
+    gallery = t['gallery']
+    return f'''<dialog id="gallery" aria-label="{gallery[0]}" data-of="{gallery[4]}">
   <div class="gallery-tools"><strong id="gallery-caption"></strong><button type="button" data-gallery-close aria-label="{gallery[1]}">✕</button></div>
   <img class="gallery-image" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
   <div class="gallery-tools"><button type="button" data-step="-1" aria-label="{gallery[2]}">←</button><span id="gallery-count" aria-live="polite"></span><button type="button" data-step="1" aria-label="{gallery[3]}">→</button></div>
@@ -293,17 +346,53 @@ def head(lang):
 
 
 def document(lang):
-    extra_styles = '<link rel="stylesheet" href="/cec-assets/refuerzo.css?v=1">\n' if lang == 'es' else ''
-    script_version = 'cec-refuerzo' if lang == 'es' else SCRIPT_VERSION
     return f'''<!doctype html>
 <html lang="{lang}" dir="{LANGUAGES[lang][2]}">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 {head(lang)}
 <link rel="icon" href="{asset('favicon.png')}">
-<script src="{asset('language.js')}?v=cec-canon"></script>
-<link rel="stylesheet" href="{asset('site.css')}?v={STYLE_VERSION}">
-{extra_styles}<script src="{asset('site.js')}?v={script_version}" defer></script>
+{CHROME_ASSETS}
 </head><body id="top">{body(lang)}</body></html>'''
+
+
+def render_service(slug):
+    t = TEXT['es']
+    template = (PUBLIC / f'build/{slug}.html').read_text()
+    overrides = {
+        'CEC_CHROME_ASSETS': CHROME_ASSETS, 'CEC_HEADER': header('es', slug),
+        'CEC_FOOTER': footer('es'), 'CEC_CONTROLS': controls('es'),
+        'ENGLISH_WAITLIST_FORM': form(t, 'es', english_waitlist=True),
+        'RENTAL_FORM': form(t, 'es', rental=True), 'REFUERZO_FORM': form(t, 'es', refuerzo=True), 'CEC_GALLERY': gallery(t),
+        'RENTAL_ROOMS': room(t, 1, renting=True) + room(t, 0, renting=True),
+        'RENTAL_TRAVEL': travel_options(t), 'RENTAL_MAP': escape(MAP),
+    }
+    for key, value in overrides.items():
+        template = template.replace(f'<!-- {key} -->', value)
+    return template
+
+
+def update_legacy(path):
+    source = path.read_text()
+    # Existing legal and shop content stays in these documents, with shared outer chrome.
+    source = re.sub(r'<!-- CEC_CHROME_START -->.*?<!-- CEC_CHROME_END -->\n?', '', source, count=1, flags=re.S)
+    source = re.sub(r'\n?<!-- CEC_CONTROLS_START -->.*?<!-- CEC_CONTROLS_END -->', '', source, flags=re.S)
+    source = source.replace('</head>', f'<!-- CEC_CHROME_START -->{CHROME_ASSETS}<!-- CEC_CHROME_END -->\n</head>', 1)
+    if path.stem == 'aviso-legal' and 'rel="canonical"' not in source:
+        source = source.replace('</head>', f'<link rel="canonical" href="{DOMAIN}/aviso-legal">\n</head>', 1)
+    if path.stem == 'gracias' and 'name="robots"' not in source:
+        source = source.replace('</head>', '<meta name="robots" content="noindex,follow">\n</head>', 1)
+    head = header('es', path.stem)
+    if '<header class="header cec-header">' in source:
+        source = re.sub(r'<header class="header cec-header">.*?</header>', lambda _: head, source, count=1, flags=re.S)
+    elif '<nav class=' in source and source.index('<nav class=') < source.index('<main'):
+        source = re.sub(r'<nav class=.*?</nav>', lambda _: head, source, count=1, flags=re.S)
+    else:
+        source = re.sub(r'(<body[^>]*>)', lambda match: match[0] + head, source, count=1)
+    source = re.sub(r'<footer\b.*?</footer>',
+                    lambda _: footer('es') + '<!-- CEC_CONTROLS_START -->' +
+                    ('' if path.stem == 'comprar' else controls('es')) + '<!-- CEC_CONTROLS_END -->',
+                    source, count=1, flags=re.S)
+    path.write_text(source)
 
 
 def build():
@@ -315,14 +404,15 @@ def build():
             continue
         (target / 'thanks').mkdir(exist_ok=True)
         title, description, back = TEXT[lang]['thanks']
-        (target / 'thanks/index.html').write_text(f'''<!doctype html><html lang="{lang}" dir="{LANGUAGES[lang][2]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,follow"><title>{title} · CEC</title><link rel="stylesheet" href="{asset('site.css')}?v={STYLE_VERSION}"></head><body><main class="wrap section"><h1>{title}</h1><p>{description}</p><div class="actions">{button(back, route(lang))}</div></main></body></html>''')
+        (target / 'thanks/index.html').write_text(f'''<!doctype html><html lang="{lang}" dir="{LANGUAGES[lang][2]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,follow"><title>{title} · CEC</title>{CHROME_ASSETS}</head><body id="top">{header(lang)}<main class="wrap section"><h1>{title}</h1><p>{description}</p><div class="actions">{button(back, route(lang))}</div></main>{footer(lang)}{controls(lang)}</body></html>''')
 
-    idiomas = PUBLIC / 'idiomas'
-    idiomas.mkdir(exist_ok=True)
-    template = (PUBLIC / 'build/idiomas.html').read_text()
-    (idiomas / 'index.html').write_text(template.replace(
-        '<!-- ENGLISH_WAITLIST_FORM -->', form(TEXT['es'], 'es', english_waitlist=True)
-    ))
+    for slug in SERVICES:
+        target = PUBLIC / slug
+        target.mkdir(exist_ok=True)
+        (target / 'index.html').write_text(render_service(slug))
+
+    for name in ('comprar', 'cookies', 'privacidad', 'aviso-legal', 'gracias'):
+        update_legacy(PUBLIC / f'{name}.html')
 
     xhtml = 'http://www.w3.org/1999/xhtml'
     ET.register_namespace('xhtml', xhtml)
@@ -333,8 +423,8 @@ def build():
         for code, url in VERSIONS.items():
             ET.SubElement(entry, f'{{{xhtml}}}link', rel='alternate', hreflang=code, href=url)
     ET.SubElement(ET.SubElement(sitemap, 'url'), 'loc').text = DOMAIN + '/comprar.html'
-    ET.SubElement(ET.SubElement(sitemap, 'url'), 'loc').text = DOMAIN + '/refuerzo-academico/'
-    ET.SubElement(ET.SubElement(sitemap, 'url'), 'loc').text = DOMAIN + '/idiomas/'
+    for slug in SERVICES:
+        ET.SubElement(ET.SubElement(sitemap, 'url'), 'loc').text = f'{DOMAIN}/{slug}/'
     ET.indent(sitemap)
     ET.ElementTree(sitemap).write(PUBLIC / 'sitemap.xml', encoding='utf-8', xml_declaration=True)
 

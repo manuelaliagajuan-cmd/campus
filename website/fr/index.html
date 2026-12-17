@@ -20,16 +20,23 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": ["EducationalOrganization", "LocalBusiness"], "@id": "https://cecalicante.es/#centro", "name": "Centro de Estudios Campoamor", "alternateName": "CEC Alicante", "url": "https://cecalicante.es/", "logo": "https://cecalicante.es/cec-assets/logo.svg", "image": "https://cecalicante.es/cec-assets/hero-1152.webp", "email": "info@cecalicante.es", "telephone": "+34966221516", "address": {"@type": "PostalAddress", "streetAddress": "Calle Teniente Llorca, 4", "postalCode": "03009", "addressLocality": "Alicante", "addressCountry": "ES"}, "sameAs": ["https://www.instagram.com/cecalicante/"]}</script>
 <link rel="icon" href="/cec-assets/favicon.png">
-<script src="/cec-assets/language.js?v=cec-canon"></script>
-<link rel="stylesheet" href="/cec-assets/site.css?v=cec-como-llegar">
-<script src="/cec-assets/site.js?v=cec-lista-espera" defer></script>
+<link rel="stylesheet" href="/cec-assets/site.css?v=cec-nav-1">
+<script src="/cec-assets/language.js?v=cec-nav-1"></script>
+<script src="/cec-assets/site.js?v=cec-nav-1" defer></script>
 </head><body id="top">
 <a class="skip" href="#main">Aller au contenu</a>
-<header class="header">
+<header class="header cec-header">
   <div class="wrap header-inner">
     <a class="logo" href="/fr/"><img src="/cec-assets/logo.svg?v=cec-45" width="936" height="254" alt="CEC · Centro de Estudios Campoamor"></a>
     <button class="menu-toggle" type="button" aria-controls="nav" aria-expanded="false">Menu <span aria-hidden="true">☰</span></button>
-    <nav class="nav" id="nav" aria-label="Menu"><a href="#cursos">Cours</a><a href="#aulas">Nos salles</a><a href="#alquiler">Location de salles</a><a href="#nosotros">À propos de CEC</a><a href="#contacto">Contact</a></nav>
+    <nav class="nav" id="nav" aria-label="Menu"><details class="formation-menu">
+      <summary>Cours <span aria-hidden="true">⌄</span></summary>
+      <div class="formation-links"><a href="#cursos" data-section="cursos">Cours</a><a href="/idiomas/" hreflang="es">Langues</a><a href="/refuerzo-academico/" hreflang="es">Soutien scolaire</a></div>
+    </details>
+    <a href="#aulas" data-section="aulas">Nos salles</a>
+    <a href="/alquiler-de-aulas/" hreflang="es">Location de salles</a>
+    <a href="#nosotros" data-section="nosotros">À propos de CEC</a>
+    <a href="#contacto" data-section="contacto">Contact</a></nav>
     <details class="language" translate="no">
       <summary aria-label="Langue"><span aria-hidden="true">FR ⌄</span></summary>
       <div class="language-options"><a href="/" data-language="es" hreflang="es" lang="es"><bdi>Español</bdi></a><a href="/en/" data-language="en" hreflang="en" lang="en"><bdi>English</bdi></a><a href="/ru/" data-language="ru" hreflang="ru" lang="ru"><bdi>Русский</bdi></a><a href="/fr/" data-language="fr" hreflang="fr" lang="fr" aria-current="page"><bdi>Français</bdi></a><a href="/ar/" data-language="ar" hreflang="ar" lang="ar"><bdi>العربية</bdi></a><a href="/hi/" data-language="hi" hreflang="hi" lang="hi"><bdi>हिन्दी</bdi></a><a href="/uk/" data-language="uk" hreflang="uk" lang="uk"><bdi>Українська</bdi></a><a href="/zh-cn/" data-language="zh-CN" hreflang="zh-CN" lang="zh-CN"><bdi>简体中文</bdi></a></div>
@@ -39,32 +46,35 @@
 <main id="main">
   <section class="hero">
     <div class="hero-copy"><p class="eyebrow">Campoamor · Alicante</p><h1 id="page-title" tabindex="-1">Un espace pour apprendre, enseigner et grandir.</h1><p>Un centre qui réunit élèves, enseignants et professionnels de la formation dans un cadre moderne et accueillant.</p>
-      <div class="actions"><a class="button button-cut" href="#cursos" >Découvrir nos cours</a><a class="button outline" href="#alquiler" >Louer une salle</a></div>
+      <div class="actions"><a class="button button-cut" href="#cursos" >Découvrir nos cours</a><a class="button outline" href="/alquiler-de-aulas/" >Louer une salle</a></div>
     </div>
     <figure class="hero-image"><img src="/cec-assets/hero-800.webp" alt="Table ronde et quatre chaises dans la petite salle de CEC Campoamor" class="" srcset="/cec-assets/hero-480.webp 480w, /cec-assets/hero-800.webp 800w, /cec-assets/hero-1152.webp 1152w" sizes="(max-width: 680px) 100vw, 50vw" fetchpriority="high"><figcaption>Petite salle · CEC Campoamor</figcaption></figure>
   </section>
   <section class="wrap section" id="cursos">
     <div class="section-head"><h2>Trouvez votre place à CEC</h2></div>
-    <div class="cards"><article class="card" data-reveal><div class="image-frame"><img src="/cec-assets/languages-960.webp" alt="Portrait devant le logo de CEC" class="portrait" srcset="/cec-assets/languages-420.webp 420w, /cec-assets/languages-960.webp 960w" sizes="(max-width: 680px) 90vw, 46vw" loading="lazy" decoding="async"></div><div class="card-copy"><h3>Langues</h3><p>Cours d’espagnol en présentiel à Campoamor et cours en ligne avec Speakyu. Des cours d’anglais seront bientôt proposés.</p><div class="card-actions"><a class="button card-primary" href="/pdf/precios-espanol-cec-2026-2027.pdf" target="_blank" rel="noopener" hreflang="es">Voir les tarifs d’espagnol en présentiel</a><a class="text-link card-online" href="https://speakyu.com" target="_blank" rel="noopener noreferrer">Découvrir Speakyu · Cours en ligne</a><a class="pdf-download" href="/pdf/precios-espanol-cec-2026-2027.pdf" hreflang="es" download><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Télécharger le PDF</a></div></div></article><article class="card" data-reveal><div class="image-frame"><img src="/cec-assets/study.webp" alt="Vue de dessus d’étudiants à une table commune" class="" loading="lazy" decoding="async"></div><div class="card-copy"><span class="status">Prochainement</span><h3>Soutien scolaire</h3><p>Un espace pour consolider ses connaissances, améliorer ses résultats et acquérir de bonnes méthodes de travail.</p><div class="waitlist">
-      <fieldset><legend>Liste d’attente</legend><div class="waitlist-levels"><label><input type="radio" name="waitlist-level" value="waitlist-primary" required><span>Primaire</span></label><label><input type="radio" name="waitlist-level" value="waitlist-secondary" required><span>ESO</span></label><label><input type="radio" name="waitlist-level" value="waitlist-baccalaureate" required><span>Bachillerato</span></label></div></fieldset>
-      <a class="button" href="#enquiry" data-waitlist>M’inscrire sur la liste d’attente</a>
-    </div></div></article><article class="card" data-reveal><div class="image-frame"><img src="/cec-assets/small-960.webp" alt="Table pour petit groupe dans une salle de CEC" class="room-crop" srcset="/cec-assets/small-420.webp 420w, /cec-assets/small-960.webp 960w" sizes="(max-width: 680px) 90vw, 46vw" loading="lazy" decoding="async"></div><div class="card-copy"><h3>Location de salles</h3><p>Des salles équipées pour les enseignants et les professionnels de la formation.</p><a class="text-link card-rental" href="#contacto" data-topic="rental">Vérifier la disponibilité</a></div></article></div>
+    <div class="cards"><a class="card service-card" href="/idiomas/" hreflang="es" data-reveal>
+    <div class="image-frame"><img src="/cec-assets/languages-960.webp" alt="Portrait devant le logo de CEC" class="portrait" srcset="/cec-assets/languages-420.webp 420w, /cec-assets/languages-960.webp 960w" sizes="(max-width: 680px) 90vw, 46vw" loading="lazy" decoding="async"></div><div class="card-copy">
+    <h3>Langues</h3><p>Cours d’espagnol en présentiel à Campoamor et cours en ligne avec Speakyu. Des cours d’anglais seront bientôt proposés.</p><span class="button">Découvrir les langues</span></div></a><a class="card service-card" href="/refuerzo-academico/" hreflang="es" data-reveal>
+    <div class="image-frame"><img src="/cec-assets/study.webp" alt="Vue de dessus d’étudiants à une table commune" class="" loading="lazy" decoding="async"></div><div class="card-copy"><span class="status">Prochainement</span>
+    <h3>Soutien scolaire</h3><p>Un espace pour consolider ses connaissances, améliorer ses résultats et acquérir de bonnes méthodes de travail.</p><span class="button">Découvrir le soutien scolaire</span></div></a><a class="card service-card" href="/alquiler-de-aulas/" hreflang="es" data-reveal>
+    <div class="image-frame"><img src="/cec-assets/small-960.webp" alt="Table pour petit groupe dans une salle de CEC" class="room-crop" srcset="/cec-assets/small-420.webp 420w, /cec-assets/small-960.webp 960w" sizes="(max-width: 680px) 90vw, 46vw" loading="lazy" decoding="async"></div><div class="card-copy">
+    <h3>Location de salles</h3><p>Des salles équipées pour les enseignants et les professionnels de la formation.</p><span class="button">Découvrir la location</span></div></a></div>
   </section>
   <section class="spaces section" id="aulas"><div class="wrap">
     <div class="section-head"><h2>Nos salles</h2><p>Deux salles équipées pour les cours, le travail en petits groupes et les ateliers.</p></div>
     <article class="room" id="small" data-reveal>
     <div class="room-media"><button type="button" class="image-frame room-primary" data-gallery="small" data-full="/cec-assets/small-960.webp" data-alt="Petite salle avec table ronde et tableau magnétique" aria-label="Voir les photos · Petite salle avec table ronde et tableau magnétique"><img src="/cec-assets/small-960.webp" alt="" class="" srcset="/cec-assets/small-420.webp 420w, /cec-assets/small-960.webp 960w" sizes="(max-width: 680px) 90vw, 46vw" loading="lazy" decoding="async"><span class="photo-label">Voir les photos (5)</span></button><div class="thumbs"><button type="button" class="image-frame" data-gallery="small" data-full="/cec-assets/small-door-960.webp" data-alt="Petite salle vue depuis l’entrée" aria-label="Voir les photos · Petite salle vue depuis l’entrée"><img src="/cec-assets/small-door-420.webp" alt="" class="" loading="lazy" decoding="async"></button><button type="button" class="image-frame" data-gallery="small" data-full="/cec-assets/small-board-960.webp" data-alt="Tableau magnétique et table de la petite salle" aria-label="Voir les photos · Tableau magnétique et table de la petite salle"><img src="/cec-assets/small-board-420.webp" alt="" class="" loading="lazy" decoding="async"></button><button type="button" class="image-frame" data-gallery="small" data-full="/cec-assets/small-coffee-960.webp" data-alt="Cafetière, évier et réfrigérateur intégré" aria-label="Voir les photos · Cafetière, évier et réfrigérateur intégré"><img src="/cec-assets/small-coffee-420.webp" alt="" class="" loading="lazy" decoding="async"></button><button type="button" class="image-frame" data-gallery="small" data-full="/cec-assets/small-wide-960.webp" data-alt="Petite salle et coin café" aria-label="Voir les photos · Petite salle et coin café"><img src="/cec-assets/small-wide-420.webp" alt="" class="" loading="lazy" decoding="async"></button></div></div>
     <div class="room-info"><p class="eyebrow">Jusqu’à 4 personnes</p><h3>Petite salle</h3><p>Une salle pour les cours particuliers, le tutorat et les séances en petit groupe.</p>
-    <ul class="facts"><li>Tableau magnétique</li><li>Cafetière</li><li>Réfrigérateur intégré</li><li>Robinet</li><li>Panneaux acoustiques</li></ul><a class="button" href="#contacto" data-topic="rental">Se renseigner sur cette salle</a></div>
+    <ul class="facts"><li>Tableau magnétique</li><li>Cafetière</li><li>Réfrigérateur intégré</li><li>Robinet</li><li>Panneaux acoustiques</li></ul><a class="button" href="/alquiler-de-aulas/" >Se renseigner sur cette salle</a></div>
     </article><article class="room reverse" id="large" data-reveal>
     <div class="room-media"><div class="room-placeholder"><p>Photos de la grande salle à venir</p></div></div>
     <div class="room-info"><p class="eyebrow">Table principale avec 8 chaises</p><h3>Grande salle</h3><p>Une salle pour les formations et les ateliers, avec écran interactif et table de travail séparée.</p>
-    <ul class="facts"><li>Écran interactif</li><li>Table de travail séparée</li><li>Panneaux acoustiques</li></ul><a class="button" href="#contacto" data-topic="rental">Se renseigner sur cette salle</a></div>
+    <ul class="facts"><li>Écran interactif</li><li>Table de travail séparée</li><li>Panneaux acoustiques</li></ul><a class="button" href="/alquiler-de-aulas/" >Se renseigner sur cette salle</a></div>
     </article>
   </div></section>
   <section class="dark section band-cut" id="alquiler"><span id="actividades"></span><div class="wrap cowork" data-reveal>
     <div><p class="eyebrow">Location de salles</p><h2>Coworking éducatif à Campoamor</h2><p>Organisez vos séances dans un espace équipé et flexible. Présentez-nous votre projet et vos dates pour que nous puissions vous orienter.</p>
-    <div class="actions"><a class="button button-cut" href="#contacto" data-topic="rental">Vérifier la disponibilité</a></div></div>
+    <div class="actions"><a class="button button-cut" href="/alquiler-de-aulas/" >Découvrir la location</a></div></div>
     <ul class=""><li>Professeurs particuliers</li><li>Professeurs de langue</li><li>Formateurs</li><li>Professionnels de l’éducation</li><li>Organisateurs d’ateliers</li></ul>
   </div></section>
   <section class="section wrap about" id="nosotros" data-reveal>
@@ -102,9 +112,12 @@
 <footer class="dark footer"><div class="wrap">
   <div class="footer-inner"><a class="logo" href="/fr/"><img src="/cec-assets/logo-white.svg?v=cec-45" width="936" height="254" alt="CEC · Centro de Estudios Campoamor"></a><div class="footer-links">
     <a href="https://www.instagram.com/cecalicante/">Instagram</a><a href="https://campus.cecalicante.es">Campus virtuel</a><a href="/aviso-legal">Mentions légales</a><a href="/privacidad">Confidentialité</a><a href="/cookies">Cookies</a>
+    <a href="https://speakyu.com/" target="_blank" rel="noopener noreferrer">Speakyu</a>
+    <a href="tel:+34966221516">966 22 15 16</a><a href="mailto:info@cecalicante.es">info@cecalicante.es</a>
     <button type="button" data-cookies-open>Paramétrer les cookies</button>
   </div></div><p class="footer-legal">Centro de Estudios Campoamor · CEC Alicante</p>
 </div></footer>
+
 <aside class="cookie" id="cookies-panel" aria-label="Préférences de cookies" hidden>
   <p>Nous utilisons les cookies de Google Analytics si vous les acceptez. <a href="/cookies">Cookies</a></p>
   <div class="actions"><button type="button" class="button" data-cookie="si">Accepter</button><button type="button" class="button" data-cookie="no">Refuser</button></div>
@@ -119,8 +132,10 @@
     <span class="wa-tooltip" aria-hidden="true">Besoin d’aide ?</span>
   </a>
 </div>
+
 <dialog id="gallery" aria-label="Voir les photos" data-of="sur">
   <div class="gallery-tools"><strong id="gallery-caption"></strong><button type="button" data-gallery-close aria-label="Fermer la galerie">✕</button></div>
   <img class="gallery-image" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
   <div class="gallery-tools"><button type="button" data-step="-1" aria-label="Photo précédente">←</button><span id="gallery-count" aria-live="polite"></span><button type="button" data-step="1" aria-label="Photo suivante">→</button></div>
-</dialog></body></html>
+</dialog>
+</body></html>
