@@ -18,8 +18,8 @@
       "Descubre nuestra formación",
       "Alquila tu aula"
     ],
-    "hero_alt": "Mesa redonda con cuatro sillas en el aula pequeña del Centro de Estudios Campoamor",
-    "hero_caption": "Aula pequeña · CEC Campoamor",
+    "hero_alt": "Recepción de CEC con el logotipo del centro en la pared",
+    "hero_caption": "Recepción · CEC Campoamor",
     "areas": "Encuentra tu espacio en CEC",
     "cards": [
       [
@@ -32,13 +32,13 @@
         "Refuerzo académico",
         "Un espacio para consolidar conocimientos, mejorar el rendimiento y desarrollar habilidades de aprendizaje.",
         "Próximamente",
-        "Vista cenital de estudiantes trabajando en una mesa compartida"
+        "Aula grande con mesa y pantalla interactiva"
       ],
       [
         "Alquiler de aulas",
         "Espacios equipados para profesores, formadores y profesionales de la educación.",
         "Consulta disponibilidad",
-        "Mesa para grupos reducidos en el aula pequeña de CEC"
+        "Aula pequeña con mesa redonda y piano"
       ]
     ],
     "spaces_intro": "Dos aulas equipadas para dar clase, trabajar con grupos reducidos y organizar talleres de formación.",
@@ -67,13 +67,16 @@
       ]
     ],
     "small_alts": [
+      "Aula pequeña con mesa redonda y piano",
       "Aula pequeña con mesa redonda y pizarra magnética",
       "Aula pequeña vista desde la entrada",
       "Pizarra magnética y mesa de trabajo del aula pequeña",
       "Cafetera, fregadero y nevera integrada",
       "Vista del aula pequeña y de la zona de café"
     ],
-    "large_alts": [],
+    "large_alts": [
+      "Aula grande con mesa y pantalla interactiva"
+    ],
     "missing_images": "Fotografías del aula grande próximamente",
     "gallery": [
       "Ver fotos",
@@ -196,8 +199,8 @@
       "Explore our courses",
       "Hire a classroom"
     ],
-    "hero_alt": "Round table with four chairs in the small classroom at Centro de Estudios Campoamor",
-    "hero_caption": "Small classroom · CEC Campoamor",
+    "hero_alt": "CEC reception with the centre’s logo on the wall",
+    "hero_caption": "Reception · CEC Campoamor",
     "areas": "Find your space at CEC",
     "cards": [
       [
@@ -210,13 +213,13 @@
         "Academic support",
         "A space to build on what you know, improve your results and develop study skills.",
         "Coming soon",
-        "Overhead view of students working at a shared table"
+        "Large classroom with a table and an interactive screen"
       ],
       [
         "Classroom hire",
         "Equipped spaces for teachers, trainers and education professionals.",
         "Check availability",
-        "Small-group table in the small classroom at CEC"
+        "Small classroom with a round table and a piano"
       ]
     ],
     "spaces_intro": "Two equipped classrooms for lessons, small-group work and workshops.",
@@ -245,13 +248,16 @@
       ]
     ],
     "small_alts": [
+      "Small classroom with a round table and a piano",
       "Small classroom with a round table and magnetic whiteboard",
       "Small classroom as seen from the doorway",
       "Magnetic whiteboard and table in the small classroom",
       "Coffee machine, sink and integrated fridge",
       "Small classroom and coffee area"
     ],
-    "large_alts": [],
+    "large_alts": [
+      "Large classroom with a table and an interactive screen"
+    ],
     "missing_images": "Photos of the large classroom coming soon",
     "gallery": [
       "View photos",
@@ -374,11 +380,12 @@
       "Découvrir nos cours",
       "Louer une salle"
     ],
-    "hero_alt": "Table ronde et quatre chaises dans la petite salle de CEC Campoamor",
-    "hero_caption": "Petite salle · CEC Campoamor",
+    "hero_alt": "Accueil de CEC avec le logo du centre au mur",
+    "hero_caption": "Accueil · CEC Campoamor",
     "areas": "Trouvez votre place à CEC",
     "spaces_intro": "Deux salles équipées pour les cours, le travail en petits groupes et les ateliers.",
     "small_alts": [
+      "Petite salle avec une table ronde et un piano",
       "Petite salle avec table ronde et tableau magnétique",
       "Petite salle vue depuis l’entrée",
       "Tableau magnétique et table de la petite salle",
@@ -479,13 +486,13 @@
         "Soutien scolaire",
         "Un espace pour consolider ses connaissances, améliorer ses résultats et acquérir de bonnes méthodes de travail.",
         "Prochainement",
-        "Vue de dessus d’étudiants à une table commune"
+        "Grande salle avec une table et un écran interactif"
       ],
       [
         "Location de salles",
         "Des salles équipées pour les enseignants et les professionnels de la formation.",
         "Vérifier la disponibilité",
-        "Table pour petit groupe dans une salle de CEC"
+        "Petite salle avec une table ronde et un piano"
       ]
     ],
     "rooms": [
@@ -512,7 +519,9 @@
         ]
       ]
     ],
-    "large_alts": [],
+    "large_alts": [
+      "Grande salle avec une table et un écran interactif"
+    ],
     "form_status": [
       "Envoi de votre demande…",
       "L’envoi de votre demande n’a pas pu être confirmé.",
@@ -552,11 +561,12 @@
       "Посмотреть курсы",
       "Арендовать аудиторию"
     ],
-    "hero_alt": "Круглый стол с четырьмя стульями в малой аудитории CEC",
-    "hero_caption": "Малая аудитория · CEC Campoamor",
+    "hero_alt": "Стойка регистрации CEC с логотипом центра на стене",
+    "hero_caption": "Ресепшен · CEC Campoamor",
     "areas": "Найдите своё место в CEC",
     "spaces_intro": "Две оборудованные аудитории для занятий, работы в небольших группах и мастер-классов.",
     "small_alts": [
+      "Небольшая аудитория с круглым столом и пианино",
       "Малая аудитория с круглым столом и магнитной доской",
       "Малая аудитория со стороны входа",
       "Магнитная доска и стол в малой аудитории",
@@ -657,13 +667,13 @@
         "Помощь в учёбе",
         "Пространство для закрепления знаний, улучшения результатов и развития учебных навыков.",
         "Скоро",
-        "Вид сверху на учащихся за общим столом"
+        "Большая аудитория со столом и интерактивным экраном"
       ],
       [
         "Аренда аудиторий",
         "Оборудованные помещения для преподавателей, тренеров и специалистов в сфере образования.",
         "Узнать о наличии",
-        "Стол для небольшой группы в аудитории CEC"
+        "Небольшая аудитория с круглым столом и пианино"
       ]
     ],
     "rooms": [
@@ -690,7 +700,9 @@
         ]
       ]
     ],
-    "large_alts": [],
+    "large_alts": [
+      "Большая аудитория со столом и интерактивным экраном"
+    ],
     "form_status": [
       "Отправляем ваш запрос…",
       "Не удалось подтвердить отправку запроса.",
@@ -730,11 +742,12 @@
       "Переглянути курси",
       "Орендувати аудиторію"
     ],
-    "hero_alt": "Круглий стіл і чотири стільці в малій аудиторії CEC",
-    "hero_caption": "Мала аудиторія · CEC Campoamor",
+    "hero_alt": "Рецепція CEC з логотипом центру на стіні",
+    "hero_caption": "Рецепція · CEC Campoamor",
     "areas": "Знайдіть свій простір у CEC",
     "spaces_intro": "Дві обладнані аудиторії для занять, роботи в невеликих групах і майстер-класів.",
     "small_alts": [
+      "Мала аудиторія з круглим столом і піаніно",
       "Мала аудиторія з круглим столом і магнітною дошкою",
       "Мала аудиторія від входу",
       "Магнітна дошка й стіл у малій аудиторії",
@@ -835,13 +848,13 @@
         "Підтримка в навчанні",
         "Простір для закріплення знань, покращення результатів і розвитку навчальних навичок.",
         "Незабаром",
-        "Вигляд згори на учнів за спільним столом"
+        "Велика аудиторія зі столом та інтерактивним екраном"
       ],
       [
         "Оренда аудиторій",
         "Обладнані приміщення для викладачів, тренерів і фахівців освіти.",
         "Дізнатися про наявність",
-        "Стіл для малої групи в аудиторії CEC"
+        "Мала аудиторія з круглим столом і піаніно"
       ]
     ],
     "rooms": [
@@ -868,7 +881,9 @@
         ]
       ]
     ],
-    "large_alts": [],
+    "large_alts": [
+      "Велика аудиторія зі столом та інтерактивним екраном"
+    ],
     "form_status": [
       "Надсилаємо ваш запит…",
       "Не вдалося підтвердити надсилання запиту.",
@@ -908,11 +923,12 @@
       "了解课程",
       "租用教室"
     ],
-    "hero_alt": "CEC 小教室内的圆桌和四把椅子",
-    "hero_caption": "小教室 · CEC Campoamor",
+    "hero_alt": "墙上带有中心标志的 CEC 接待区",
+    "hero_caption": "接待区 · CEC Campoamor",
     "areas": "在 CEC 找到适合你的空间",
     "spaces_intro": "两间设备齐全的教室，可用于授课、小组学习和工作坊。",
     "small_alts": [
+      "配有圆桌和钢琴的小教室",
       "配有圆桌和磁性白板的小教室",
       "从门口看到的小教室",
       "小教室里的磁性白板和桌子",
@@ -1013,13 +1029,13 @@
         "学业辅导",
         "帮助学员巩固知识、提升学习成绩、掌握学习方法。",
         "即将推出",
-        "从上方拍摄的共用学习桌和围坐的学员"
+        "配有桌子和互动屏幕的大教室"
       ],
       [
         "教室租赁",
         "为教师、培训师及教育从业者提供设备齐全的教室。",
         "查询可用时段",
-        "CEC 小教室内供小组使用的桌子"
+        "配有圆桌和钢琴的小教室"
       ]
     ],
     "rooms": [
@@ -1046,7 +1062,9 @@
         ]
       ]
     ],
-    "large_alts": [],
+    "large_alts": [
+      "配有桌子和互动屏幕的大教室"
+    ],
     "form_status": [
       "正在发送咨询…",
       "暂时无法确认咨询是否已发送。",
@@ -1086,11 +1104,12 @@
       "تعرّف على الدورات",
       "استأجر قاعة"
     ],
-    "hero_alt": "طاولة مستديرة وأربعة كراسٍ في القاعة الصغيرة بمركز CEC",
-    "hero_caption": "القاعة الصغيرة · CEC Campoamor",
+    "hero_alt": "استقبال مركز CEC مع شعار المركز على الحائط",
+    "hero_caption": "الاستقبال · CEC Campoamor",
     "areas": "اعثر على المساحة المناسبة لك في CEC",
     "spaces_intro": "قاعتان مجهزتان للدروس والعمل في مجموعات صغيرة وورش التدريب.",
     "small_alts": [
+      "قاعة صغيرة فيها طاولة مستديرة وبيانو",
       "القاعة الصغيرة مع طاولة مستديرة ولوح مغناطيسي",
       "القاعة الصغيرة من عند المدخل",
       "لوح مغناطيسي وطاولة في القاعة الصغيرة",
@@ -1191,13 +1210,13 @@
         "الدعم الدراسي",
         "مساحة لترسيخ المعارف وتحسين الأداء وتنمية مهارات الدراسة.",
         "قريبًا",
-        "طلاب يعملون حول طاولة مشتركة في صورة من الأعلى"
+        "قاعة كبيرة فيها طاولة وشاشة تفاعلية"
       ],
       [
         "تأجير القاعات",
         "قاعات مجهزة للمعلمين والمدربين والعاملين في مجال التعليم.",
         "استفسر عن التوافر",
-        "طاولة للمجموعات الصغيرة في قاعة CEC"
+        "قاعة صغيرة فيها طاولة مستديرة وبيانو"
       ]
     ],
     "rooms": [
@@ -1224,7 +1243,9 @@
         ]
       ]
     ],
-    "large_alts": [],
+    "large_alts": [
+      "قاعة كبيرة فيها طاولة وشاشة تفاعلية"
+    ],
     "form_status": [
       "جارٍ إرسال استفسارك…",
       "تعذّر تأكيد إرسال استفسارك.",
@@ -1264,11 +1285,12 @@
       "पाठ्यक्रम देखें",
       "कक्षा किराए पर लें"
     ],
-    "hero_alt": "CEC की छोटी कक्षा में गोल मेज़ और चार कुर्सियाँ",
-    "hero_caption": "छोटी कक्षा · CEC Campoamor",
+    "hero_alt": "दीवार पर केंद्र के लोगो के साथ CEC का स्वागत कक्ष",
+    "hero_caption": "स्वागत कक्ष · CEC Campoamor",
     "areas": "CEC में अपने लिए जगह ढूँढें",
     "spaces_intro": "पढ़ाने, छोटे समूहों में काम करने और कार्यशालाओं के लिए दो सुविधायुक्त कक्षाएँ।",
     "small_alts": [
+      "गोल मेज़ और पियानो वाली छोटी कक्षा",
       "गोल मेज़ और चुंबकीय व्हाइटबोर्ड वाली छोटी कक्षा",
       "प्रवेश द्वार से दिखती छोटी कक्षा",
       "छोटी कक्षा में चुंबकीय व्हाइटबोर्ड और मेज़",
@@ -1369,13 +1391,13 @@
         "पढ़ाई में सहायता",
         "ज्ञान को मज़बूत करने, प्रदर्शन सुधारने और पढ़ाई के कौशल विकसित करने की जगह।",
         "जल्द उपलब्ध",
-        "साझा मेज़ पर पढ़ते विद्यार्थियों का ऊपर से लिया गया दृश्य"
+        "मेज़ और इंटरैक्टिव स्क्रीन वाली बड़ी कक्षा"
       ],
       [
         "कक्षा किराए पर लें",
         "शिक्षकों, प्रशिक्षकों और शिक्षा क्षेत्र के पेशेवरों के लिए सुविधायुक्त कक्षाएँ।",
         "उपलब्धता पूछें",
-        "CEC की छोटी कक्षा में समूह के लिए मेज़"
+        "गोल मेज़ और पियानो वाली छोटी कक्षा"
       ]
     ],
     "rooms": [
@@ -1402,7 +1424,9 @@
         ]
       ]
     ],
-    "large_alts": [],
+    "large_alts": [
+      "मेज़ और इंटरैक्टिव स्क्रीन वाली बड़ी कक्षा"
+    ],
     "form_status": [
       "आपकी पूछताछ भेजी जा रही है…",
       "पूछताछ भेजे जाने की पुष्टि नहीं हो सकी।",

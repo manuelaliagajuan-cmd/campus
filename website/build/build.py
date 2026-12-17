@@ -14,7 +14,7 @@ DOMAIN = 'https://cecalicante.es'
 TEXT = json.loads((PUBLIC / 'build/content.json').read_text())
 SECTIONS = ['cursos', 'aulas', 'alquiler', 'nosotros', 'contacto']
 ROOMS = [
-    ('small', ['small', 'small-door', 'small-board', 'small-coffee', 'small-wide']),
+    ('small', ['small-actual', 'small', 'small-door', 'small-board', 'small-coffee', 'small-wide']),
     ('large', [file.stem.removesuffix('-960') for file in sorted(ASSETS.glob('large*-960.webp'))]),
 ]
 CONTACT = 'info@cecalicante.es'
@@ -63,7 +63,7 @@ def photo(name, alt, classes='', hero=False, thumbnail=False):
     slug = name if name == 'study' else f'{name}-{"420" if thumbnail else "800" if hero else "960"}'
     spec = ''
     if hero:
-        sources = ', '.join(f'{asset(f"hero-{size}.webp")} {size}w' for size in (480, 800, 1152))
+        sources = ', '.join(f'{asset(f"{name}-{size}.webp")} {size}w' for size in (480, 800, 1152))
         spec = f' srcset="{sources}" sizes="(max-width: 680px) 100vw, 50vw" fetchpriority="high"'
     elif name != 'study' and not thumbnail:
         spec = f' srcset="{asset(name+"-420.webp")} 420w, {asset(name+"-960.webp")} 960w" sizes="(max-width: 680px) 90vw, 46vw"'
@@ -97,7 +97,7 @@ def travel_options(t):
 
 def card(t, idx, lang):
     name, body, cta, alt = t['cards'][idx]
-    image, css = (('languages', 'portrait'), ('study', ''), ('small', 'room-crop'))[idx]
+    image, css = (('languages', 'portrait'), ('large-actual', 'room-crop'), ('small-actual', 'room-crop'))[idx]
     status = f'<span class="status">{escape(cta)}</span>' if idx == 1 else ''
     return f'''<a class="card service-card" href="/{SERVICES[idx]}/" hreflang="es" data-reveal>
     <div class="image-frame">{photo(image, alt, css)}</div><div class="card-copy">{status}
@@ -234,7 +234,7 @@ def body(lang):
     <div class="hero-copy"><p class="eyebrow">Campoamor · Alicante</p><h1 id="page-title" tabindex="-1">{t['hero']}</h1><p>{t['intro']}</p>
       <div class="actions">{button(t['hero_actions'][0], '#cursos', 'button button-cut')}{button(t['hero_actions'][1], '/alquiler-de-aulas/', 'button outline')}</div>
     </div>
-    <figure class="hero-image">{photo('hero', t['hero_alt'], hero=True)}<figcaption>{t['hero_caption']}</figcaption></figure>
+    <figure class="hero-image">{photo('recepcion', t['hero_alt'], hero=True)}<figcaption>{t['hero_caption']}</figcaption></figure>
   </section>
   <section class="wrap section" id="cursos">
     <div class="section-head"><h2>{t['areas']}</h2></div>
@@ -323,7 +323,7 @@ def head(lang):
     t = TEXT[lang]
     page = route(lang)
     alternate = '\n'.join(f'<link rel="alternate" hreflang="{code}" href="{url}">' for code, url in VERSIONS.items())
-    share_photo = DOMAIN + asset('hero-1152.webp')
+    share_photo = DOMAIN + asset('recepcion-1152.webp')
     org = {
         '@context': 'https://schema.org', '@type': ['EducationalOrganization', 'LocalBusiness'],
         '@id': DOMAIN + '/#centro', 'name': 'Centro de Estudios Campoamor',
