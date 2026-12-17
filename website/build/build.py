@@ -27,7 +27,7 @@ MAP = f'https://www.google.com/maps/search/?api=1&query={MAP_NAME}&query_place_i
 LOGO_VERSION = 'cec-45'
 SCRIPT_VERSION = 'cec-nav-1'
 CHROME_ASSETS = '\n'.join((
-    '<link rel="stylesheet" href="/cec-assets/site.css?v=cec-nav-1">',
+    '<link rel="stylesheet" href="/cec-assets/site.css?v=cec-nav-2">',
     '<script src="/cec-assets/language.js?v=cec-nav-1"></script>',
     f'<script src="/cec-assets/site.js?v={SCRIPT_VERSION}" defer></script>',
 ))
