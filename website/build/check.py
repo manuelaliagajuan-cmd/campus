@@ -73,7 +73,9 @@ for page_path, lang, url in pages:
         assert len(price_links) == 2 and any('download' in a for a in price_links)
         assert any(a.get('target') == '_blank' for a in price_links)
         assert (ROOT / price_pdf.lstrip('/')).read_bytes().startswith(b'%PDF-')
-        assert {a['data-language'] for a in anchors if 'data-language' in a} == set(LANGUAGES)
+        assert {a['data-language']: a['href'] for a in anchors if 'data-language' in a} == {
+            locale: route(locale) for locale in LANGUAGES
+        }
         assert any(a.get('id') == 'btn-arriba' and a['href'] == '#top' for a in anchors)
         assert any(a.get('id') == 'btn-whatsapp' and a['href'].startswith('https://wa.me/34966221516?') for a in anchors)
         assert 'EducationalOrganization' in page.schema[0]['@type']
@@ -119,6 +121,9 @@ assert all('alt' in a and (ROOT / urlsplit(a['src']).path.lstrip('/')).is_file()
 assert {'/comprar.html', 'https://campus.cecalicante.es/prueba-espanol.html', 'https://speakyu.com/'} <= {
     a['href'] for a in idiomas.attrs('a')
 }
+for path in ('cookies', 'privacidad'):
+    legal = Page(ROOT / f'{path}.html')
+    assert [a['href'] for a in legal.attrs('link') if a.get('rel') == 'canonical'] == [f'{DOMAIN}/{path}']
 sitemap = ET.parse(ROOT / 'sitemap.xml')
 assert {e.text for e in sitemap.findall('.//{*}loc')} == {*VERSIONS.values(), DOMAIN + '/comprar.html', DOMAIN + '/refuerzo-academico/', DOMAIN + '/idiomas/'}
 assert 'Sitemap: https://cecalicante.es/sitemap.xml' in (ROOT / 'robots.txt').read_text()

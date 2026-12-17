@@ -7,6 +7,11 @@
   const url = new URL(location.href);
   const preference = url.searchParams.get('lang')?.toLowerCase();
   const key = 'cec-language';
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[data-language]');
+    if (!link || !versions.has(link.dataset.language.toLowerCase())) return;
+    try { localStorage.setItem(key, link.dataset.language); } catch {}
+  });
   let saved;
   try {
     if (versions.has(preference)) localStorage.setItem(key, url.searchParams.get('lang'));
