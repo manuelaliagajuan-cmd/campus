@@ -1,8 +1,8 @@
-.pre-hero{min-height:0}
-.pre-hero h1{max-width:18ch;font-size:clamp(2.5rem,5vw,4.35rem)}
-.pre-hero h2{font-size:clamp(1.2rem,2.1vw,1.8rem);margin-bottom:.55rem}
-.pre-hero .hero-image{clip-path:polygon(0 0,100% 0,100% 100%,12% 100%,0 72%)}
-.pre-section{background:var(--wash);padding-block:clamp(1.6rem,6vw,4rem)}
+.pre-section{background:var(--wash);padding-block:clamp(1rem,3vw,2.4rem)}
+.pre-intro{max-width:64rem;margin:0 auto 1rem}
+.pre-intro::before{content:"";display:block;width:2.5rem;height:.3rem;margin-bottom:.6rem;background:var(--blue);clip-path:polygon(0 0,100% 0,calc(100% - .3rem) 100%,0 100%)}
+.pre-intro h1{max-width:none;font-size:clamp(1.75rem,4vw,2.5rem);margin:0 0 .25rem}
+.pre-intro p{font-size:clamp(1rem,2vw,1.15rem);font-weight:700}
 .pre-form{max-width:64rem;margin-inline:auto;padding:clamp(1rem,3vw,2.5rem);background:var(--white);border-radius:.45rem;display:grid;gap:1.15rem}
 .pre-form h2{font-size:clamp(1.5rem,3vw,2.35rem)}
 .pre-grid,.pre-slot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
@@ -19,7 +19,6 @@
 .pre-caption{text-align:center;font-size:.85rem}
 .pre-status{background:var(--wash);padding:.75rem}
 @media(max-width:680px){
- .pre-hero .hero-image{clip-path:none}
  .pre-grid{grid-template-columns:1fr}
  .pre-slot{grid-template-columns:repeat(2,minmax(0,1fr))}
  .pre-slot>:first-child{grid-column:1/-1}

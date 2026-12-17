@@ -7,7 +7,7 @@ import re
 from xml.etree import ElementTree as ET
 
 from localize import LANGUAGES, route
-from preinscripciones import CTA, pre_route, render_pre
+from preinscripciones import CTA, HOME_ACTIONS, pre_route, render_pre
 
 PUBLIC = Path(__file__).resolve().parents[1]
 ASSETS = PUBLIC / 'cec-assets'
@@ -234,7 +234,8 @@ def body(lang):
 <main id="main">
   <section class="hero">
     <div class="hero-copy"><p class="eyebrow">Campoamor · Alicante</p><h1 id="page-title" tabindex="-1">{t['hero']}</h1><p>{t['intro']}</p>
-      <div class="actions">{button(CTA[lang], pre_route(lang), 'button button-cut')}{button(t['hero_actions'][0], '#cursos', 'button outline')}{button(t['hero_actions'][1], '/alquiler-de-aulas/', 'button outline')}</div>
+      <div class="actions">{button(HOME_ACTIONS[lang][0], '#cursos', 'button button-cut')}{button(HOME_ACTIONS[lang][1], '/alquiler-de-aulas/', 'button outline')}</div>
+      {button(CTA[lang], pre_route(lang), 'text-link')}
     </div>
     <figure class="hero-image">{photo('recepcion-entrada', t['hero_alt'], hero=True)}</figure>
   </section>
