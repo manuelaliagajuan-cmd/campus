@@ -106,7 +106,20 @@ assert {q['etapa'][0] for q in preinscription} == {'primaria', 'eso', 'bachiller
 assert all(q['section'] == ['enquiry'] for q in preinscription)
 home = Page(ROOT / 'index.html')
 assert sum(a.get('href') == '/refuerzo-academico/' for a in home.attrs('a')) >= 2
+idiomas = Page(ROOT / 'idiomas/index.html')
+assert len(idiomas.attrs('h1')) == 1
+assert [a['href'] for a in idiomas.attrs('link') if a.get('rel') == 'canonical'] == [DOMAIN + '/idiomas/']
+assert idiomas.schema
+assert {a['value'] for a in idiomas.attrs('input') if a.get('name') == 'idioma'} == {'es', 'en'}
+assert sum(a.get('href') == '/idiomas/' for a in home.attrs('a')) >= 2
+assert len(idiomas.attrs('form')) == 1
+assert idiomas.attrs('form')[0]['action'] == '/contacto.php'
+assert any(a.get('name') == 'Motivo' and a.get('value') == 'waitlist-english' for a in idiomas.attrs('input'))
+assert all('alt' in a and (ROOT / urlsplit(a['src']).path.lstrip('/')).is_file() for a in idiomas.attrs('img'))
+assert {'/comprar.html', 'https://campus.cecalicante.es/prueba-espanol.html', 'https://speakyu.com/'} <= {
+    a['href'] for a in idiomas.attrs('a')
+}
 sitemap = ET.parse(ROOT / 'sitemap.xml')
-assert {e.text for e in sitemap.findall('.//{*}loc')} == {*VERSIONS.values(), DOMAIN + '/comprar.html', DOMAIN + '/refuerzo-academico/'}
+assert {e.text for e in sitemap.findall('.//{*}loc')} == {*VERSIONS.values(), DOMAIN + '/comprar.html', DOMAIN + '/refuerzo-academico/', DOMAIN + '/idiomas/'}
 assert 'Sitemap: https://cecalicante.es/sitemap.xml' in (ROOT / 'robots.txt').read_text()
 print('PASS: public URLs, language hints, canonicals, schema, form target, sitemap and assets.')

@@ -103,8 +103,9 @@ def card(t, idx, lang):
         prices, download = t['spanish_prices']
         view = button(prices, SPANISH_PRICES_PATH, 'button card-primary', 'target="_blank" rel="noopener" hreflang="es"')
         online = button(cta, 'https://speakyu.com', 'text-link card-online', 'target="_blank" rel="noopener noreferrer"')
+        landing = button('Ver idiomas', '/idiomas/', 'text-link') if lang == 'es' else ''
         actions = (
-            f'<div class="card-actions">{view}{online}'
+            f'<div class="card-actions">{landing}{view}{online}'
             f'<a class="pdf-download" href="{SPANISH_PRICES_PATH}" hreflang="es" download>{DOWNLOAD_ICON}{escape(download)}</a></div>'
         )
     elif idx == 1:
@@ -137,7 +138,7 @@ def room(t, idx):
     </article>'''
 
 
-def form(t, lang):
+def form(t, lang, *, english_waitlist=False):
     fields = t['form']
     sending, error, email_link = t['form_status']
     waitlist_title, _, optional_message, levels = t['waitlist']
@@ -147,6 +148,13 @@ def form(t, lang):
         f'<option value="{key}" data-waitlist-option>{escape(label)}</option>'
         for key, label in zip(WAITLIST_LEVELS, levels, strict=True)
     )
+    topic = f'<label class="field">{fields[3]}<select name="Motivo" id="topic">{options}<optgroup label="{escape(waitlist_title)}">{waitlist_options}</optgroup></select></label>'
+    message = f'<label class="field"><span data-message-label>{fields[4]}</span><span data-message-optional hidden>{escape(optional_message)}</span><textarea name="Mensaje" rows="4" maxlength="3000" required></textarea></label>'
+    submit = fields[8]
+    if english_waitlist:
+        topic = '<input type="hidden" name="Motivo" value="waitlist-english">'
+        message = f'<label class="field">{escape(optional_message)}<textarea name="Mensaje" rows="3" maxlength="3000"></textarea></label>'
+        submit = 'Apuntarme a la lista de espera'
     return f'''<form id="enquiry" action="/contacto.php" method="post">
       <input type="hidden" name="_lang" value="{lang}">
       <p class="form-result" role="status" hidden>{sending}</p>
@@ -157,10 +165,10 @@ def form(t, lang):
         <label class="field">{fields[1]}<input name="email" type="email" maxlength="254" autocomplete="email" required></label>
         <label class="field">{fields[2]}<input name="Telefono" type="tel" maxlength="35" autocomplete="tel"></label>
       </div>
-      <label class="field">{fields[3]}<select name="Motivo" id="topic">{options}<optgroup label="{escape(waitlist_title)}">{waitlist_options}</optgroup></select></label>
-      <label class="field"><span data-message-label>{fields[4]}</span><span data-message-optional hidden>{escape(optional_message)}</span><textarea name="Mensaje" rows="4" maxlength="3000" required></textarea></label>
+      {topic}
+      {message}
       <label class="consent"><input type="checkbox" name="Acepta_Privacidad" value="Sí" required><span>{fields[5]} <a href="/privacidad" target="_blank" rel="noopener">{fields[6]}</a> {fields[7]}</span></label>
-      <button class="button" type="submit">{fields[8]}</button>
+      <button class="button" type="submit">{submit}</button>
     </form>'''
 
 
@@ -169,7 +177,7 @@ def body(lang):
     home = route(lang)
     nav = ''.join(f'<a href="#{section}">{label}</a>' for section, label in zip(SECTIONS, t['nav']))
     if lang == 'es':
-        nav = nav.replace('<a href="#cursos">Formación</a>', '<details class="formation-menu"><summary>Formación</summary><div class="formation-links"><a href="#cursos">Toda la formación</a><a href="/refuerzo-academico/">Refuerzo académico</a></div></details>', 1)
+        nav = nav.replace('<a href="#cursos">Formación</a>', '<details class="formation-menu"><summary>Formación</summary><div class="formation-links"><a href="#cursos">Toda la formación</a><a href="/idiomas/">Idiomas</a><a href="/refuerzo-academico/">Refuerzo académico</a></div></details>', 1)
     langs = ''.join(
         f'''<a href="{route(locale)}?lang={locale}" data-language="{locale}" hreflang="{locale}" lang="{locale}"{' aria-current="page"' if lang == locale else ''}><bdi>{name}</bdi></a>'''
         for locale, (name, _, _) in LANGUAGES.items()
@@ -309,6 +317,13 @@ def build():
         title, description, back = TEXT[lang]['thanks']
         (target / 'thanks/index.html').write_text(f'''<!doctype html><html lang="{lang}" dir="{LANGUAGES[lang][2]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,follow"><title>{title} · CEC</title><link rel="stylesheet" href="{asset('site.css')}?v={STYLE_VERSION}"></head><body><main class="wrap section"><h1>{title}</h1><p>{description}</p><div class="actions">{button(back, route(lang))}</div></main></body></html>''')
 
+    idiomas = PUBLIC / 'idiomas'
+    idiomas.mkdir(exist_ok=True)
+    template = (PUBLIC / 'build/idiomas.html').read_text()
+    (idiomas / 'index.html').write_text(template.replace(
+        '<!-- ENGLISH_WAITLIST_FORM -->', form(TEXT['es'], 'es', english_waitlist=True)
+    ))
+
     xhtml = 'http://www.w3.org/1999/xhtml'
     ET.register_namespace('xhtml', xhtml)
     sitemap = ET.Element('urlset', xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
@@ -319,6 +334,7 @@ def build():
             ET.SubElement(entry, f'{{{xhtml}}}link', rel='alternate', hreflang=code, href=url)
     ET.SubElement(ET.SubElement(sitemap, 'url'), 'loc').text = DOMAIN + '/comprar.html'
     ET.SubElement(ET.SubElement(sitemap, 'url'), 'loc').text = DOMAIN + '/refuerzo-academico/'
+    ET.SubElement(ET.SubElement(sitemap, 'url'), 'loc').text = DOMAIN + '/idiomas/'
     ET.indent(sitemap)
     ET.ElementTree(sitemap).write(PUBLIC / 'sitemap.xml', encoding='utf-8', xml_declaration=True)
 
