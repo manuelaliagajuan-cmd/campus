@@ -7,6 +7,7 @@ import re
 from xml.etree import ElementTree as ET
 
 from localize import LANGUAGES, route
+from preinscripciones import CTA, pre_route, render_pre
 
 PUBLIC = Path(__file__).resolve().parents[1]
 ASSETS = PUBLIC / 'cec-assets'
@@ -233,7 +234,7 @@ def body(lang):
 <main id="main">
   <section class="hero">
     <div class="hero-copy"><p class="eyebrow">Campoamor · Alicante</p><h1 id="page-title" tabindex="-1">{t['hero']}</h1><p>{t['intro']}</p>
-      <div class="actions">{button(t['hero_actions'][0], '#cursos', 'button button-cut')}{button(t['hero_actions'][1], '/alquiler-de-aulas/', 'button outline')}</div>
+      <div class="actions">{button(CTA[lang], pre_route(lang), 'button button-cut')}{button(t['hero_actions'][0], '#cursos', 'button outline')}{button(t['hero_actions'][1], '/alquiler-de-aulas/', 'button outline')}</div>
     </div>
     <figure class="hero-image">{photo('recepcion-entrada', t['hero_alt'], hero=True)}</figure>
   </section>
@@ -412,6 +413,13 @@ def build():
         target.mkdir(exist_ok=True)
         (target / 'index.html').write_text(render_service(slug))
 
+    for lang in ('es', 'en'):
+        target = PUBLIC / pre_route(lang).strip('/')
+        target.mkdir(parents=True, exist_ok=True)
+        (target / 'index.html').write_text(render_pre(
+            lang, header(lang, 'inscripciones'), footer(lang), controls(lang), CHROME_ASSETS
+        ))
+
     for name in ('comprar', 'cookies', 'privacidad', 'aviso-legal', 'gracias'):
         update_legacy(PUBLIC / f'{name}.html')
 
@@ -426,6 +434,12 @@ def build():
     ET.SubElement(ET.SubElement(sitemap, 'url'), 'loc').text = DOMAIN + '/comprar.html'
     for slug in SERVICES:
         ET.SubElement(ET.SubElement(sitemap, 'url'), 'loc').text = f'{DOMAIN}/{slug}/'
+    for lang in ('es', 'en'):
+        entry = ET.SubElement(sitemap, 'url')
+        ET.SubElement(entry, 'loc').text = DOMAIN + pre_route(lang)
+        for alternate in ('es', 'en', 'x-default'):
+            url = DOMAIN + pre_route('es' if alternate == 'x-default' else alternate)
+            ET.SubElement(entry, f'{{{xhtml}}}link', rel='alternate', hreflang=alternate, href=url)
     ET.indent(sitemap)
     ET.ElementTree(sitemap).write(PUBLIC / 'sitemap.xml', encoding='utf-8', xml_declaration=True)
 
