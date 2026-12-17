@@ -32,19 +32,19 @@
         "Refuerzo académico",
         "Un espacio para consolidar conocimientos, mejorar el rendimiento y desarrollar habilidades de aprendizaje.",
         "Próximamente",
-        "Aula grande con mesa y pantalla interactiva"
+        "CEC Hub con mesa y pantalla interactiva"
       ],
       [
         "Alquiler de aulas",
         "Espacios equipados para profesores, formadores y profesionales de la educación.",
         "Consulta disponibilidad",
-        "Aula pequeña con mesa redonda y piano"
+        "CEC Studio con mesa redonda y piano"
       ]
     ],
     "spaces_intro": "Dos aulas equipadas para dar clase, trabajar con grupos reducidos y organizar talleres de formación.",
     "rooms": [
       [
-        "Aula pequeña",
+        "CEC Studio",
         "Hasta 4 personas",
         "Un aula para clases particulares, tutorías y sesiones en grupos reducidos.",
         [
@@ -56,7 +56,7 @@
         ]
       ],
       [
-        "Aula grande",
+        "CEC Hub",
         "Mesa principal con 8 sillas",
         "Un espacio para impartir formación y talleres con una pantalla interactiva y una mesa auxiliar de trabajo.",
         [
@@ -67,17 +67,17 @@
       ]
     ],
     "small_alts": [
-      "Aula pequeña con mesa redonda y piano",
-      "Aula pequeña con mesa redonda y pizarra magnética",
-      "Aula pequeña vista desde la entrada",
-      "Pizarra magnética y mesa de trabajo del aula pequeña",
+      "CEC Studio con mesa redonda y piano",
+      "CEC Studio con mesa redonda y pizarra magnética",
+      "CEC Studio vista desde la entrada",
+      "Pizarra magnética y mesa de trabajo de CEC Studio",
       "Cafetera, fregadero y nevera integrada",
-      "Vista del aula pequeña y de la zona de café"
+      "Vista de CEC Studio y de la zona de café"
     ],
     "large_alts": [
-      "Aula grande con mesa y pantalla interactiva"
+      "CEC Hub con mesa y pantalla interactiva"
     ],
-    "missing_images": "Fotografías del aula grande próximamente",
+    "missing_images": "Fotografías de CEC Hub próximamente",
     "gallery": [
       "Ver fotos",
       "Cerrar galería",
@@ -213,19 +213,19 @@
         "Academic support",
         "A space to build on what you know, improve your results and develop study skills.",
         "Coming soon",
-        "Large classroom with a table and an interactive screen"
+        "CEC Hub with a table and an interactive screen"
       ],
       [
         "Classroom hire",
         "Equipped spaces for teachers, trainers and education professionals.",
         "Check availability",
-        "Small classroom with a round table and a piano"
+        "CEC Studio with a round table and a piano"
       ]
     ],
     "spaces_intro": "Two equipped classrooms for lessons, small-group work and workshops.",
     "rooms": [
       [
-        "Small classroom",
+        "CEC Studio",
         "Up to 4 people",
         "A classroom for private lessons, tutoring and small-group sessions.",
         [
@@ -237,7 +237,7 @@
         ]
       ],
       [
-        "Large classroom",
+        "CEC Hub",
         "Main table with 8 chairs",
         "A classroom for training and workshops, with an interactive display and a separate work table.",
         [
@@ -248,17 +248,17 @@
       ]
     ],
     "small_alts": [
-      "Small classroom with a round table and a piano",
-      "Small classroom with a round table and magnetic whiteboard",
-      "Small classroom as seen from the doorway",
-      "Magnetic whiteboard and table in the small classroom",
+      "CEC Studio with a round table and a piano",
+      "CEC Studio with a round table and magnetic whiteboard",
+      "CEC Studio as seen from the doorway",
+      "Magnetic whiteboard and table in CEC Studio",
       "Coffee machine, sink and integrated fridge",
-      "Small classroom and coffee area"
+      "CEC Studio and coffee area"
     ],
     "large_alts": [
-      "Large classroom with a table and an interactive screen"
+      "CEC Hub with a table and an interactive screen"
     ],
-    "missing_images": "Photos of the large classroom coming soon",
+    "missing_images": "Photos of CEC Hub coming soon",
     "gallery": [
       "View photos",
       "Close gallery",
@@ -385,14 +385,14 @@
     "areas": "Trouvez votre place à CEC",
     "spaces_intro": "Deux salles équipées pour les cours, le travail en petits groupes et les ateliers.",
     "small_alts": [
-      "Petite salle avec une table ronde et un piano",
-      "Petite salle avec table ronde et tableau magnétique",
-      "Petite salle vue depuis l’entrée",
-      "Tableau magnétique et table de la petite salle",
+      "CEC Studio avec une table ronde et un piano",
+      "CEC Studio avec table ronde et tableau magnétique",
+      "CEC Studio vue depuis l’entrée",
+      "Tableau magnétique et table de CEC Studio",
       "Cafetière, évier et réfrigérateur intégré",
-      "Petite salle et coin café"
+      "CEC Studio et coin café"
     ],
-    "missing_images": "Photos de la grande salle à venir",
+    "missing_images": "Photos de CEC Hub à venir",
     "gallery": [
       "Voir les photos",
       "Fermer la galerie",
@@ -486,18 +486,18 @@
         "Soutien scolaire",
         "Un espace pour consolider ses connaissances, améliorer ses résultats et acquérir de bonnes méthodes de travail.",
         "Prochainement",
-        "Grande salle avec une table et un écran interactif"
+        "CEC Hub avec une table et un écran interactif"
       ],
       [
         "Location de salles",
         "Des salles équipées pour les enseignants et les professionnels de la formation.",
         "Vérifier la disponibilité",
-        "Petite salle avec une table ronde et un piano"
+        "CEC Studio avec une table ronde et un piano"
       ]
     ],
     "rooms": [
       [
-        "Petite salle",
+        "CEC Studio",
         "Jusqu’à 4 personnes",
         "Une salle pour les cours particuliers, le tutorat et les séances en petit groupe.",
         [
@@ -509,7 +509,7 @@
         ]
       ],
       [
-        "Grande salle",
+        "CEC Hub",
         "Table principale avec 8 chaises",
         "Une salle pour les formations et les ateliers, avec écran interactif et table de travail séparée.",
         [
@@ -520,7 +520,7 @@
       ]
     ],
     "large_alts": [
-      "Grande salle avec une table et un écran interactif"
+      "CEC Hub avec une table et un écran interactif"
     ],
     "form_status": [
       "Envoi de votre demande…",
@@ -678,7 +678,7 @@
     ],
     "rooms": [
       [
-        "Малая аудитория",
+        "CEC Studio",
         "До 4 человек",
         "Аудитория для индивидуальных занятий, консультаций и работы в малых группах.",
         [
@@ -690,7 +690,7 @@
         ]
       ],
       [
-        "Большая аудитория",
+        "CEC Hub",
         "Основной стол с 8 стульями",
         "Помещение для занятий и мастер-классов с интерактивным экраном и дополнительным рабочим столом.",
         [
@@ -859,7 +859,7 @@
     ],
     "rooms": [
       [
-        "Мала аудиторія",
+        "CEC Studio",
         "До 4 осіб",
         "Аудиторія для індивідуальних занять, консультацій і роботи в малих групах.",
         [
@@ -871,7 +871,7 @@
         ]
       ],
       [
-        "Велика аудиторія",
+        "CEC Hub",
         "Основний стіл із 8 стільцями",
         "Приміщення для занять і майстер-класів з інтерактивним екраном і допоміжним столом.",
         [
@@ -1040,7 +1040,7 @@
     ],
     "rooms": [
       [
-        "小教室",
+        "CEC Studio",
         "最多 4 人",
         "适合一对一教学、辅导和小组课程。",
         [
@@ -1052,7 +1052,7 @@
         ]
       ],
       [
-        "大教室",
+        "CEC Hub",
         "主桌配有 8 把椅子",
         "适合培训和工作坊，配备互动屏幕和辅助工作桌。",
         [
@@ -1221,7 +1221,7 @@
     ],
     "rooms": [
       [
-        "القاعة الصغيرة",
+        "CEC Studio",
         "تتسع لأربعة أشخاص",
         "قاعة للدروس الفردية والإرشاد الدراسي والعمل في مجموعات صغيرة.",
         [
@@ -1233,7 +1233,7 @@
         ]
       ],
       [
-        "القاعة الكبيرة",
+        "CEC Hub",
         "طاولة رئيسية مع ثمانية كراسٍ",
         "قاعة للتدريب وورش العمل مزودة بشاشة تفاعلية وطاولة عمل إضافية.",
         [
@@ -1402,7 +1402,7 @@
     ],
     "rooms": [
       [
-        "छोटी कक्षा",
+        "CEC Studio",
         "चार लोगों तक",
         "व्यक्तिगत कक्षाओं, ट्यूशन और छोटे समूहों के लिए उपयुक्त।",
         [
@@ -1414,7 +1414,7 @@
         ]
       ],
       [
-        "बड़ी कक्षा",
+        "CEC Hub",
         "मुख्य मेज़ और आठ कुर्सियाँ",
         "इंटरैक्टिव स्क्रीन और अलग कार्य-मेज़ वाली प्रशिक्षण और कार्यशाला की कक्षा।",
         [
