@@ -26,13 +26,27 @@ MAP_PLACE_ID = 'ChIJQ-NWUb83Yg0RD2GPT5xDOxM'
 MAP_FEATURE_ID = quote('0xd6237bf5156e343:0x133b439c4f8f610f', safe='')
 MAP = f'https://www.google.com/maps/search/?api=1&query={MAP_NAME}&query_place_id={MAP_PLACE_ID}'
 LOGO_VERSION = 'cec-45'
-SCRIPT_VERSION = 'cec-nav-1'
+SCRIPT_VERSION = 'cec-nav-3'
 CHROME_ASSETS = '\n'.join((
-    '<link rel="stylesheet" href="/cec-assets/site.css?v=cec-nav-2">',
+    '<link rel="stylesheet" href="/cec-assets/site.css?v=cec-nav-3">',
     '<script src="/cec-assets/language.js?v=cec-nav-1"></script>',
     f'<script src="/cec-assets/site.js?v={SCRIPT_VERSION}" defer></script>',
 ))
-SERVICES = ('idiomas', 'refuerzo-academico', 'alquiler-de-aulas', 'sobre-nosotros')
+SERVICES = ('idiomas', 'refuerzo-academico', 'alquiler-de-aulas', 'sobre-nosotros', 'ingles')
+TEACHING_LINKS = {
+    'es': ('Español', 'Inglés', 'Refuerzo escolar'),
+    'en': ('Spanish', 'English', 'Academic support'),
+    'fr': ('Espagnol', 'Anglais', 'Soutien scolaire'),
+    'ru': ('Испанский', 'Английский', 'Поддержка в учёбе'),
+    'uk': ('Іспанська', 'Англійська', 'Навчальна підтримка'),
+    'zh-CN': ('西班牙语', '英语', '学业辅导'),
+    'ar': ('الإسبانية', 'الإنجليزية', 'الدعم الدراسي'),
+    'hi': ('स्पेनिश', 'अंग्रेज़ी', 'शैक्षणिक सहायता'),
+}
+
+def contact_route(lang):
+    return route(lang) + 'contacto/'
+
 ABOUT_BUTTONS = {'es': 'Conócenos', 'en': 'Get to know us', 'fr': 'Découvrez-nous', 'ru': 'Познакомьтесь с нами', 'uk': 'Дізнайтеся про нас', 'zh-CN': '了解我们', 'ar': 'تعرّف علينا', 'hi': 'हमारे बारे में जानें'}
 SERVICE_BUTTONS = {
     'es': ('Ver idiomas', 'Ver refuerzo académico', 'Ver alquiler de aulas'),
@@ -174,31 +188,26 @@ def form(t, lang, *, english_waitlist=False, rental=False, refuerzo=False):
     </form>'''
 
 
-def header(lang, current='', is_home=False):
+def header(lang, current=''):
     t = TEXT[lang]
     home = route(lang)
 
-    def home_section(section):
-        return f'#{section}' if is_home else f'{home}?section={section}#{section}'
-
-    def current_attr(page):
-        return ' aria-current="page"' if current == page else ''
-
-    service_links = ''.join(
-        f'<a href="/{slug}/" hreflang="es"{current_attr(slug)}>{t["cards"][i][0]}</a>'
-        for i, slug in enumerate(SERVICES[:2])
+    links = (
+        ('idiomas', '/idiomas/', TEACHING_LINKS[lang][0]),
+        ('ingles', '/ingles/', TEACHING_LINKS[lang][1]),
+        ('refuerzo-academico', '/refuerzo-academico/', TEACHING_LINKS[lang][2]),
+        ('alquiler-de-aulas', '/alquiler-de-aulas/', t['nav'][2]),
+        ('sobre-nosotros', '/sobre-nosotros/', t['nav'][3]),
+        ('contacto', contact_route(lang), t['nav'][4]),
     )
-    nav = f'''<details class="formation-menu">
-      <summary{' class="active"' if current in SERVICES[:2] else ''}>{t['nav'][0]} <span aria-hidden="true">⌄</span></summary>
-      <div class="formation-links"><a href="{home_section('cursos')}" data-section="cursos">{'Toda la formación' if lang == 'es' else t['nav'][0]}</a>{service_links}</div>
-    </details>
-    <a href="{home_section('aulas')}" data-section="aulas">{t['nav'][1]}</a>
-    <a href="/alquiler-de-aulas/" hreflang="es"{current_attr('alquiler-de-aulas')}>{t['nav'][2]}</a>
-    <a href="/sobre-nosotros/" hreflang="es"{current_attr('sobre-nosotros')}>{t['nav'][3]}</a>
-    <a href="{home_section('contacto')}" data-section="contacto">{t['nav'][4]}</a>'''
+    current_page = ' aria-current="page"'
+    nav = ''.join(
+        f'<a href="{href}" hreflang="{lang if page == "contacto" else "es"}"'
+        f'{current_page if current == page else ""}>{escape(label)}</a>'
+        for page, href, label in links)
     selected_language = ' aria-current="page"'
     langs = ''.join(
-        f'<a href="{current_url(current) if locale == lang and current else route(locale)}"'
+        f'<a href="{contact_route(locale) if current == "contacto" else (current_url(current) if locale == lang and current else route(locale))}"'
         f' data-language="{locale}" hreflang="{locale}" lang="{locale}"'
         f'{selected_language if locale == lang else ""}>'
         f'<bdi>{name}</bdi></a>'
@@ -226,11 +235,10 @@ def current_url(page):
 
 def body(lang):
     t = TEXT[lang]
-    wa = 'https://wa.me/' + PHONE[1:] + '?text=' + quote(t['whatsapp_text'])
     founder = t['founder']
     return f'''
 <a class="skip" href="#main">{t['skip']}</a>
-{header(lang, is_home=True)}
+{header(lang)}
 <main id="main">
   <section class="hero">
     <div class="hero-copy"><p class="eyebrow">Campoamor · Alicante</p><h1 id="page-title" tabindex="-1">{t['hero']}</h1><p>{t['intro']}</p>
@@ -245,7 +253,7 @@ def body(lang):
   </section>
   <section class="spaces section" id="aulas"><div class="wrap">
     <div class="section-head"><h2>{t['nav'][1]}</h2><p>{t['spaces_intro']}</p></div>
-    {room(t, 0)}{room(t, 1)}
+    {button(SERVICE_BUTTONS[lang][2], '/alquiler-de-aulas/', 'button')}
   </div></section>
   <section class="dark section band-cut" id="alquiler"><span id="actividades"></span><div class="wrap cowork" data-reveal>
     <div><p class="eyebrow">{t['nav'][2]}</p><h2>{t['cowork_title']}</h2><p>{t['cowork_intro']}</p>
@@ -256,8 +264,21 @@ def body(lang):
     <div class="about-grid"><div><p class="eyebrow">{t['nav'][3]}</p><h2>{t['about_title']}</h2><p>{t['about_copy']}</p><div class="actions"><a class="button" href="/sobre-nosotros/" hreflang="es">{ABOUT_BUTTONS[lang]}</a></div></div>
     <figure class="founder"><div class="image-frame">{photo('languages', founder)}</div><figcaption>{founder}</figcaption></figure></div>
   </section>
-  <section class="section contact" id="contacto"><span id="faqs"></span><div class="wrap contact-grid">
-    <div><p class="eyebrow">{t['nav'][4]}</p><h2>{t['contact_title']}</h2><p>{t['contact_copy']}</p>
+  {contact_section(lang)}
+</main>
+{footer(lang)}
+{controls(lang)}
+{gallery(t)}
+'''
+
+
+def contact_section(lang, standalone=False):
+    t = TEXT[lang]
+    wa = 'https://wa.me/' + PHONE[1:] + '?text=' + quote(t['whatsapp_text'])
+    title_tag = 'h1' if standalone else 'h2'
+    title_attrs = ' id="page-title" tabindex="-1"' if standalone else ''
+    return f'''<section class="section contact" id="contacto"><span id="faqs"></span><div class="wrap contact-grid">
+    <div><p class="eyebrow">{t['nav'][4]}</p><{title_tag}{title_attrs}>{t['contact_title']}</{title_tag}><p>{t['contact_copy']}</p>
       <div class="contact-tools">{button(t['whatsapp'],wa,'text-link')}<p><a href="tel:{PHONE}">966 22 15 16</a><a href="mailto:{CONTACT}">{CONTACT}</a></p></div>
       <div class="location">
         <h3>{t['visit']}</h3><address>{ADDRESS}<br>03009 Alicante, España</address>
@@ -268,12 +289,29 @@ def body(lang):
       </div>
     </div>
     {form(t, lang)}
-  </div></section>
-</main>
+  </div></section>'''
+
+
+def contact_document(lang):
+    t = TEXT[lang]
+    alternates = ''.join(f'<link rel="alternate" hreflang="{locale}" href="{DOMAIN}{contact_route(locale)}">'
+                         for locale in LANGUAGES)
+    return f'''<!doctype html>
+<html lang="{lang}" dir="{LANGUAGES[lang][2]}">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{escape(t['nav'][4])} | CEC Alicante</title>
+<meta name="description" content="{escape(t['contact_title'])} · CEC Alicante, {ADDRESS}">
+<link rel="canonical" href="{DOMAIN}{contact_route(lang)}">
+{alternates}<link rel="alternate" hreflang="x-default" href="{DOMAIN}/contacto/">
+<link rel="icon" href="/cec-assets/favicon.png">
+{CHROME_ASSETS}
+</head><body id="top">
+<a class="skip" href="#main">{t['skip']}</a>
+{header(lang, 'contacto')}
+<main id="main">{contact_section(lang, standalone=True)}</main>
 {footer(lang)}
 {controls(lang)}
-{gallery(t)}
-'''
+</body></html>'''
 
 
 def footer(lang):
@@ -403,6 +441,9 @@ def build():
         target = PUBLIC / route(lang).strip('/')
         target.mkdir(exist_ok=True)
         (target / 'index.html').write_text(document(lang))
+        contact = target / 'contacto'
+        contact.mkdir(exist_ok=True)
+        (contact / 'index.html').write_text(contact_document(lang))
         if lang == 'es':
             continue
         (target / 'thanks').mkdir(exist_ok=True)
@@ -432,6 +473,12 @@ def build():
         ET.SubElement(entry, 'loc').text = VERSIONS[lang]
         for code, url in VERSIONS.items():
             ET.SubElement(entry, f'{{{xhtml}}}link', rel='alternate', hreflang=code, href=url)
+    for lang in LANGUAGES:
+        entry = ET.SubElement(sitemap, 'url')
+        ET.SubElement(entry, 'loc').text = DOMAIN + contact_route(lang)
+        for locale in (*LANGUAGES, 'x-default'):
+            url = DOMAIN + contact_route('es' if locale == 'x-default' else locale)
+            ET.SubElement(entry, f'{{{xhtml}}}link', rel='alternate', hreflang=locale, href=url)
     ET.SubElement(ET.SubElement(sitemap, 'url'), 'loc').text = DOMAIN + '/comprar.html'
     for slug in SERVICES:
         ET.SubElement(ET.SubElement(sitemap, 'url'), 'loc').text = f'{DOMAIN}/{slug}/'

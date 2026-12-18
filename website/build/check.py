@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DOMAIN = 'https://cecalicante.es'
 sys.path.insert(0, str(ROOT / 'build'))
 from localize import LANGUAGES, route
-from build import MAP_FEATURE_ID, MAP_PLACE_ID, WAITLIST_LEVELS
+from build import MAP_FEATURE_ID, MAP_PLACE_ID, WAITLIST_LEVELS, contact_route
 
 VERSIONS = {lang: DOMAIN + route(lang) for lang in LANGUAGES} | {'x-default': DOMAIN + route('es')}
 
@@ -141,6 +141,7 @@ assert sum(a.get('href') == '/sobre-nosotros/' for a in home.attrs('a')) >= 2
 assert (ROOT / 'cec-assets/about.css').is_file()
 
 chrome_pages = [*ROOT.glob('*/index.html'), *ROOT.glob('*/thanks/index.html'),
+                *ROOT.glob('*/contacto/index.html'), ROOT / 'inscripciones/en/index.html',
                 *(ROOT / f'{name}.html' for name in ('index', 'comprar', 'aviso-legal', 'privacidad', 'cookies', 'gracias'))]
 for path in chrome_pages:
     page = Page(path)
@@ -149,6 +150,28 @@ for path in chrome_pages:
     assert {a['data-language'] for a in page.attrs('a') if 'data-language' in a} == set(LANGUAGES), path
     assert all(any(a.get('href') == f'/{slug}/' for a in page.attrs('a'))
                for slug in ('idiomas', 'refuerzo-academico', 'alquiler-de-aulas', 'sobre-nosotros')), path
+    nav = Page.__new__(Page)
+    HTMLParser.__init__(nav)
+    nav.tags, nav.schema, nav.in_schema = [], [], False
+    nav.feed(path.read_text().split('id="nav"', 1)[1].split('>', 1)[1].split('</nav>', 1)[0])
+    assert not nav.attrs('details'), path
+    links = nav.attrs('a')
+    assert [a['href'] for a in links] == [
+        '/idiomas/', '/ingles/', '/refuerzo-academico/', '/alquiler-de-aulas/',
+        '/sobre-nosotros/', contact_route(page.attrs('html')[0]['lang'])
+    ], path
+    assert not any('target' in a for a in links), path
+
+for lang in LANGUAGES:
+    url = contact_route(lang)
+    contact = Page(ROOT / url.strip('/') / 'index.html')
+    assert [a['href'] for a in contact.attrs('link') if a.get('rel') == 'canonical'] == [DOMAIN + url]
+    assert [a['action'] for a in contact.attrs('form')] == ['/contacto.php']
+    assert len([a for a in contact.attrs('iframe') if a.get('class') == 'location-map']) == 1
+english = Page(ROOT / 'ingles/index.html')
+assert [a['action'] for a in english.attrs('form')] == ['/contacto.php']
+assert any(a.get('name') == 'Motivo' and a.get('value') == 'waitlist-english' for a in english.attrs('input'))
+
 
 for path in ('cookies', 'privacidad'):
     legal = Page(ROOT / f'{path}.html')
@@ -162,6 +185,6 @@ for route_path, lang in [('inscripciones/', 'es'), ('inscripciones/en/', 'en')]:
     assert any(urlsplit(a.get('src', '')).path == '/cec-assets/inscripciones.js' for a in pre.attrs('script'))
 
 sitemap = ET.parse(ROOT / 'sitemap.xml')
-assert {e.text for e in sitemap.findall('.//{*}loc')} == {*VERSIONS.values(), DOMAIN + '/comprar.html', DOMAIN + '/refuerzo-academico/', DOMAIN + '/idiomas/', DOMAIN + '/alquiler-de-aulas/', DOMAIN + '/sobre-nosotros/', DOMAIN + '/inscripciones/', DOMAIN + '/inscripciones/en/'}
+assert {e.text for e in sitemap.findall('.//{*}loc')} == {*VERSIONS.values(), DOMAIN + '/comprar.html', DOMAIN + '/refuerzo-academico/', DOMAIN + '/idiomas/', DOMAIN + '/alquiler-de-aulas/', DOMAIN + '/sobre-nosotros/', DOMAIN + '/inscripciones/', DOMAIN + '/inscripciones/en/', DOMAIN + '/ingles/', *(DOMAIN + contact_route(lang) for lang in LANGUAGES)}
 assert 'Sitemap: https://cecalicante.es/sitemap.xml' in (ROOT / 'robots.txt').read_text()
 print('PASS: public URLs, language hints, canonicals, schema, form target, sitemap and assets.')

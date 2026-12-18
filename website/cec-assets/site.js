@@ -5,12 +5,10 @@ function initCec() {
   const header = document.querySelector('.cec-header');
   const menu = header.querySelector('.menu-toggle');
   const nav = header.querySelector('#nav');
-  const formation = nav.querySelector('.formation-menu');
   const languages = header.querySelector('.language');
   const setMenu = open => {
     menu.setAttribute('aria-expanded', String(open));
     nav.classList.toggle('open', open);
-    if (!open) formation.open = false;
   };
   menu.addEventListener('click', () => {
     languages.open = false;
@@ -18,9 +16,6 @@ function initCec() {
   });
   nav.addEventListener('click', event => {
     if (event.target.closest('a')) setMenu(false);
-  });
-  formation.addEventListener('toggle', () => {
-    if (formation.open) languages.open = false;
   });
   languages.addEventListener('toggle', () => {
     if (languages.open) setMenu(false);
@@ -33,16 +28,12 @@ function initCec() {
     if (languages.open) {
       languages.open = false;
       languages.querySelector('summary').focus();
-    } else if (formation.open) {
-      formation.open = false;
-      formation.querySelector('summary').focus();
     } else if (nav.classList.contains('open')) {
       setMenu(false);
       menu.focus();
     }
   });
   document.addEventListener('click', event => {
-    if (!formation.contains(event.target)) formation.open = false;
     if (!languages.contains(event.target)) languages.open = false;
     if (!header.contains(event.target) && nav.classList.contains('open')) setMenu(false);
   });
@@ -64,26 +55,6 @@ function initCec() {
     history.replaceState(null, '', address);
     requestAnimationFrame(() => scrollToSection(currentSection, 'instant'));
   }
-  const sectionLinks = [...nav.querySelectorAll('[data-section]')].filter(link => link.getAttribute('href').startsWith('#'));
-  if (sectionLinks.length) {
-    const sections = sectionLinks.map(link => [link, document.getElementById(link.dataset.section)]);
-    function updateActiveSection() {
-      const readingLine = header.getBoundingClientRect().bottom + 72;
-      let active;
-      for (const [link, section] of sections) {
-        if (section && section.getBoundingClientRect().top <= readingLine) active = link;
-      }
-      for (const [link] of sections) {
-        if (link === active) link.setAttribute('aria-current', 'location');
-        else link.removeAttribute('aria-current');
-      }
-      formation.querySelector('summary').classList.toggle('active', active?.dataset.section === 'cursos');
-    }
-    window.addEventListener('scroll', updateActiveSection, {passive: true});
-    window.addEventListener('resize', updateActiveSection);
-    updateActiveSection();
-  }
-
   for (const link of languages.querySelectorAll('[data-language]')) {
     link.addEventListener('click', () => {
       if (!currentSection || currentSection === 'top') return;
