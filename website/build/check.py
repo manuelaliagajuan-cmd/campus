@@ -73,7 +73,8 @@ for page_path, lang, url in pages:
             query = parse_qs(urlsplit(anchor['href']).query)
             assert query['destination_place_id'] == [MAP_PLACE_ID] and query['travelmode'] == ['walking']
             assert anchor['target'] == '_blank' and query['origin']
-        assert any('data-adda' in attrs for attrs in page.attrs('div'))
+        assert any(attrs.get('class') == 'cec-visit' for attrs in page.attrs('div'))
+        assert not any('data-adda' in attrs for attrs in page.attrs('div'))
         assert len(map_links) == 1 and map_links[0].path == '/maps/search/'
         assert parse_qs(map_links[0].query)['query_place_id'] == [MAP_PLACE_ID]
         cards = [a for a in anchors if 'service-card' in a.get('class', '').split()]
