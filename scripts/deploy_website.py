@@ -187,7 +187,7 @@ def publish(remote, release, files):
                 raise RuntimeError(f'Se detectó una modificación simultánea en {name}.')
             remote.write(path, data)
             changed.append(name)
-        for name, expected in files.items():
+        for name, expected in pending.items():
             if name == ADDA_ENDPOINT:
                 if remote.read(REMOTE + '/' + name) != expected:
                     raise RuntimeError('El script de agenda no coincide con la versión publicada.')
@@ -199,10 +199,10 @@ def publish(remote, release, files):
             public_path = '' if name == 'index.html' else name.removesuffix('index.html')
             if fetch(public_path, release) != expected:
                 raise RuntimeError(f'La respuesta pública difiere en {name}.')
-        if fetch('privacidad', release) != files['privacidad.html']:
+        if 'privacidad.html' in pending and fetch('privacidad', release) != files['privacidad.html']:
             raise RuntimeError('La versión pública de privacidad no coincide.')
         for slug, expected in legacy_documents.items():
-            if fetch(slug, release) != expected:
+            if (slug in pending or f'{slug}.html' in pending) and fetch(slug, release) != expected:
                 raise RuntimeError(f'La respuesta pública difiere en {slug}.')
         remote.write(MANIFEST, json.dumps({**managed, **{n: digest(v) for n, v in files.items()}}).encode(), 0o600)
     except Exception:
@@ -216,7 +216,7 @@ def publish(remote, release, files):
             else:
                 remote.write(path, prior[name])
         raise
-    print(f'CEC_WEB_PUBLICADA={DOMAIN} ARCHIVOS={len(files)}', flush=True)
+    print(f'CEC_WEB_PUBLICADA={DOMAIN} ARCHIVOS={len(pending)}', flush=True)
 
 
 
