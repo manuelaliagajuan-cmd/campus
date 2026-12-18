@@ -62,6 +62,23 @@ def choices(values, labels, prompt):
         for value, label in zip(values, labels, strict=True)
     )
 
+def time_choices(spanish, prompt):
+    hours = [(f'{minutes // 60:02d}:{minutes % 60:02d}', minutes)
+             for minutes in range(9 * 60, 21 * 60 + 1, 30)]
+    groups = [
+        ('Franja de tarde' if spanish else 'Evening options',
+         [hour for hour, minutes in hours if 17 * 60 <= minutes <= 20 * 60]),
+        ('Otros horarios' if spanish else 'Other times',
+         [hour for hour, minutes in hours if not 17 * 60 <= minutes <= 20 * 60]),
+    ]
+    return f'<option value="" selected disabled>{escape(prompt)}</option>' + ''.join(
+        f'<optgroup label="{escape(label)}">' + ''.join(
+            f'<option value="{hour}">{hour}</option>' for hour in values
+        ) + '</optgroup>'
+        for label, values in groups
+    )
+
+
 def render_pre(lang, header, footer, controls, assets):
     spanish = lang == 'es'
     text = dict(zip(LABELS,(ES if spanish else EN).split('|'),strict=True))
@@ -72,6 +89,7 @@ def render_pre(lang, header, footer, controls, assets):
     rendered['courses'] = choices(COURSES, COURSES if spanish else
         [f'Primary {n}' for n in range(1,7)]+[f'ESO {n}' for n in range(1,5)]+['Bachillerato 1','Bachillerato 2'],prompt)
     rendered['days'] = choices(DAYS,DAYS if spanish else 'Monday Tuesday Wednesday Thursday Friday Saturday Sunday'.split(),prompt)
+    rendered['times'] = time_choices(spanish, prompt)
     template = Path(__file__).with_name('inscripciones.html').read_text()
     content = re.sub(r'\{\{([a-z_]+)\}\}',lambda match:rendered[match[1]],template)
     header = re.sub(r'href="[^"]+" data-language="(es|en)"',lambda m:f'href="{pre_route(m[1])}" data-language="{m[1]}"',header)
