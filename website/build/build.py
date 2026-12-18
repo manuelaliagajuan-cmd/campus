@@ -7,6 +7,7 @@ import re
 from xml.etree import ElementTree as ET
 
 from localize import LANGUAGES, route
+from visit import ASSETS as VISIT_ASSETS, travel_guide
 from preinscripciones import CTA, HOME_ACTIONS, pre_route, render_pre
 
 PUBLIC = Path(__file__).resolve().parents[1]
@@ -63,7 +64,6 @@ MAP_EMBED = (
     '1d3128.78517432987!2d-0.4872215!3d38.3539498!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1'
     f'!3m3!1m2!1s{MAP_FEATURE_ID}!2s{MAP_NAME}!5e0!3m2!1ses!2ses!4v1791133835151!5m2!1ses!2ses'
 )
-TRAM_ICON = '<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2h6m-3 0v3M5 12h14M8 19l-2 3m10-3 2 3M9 16h.01m6 0h.01"/></svg>'
 WAITLIST_LEVELS = ('waitlist-primary', 'waitlist-secondary', 'waitlist-baccalaureate')
 VERSIONS = {lang: DOMAIN + route(lang) for lang in LANGUAGES} | {'x-default': DOMAIN + route('es')}
 
@@ -99,16 +99,6 @@ def logo(white, path):
 
 def line_list(items, css=''):
     return f'<ul class="{css}">' + ''.join(f'<li>{escape(item)}</li>' for item in items) + '</ul>'
-
-
-def travel_options(t):
-    icons = ('P', 'P', TRAM_ICON)
-    rows = ''.join(
-        f'<li><span class="travel-icon" aria-hidden="true">{icon}</span>'
-        f'<div><strong>{escape(label)}</strong><br>{escape(description)}</div></li>'
-        for icon, (label, description) in zip(icons, t['travel_options'], strict=True)
-    )
-    return f'<h4 class="travel-title">{escape(t["travel_title"])}</h4><ul class="travel-options">{rows}</ul>'
 
 
 def card(t, idx, lang):
@@ -284,7 +274,7 @@ def contact_section(lang, standalone=False):
         <h3>{t['visit']}</h3><address>{ADDRESS}<br>03009 Alicante, España</address>
         <iframe class="location-map" title="{escape(t['visit'])} · Centro de Estudios Campoamor" src="{escape(MAP_EMBED)}" width="360" height="250" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
         <p>{t['location']}</p>
-        {travel_options(t)}
+        {travel_guide(lang, MAP_PLACE_ID)}
         {button(t['map'], escape(MAP), 'text-link', 'target="_blank" rel="noopener"')}
       </div>
     </div>
@@ -305,6 +295,7 @@ def contact_document(lang):
 {alternates}<link rel="alternate" hreflang="x-default" href="{DOMAIN}/contacto/">
 <link rel="icon" href="/cec-assets/favicon.png">
 {CHROME_ASSETS}
+{VISIT_ASSETS}
 </head><body id="top">
 <a class="skip" href="#main">{t['skip']}</a>
 {header(lang, 'contacto')}
@@ -393,6 +384,7 @@ def document(lang):
 {head(lang)}
 <link rel="icon" href="{asset('favicon.png')}">
 {CHROME_ASSETS}
+{VISIT_ASSETS}
 </head><body id="top">{body(lang)}</body></html>'''
 
 
@@ -400,12 +392,12 @@ def render_service(slug):
     t = TEXT['es']
     template = (PUBLIC / f'build/{slug}.html').read_text()
     overrides = {
-        'CEC_CHROME_ASSETS': CHROME_ASSETS, 'CEC_HEADER': header('es', slug),
+        'CEC_CHROME_ASSETS': CHROME_ASSETS + ('\n' + VISIT_ASSETS if slug == 'alquiler-de-aulas' else ''), 'CEC_HEADER': header('es', slug),
         'CEC_FOOTER': footer('es'), 'CEC_CONTROLS': controls('es'),
         'ENGLISH_WAITLIST_FORM': form(t, 'es', english_waitlist=True),
         'RENTAL_FORM': form(t, 'es', rental=True), 'REFUERZO_FORM': form(t, 'es', refuerzo=True), 'CEC_GALLERY': gallery(t),
         'RENTAL_ROOMS': room(t, 1, renting=True) + room(t, 0, renting=True),
-        'RENTAL_TRAVEL': travel_options(t), 'RENTAL_MAP': escape(MAP),
+        'RENTAL_TRAVEL': travel_guide('es', MAP_PLACE_ID), 'RENTAL_MAP': escape(MAP),
     }
     for key, value in overrides.items():
         template = template.replace(f'<!-- {key} -->', value)

@@ -66,7 +66,14 @@ for page_path, lang, url in pages:
         assert f'!1s{unquote(MAP_FEATURE_ID)}!2s' in unquote(maps[0]['src'])
         assert maps[0]['loading'] == 'lazy' and maps[0]['title']
         anchors = page.attrs('a')
-        map_links = [urlsplit(a['href']) for a in anchors if a['href'].startswith('https://www.google.com/maps/')]
+        map_links = [urlsplit(a['href']) for a in anchors if a['href'].startswith('https://www.google.com/maps/search/')]
+        walk_links = [a for a in anchors if a['href'].startswith('https://www.google.com/maps/dir/')]
+        assert len(walk_links) == 8
+        for anchor in walk_links:
+            query = parse_qs(urlsplit(anchor['href']).query)
+            assert query['destination_place_id'] == [MAP_PLACE_ID] and query['travelmode'] == ['walking']
+            assert anchor['target'] == '_blank' and query['origin']
+        assert any('data-adda' in attrs for attrs in page.attrs('div'))
         assert len(map_links) == 1 and map_links[0].path == '/maps/search/'
         assert parse_qs(map_links[0].query)['query_place_id'] == [MAP_PLACE_ID]
         cards = [a for a in anchors if 'service-card' in a.get('class', '').split()]

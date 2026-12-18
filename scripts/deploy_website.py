@@ -7,6 +7,7 @@ import os
 import posixpath
 import re
 import secrets
+import shlex
 import socket
 import stat
 import sys
@@ -35,6 +36,7 @@ LEGACY_ORIGINAL = {
     'cookies': 'a9da21985e35d737dfd679b2c70f772acb54031f901b33a40983f320412217f0',
 }
 CONTACT_ENDPOINT = 'contacto.php'
+ADDA_ENDPOINT = 'adda-agenda.php'
 SPANISH_PRICES = 'pdf/precios-espanol-cec-2026-2027.pdf'
 OVERWRITTEN = ('index.html', 'robots.txt', 'sitemap.xml', 'comprar.html', 'privacidad.html')
 ORIGINAL = {
@@ -51,7 +53,7 @@ def digest(data):
 
 
 def release_files():
-    names = [CONTACT_ENDPOINT, SPANISH_PRICES, *OVERWRITTEN]
+    names = [CONTACT_ENDPOINT, ADDA_ENDPOINT, SPANISH_PRICES, *OVERWRITTEN]
     names += [f'{directory}/index.html' for directory in PUBLIC_DIRS[1:]]
     names += [p.as_posix() for p in (ROOT / 'cec-assets').iterdir()
               if p.suffix in {'.css', '.js', '.webp', '.svg', '.png', '.woff2', '.woff'}]
@@ -187,6 +189,10 @@ def publish(remote, release, files):
             remote.write(path, data)
             changed.append(name)
         for name, expected in files.items():
+            if name == ADDA_ENDPOINT:
+                if remote.read(REMOTE + '/' + name) != expected:
+                    raise RuntimeError('El script de agenda no coincide con la versión publicada.')
+                continue
             if name == CONTACT_ENDPOINT:
                 if remote.read(REMOTE + '/' + name) != expected or fetch(name, release, status=405) != b'{"ok":false}':
                     raise RuntimeError('El endpoint del formulario no está activo.')
@@ -214,6 +220,20 @@ def publish(remote, release, files):
     print(f'CEC_WEB_PUBLICADA={DOMAIN} ARCHIVOS={len(files)}', flush=True)
 
 
+def install_adda_cron(transport, remote_base):
+    with transport.open_session(timeout=15) as channel:
+        channel.settimeout(45)
+        channel.set_combine_stderr(True)
+        channel.exec_command('if [ ! -f public/adda-agenda.php ]; then cd ' + shlex.quote(remote_base) + ' || exit; fi; sh -s')
+        channel.sendall(Path('scripts/install_adda_cron.sh').read_bytes())
+        channel.shutdown_write()
+        output = channel.makefile('r').read().decode(errors='replace')
+        if channel.recv_exit_status() != 0:
+            print(output.rstrip())
+            raise RuntimeError('No se pudo instalar o ejecutar el cron de la agenda del ADDA.')
+        print(output.rstrip())
+
+
 def main():
     release = os.environ.get('GITHUB_SHA', '')
     if not re.fullmatch(r'[0-9a-f]{40}', release):
@@ -228,7 +248,12 @@ def main():
             raise RuntimeError('Identidad del servidor SFTP distinta de la esperada.')
         transport.auth_password(os.environ['IONOS_USER'].strip(), os.environ['IONOS_PASSWORD'], fallback=False)
         with paramiko.SFTPClient.from_transport(transport) as ftp:
-            publish(RemoteFiles(ftp), release, release_files())
+            remote = RemoteFiles(ftp)
+            publish(remote, release, release_files())
+        install_adda_cron(transport, remote.base)
+        agenda = json.loads(fetch(ADDA_ENDPOINT, release))
+        if agenda.get('ok') is not True:
+            raise RuntimeError('La agenda publicada no tiene una caché válida.')
 
 
 if __name__ == '__main__':
