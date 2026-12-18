@@ -80,7 +80,7 @@ def photo(name, alt, classes='', hero=False, thumbnail=False):
     spec = ''
     if hero:
         sources = ', '.join(f'{asset(f"{name}-{size}.webp")} {size}w' for size in (480, 800, 1152))
-        spec = f' srcset="{sources}" sizes="(max-width: 1100px) 100vw, 60vw" fetchpriority="high"'
+        spec = f' srcset="{sources}" sizes="(max-width: 680px) 100vw, 50vw" fetchpriority="high"'
     elif name != 'study' and not thumbnail:
         spec = f' srcset="{asset(name+"-420.webp")} 420w, {asset(name+"-960.webp")} 960w" sizes="(max-width: 680px) 90vw, 46vw"'
     if not hero:
@@ -230,7 +230,7 @@ def body(lang):
 <a class="skip" href="#main">{t['skip']}</a>
 {header(lang)}
 <main id="main">
-  <section class="hero home-hero">
+  <section class="hero">
     <div class="hero-copy"><p class="eyebrow">Campoamor · Alicante</p><h1 id="page-title" tabindex="-1">{t['hero']}</h1><p>{t['intro']}</p>
       <div class="actions">{button(HOME_ACTIONS[lang][0], '#cursos', 'button button-cut')}{button(HOME_ACTIONS[lang][1], '/alquiler-de-aulas/', 'button outline')}</div>
       {button(CTA[lang], pre_route(lang), 'text-link')}

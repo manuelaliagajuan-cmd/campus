@@ -23,7 +23,7 @@
 .ref-header-action.button-cut:hover::before{background:var(--mid)}
 .ref-white-button{color:var(--blue)}
 .ref-white-button:focus-visible{outline-color:var(--white)}
-.ref-hero-media{position:absolute;inset:0 0 0 40%;container-type:size}
+.ref-hero-media{position:absolute;inset:0 0 0 42%;clip-path:polygon(24% 0,100% 0,100% 100%,0 100%)}
 .ref-hero-media img,.ref-method>img{width:100%;height:100%;object-fit:cover}
 .ref-hero-media img{object-position:center}
 .ref-hero-media figcaption{position:absolute;right:1rem;bottom:.65rem;background:var(--blue);color:#fff;padding:.2rem .45rem;font-size:.76rem}
@@ -58,6 +58,7 @@
 .ref-footer{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap;padding-block:1.5rem}
 .ref-footer .logo{width:175px}
 @media(min-width:861px) and (prefers-reduced-motion:no-preference){
+ .ref-hero-copy{animation:ref-enter .45s ease-out both}
  @keyframes ref-enter{from{transform:translateY(8px);opacity:.84}to{transform:none;opacity:1}}
 }
 @media(max-width:860px){
@@ -65,6 +66,10 @@
  .ref-header-inner{flex-wrap:wrap;padding-block:.7rem;gap:.7rem}
  .ref-header nav{order:3;flex-basis:100%;margin:0}
  .ref-header-action{margin-inline-start:auto}
+ .ref-hero{grid-template-columns:1fr}
+ .ref-hero-copy{padding:2.5rem var(--pad)}
+ .ref-hero-media{position:relative;inset:auto;clip-path:none}
+ .ref-hero-media img{aspect-ratio:16 / 10;height:auto}
  .ref-method{grid-template-columns:1fr}
  .ref-method img{clip-path:none;aspect-ratio:16 / 8;height:auto}
  .ref-method-copy{padding:2.4rem var(--pad)}
@@ -75,15 +80,4 @@
  .ref-header .logo{width:145px}
  .ref-header-action{padding-inline:.75rem;font-size:.8rem}
  .ref-footer nav{margin:0}
-}
-
-@media(min-width:1101px){
- .ref-hero-media img{clip-path:polygon(100cqh 0,100% 0,100% 100%,0 100%)}
- .ref-hero-copy{max-width:46vw}
-}
-@media(max-width:1100px){
- .ref-hero{grid-template-columns:minmax(0,1fr)}
- .ref-hero-copy{padding:2.5rem var(--pad)}
- .ref-hero-media{position:relative;inset:auto;container-type:normal}
- .ref-hero-media img{height:auto;max-height:430px;aspect-ratio:16 / 9}
 }
