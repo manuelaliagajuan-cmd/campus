@@ -1,0 +1,16 @@
+.cec-travel{display:grid;gap:1.15rem;margin:1.15rem 0;font-size:.88rem}
+.cec-travel h4{display:flex;align-items:center;gap:.45rem;margin:0 0 .45rem;font-size:1.05rem}
+.cec-travel svg{width:1.1rem;height:1.1rem;flex:none}
+.cec-travel a{display:inline-flex;align-items:center;gap:.22rem;text-underline-offset:.18em}
+.cec-travel p{margin:.45rem 0}
+.cec-travel ul,.cec-travel ol{list-style:none;padding:0;margin:0}
+.cec-travel-rows>li{display:flex;flex-wrap:wrap;align-items:baseline;gap:.1rem .5rem;padding:.38rem 0;border-bottom:1px solid var(--line)}
+.cec-travel-rows>li a{margin-inline-start:auto}
+.cec-travel small{display:block;font-size:.82rem}
+.cec-visit{background:var(--wash);padding:.9rem;clip-path:polygon(0 0,calc(100% - .8rem) 0,100% .8rem,100% 100%,0 100%)}
+.cec-visit-days>li{border-top:1px solid var(--line);padding:.3rem .4rem}
+.cec-visit-days>li[data-has-events]{border-inline-start:3px solid var(--mid)}
+.cec-visit-days>li[aria-current="date"]{background:var(--white)}
+.cec-visit-days span{display:inline-block;margin-inline-start:.35rem}
+.cec-visit-days small{margin-block-end:.3rem}
+@media(max-width:480px){.cec-travel-rows>li a{margin-inline-start:0;min-height:36px}.cec-travel-rows>li span{flex-basis:100%}}
