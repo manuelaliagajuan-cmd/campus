@@ -6,6 +6,32 @@
   const status = document.querySelector('#pre-status');
   const submit = form.querySelector('button[type="submit"]');
   const request = Array.from(crypto.getRandomValues(new Uint8Array(16)), x => x.toString(16).padStart(2, '0')).join('');
+  const params = new URLSearchParams(location.search);
+  const course = params.get('curso');
+  if (course === 'refuerzo') {
+    form.elements.type.value = 'Refuerzo escolar';
+    form.elements.mode.value = 'Presencial';
+  } else if (course === 'espanol') {
+    form.elements.type.value = 'Español';
+  }
+
+  const utmKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_id', 'utm_term',
+    'utm_content', 'utm_source_platform', 'utm_creative_format', 'utm_marketing_tactic'];
+  const encoder = new TextEncoder();
+  const utm = {};
+  for (const key of utmKeys) {
+    const value = params.get(key)?.trim();
+    if (value && encoder.encode(value).length <= 256) utm[key] = value;
+  }
+
+  for (const link of document.querySelectorAll('.language-options a[data-language="es"], .language-options a[data-language="en"]')) {
+    const destination = new URL(link.href);
+    if (!['/inscripciones/', '/inscripciones/en/'].includes(destination.pathname)) continue;
+    if (course === 'refuerzo' || course === 'espanol') destination.searchParams.set('curso', course);
+    for (const [key, value] of Object.entries(utm)) destination.searchParams.set(key, value);
+    link.href = destination.href;
+  }
+
   function updateRows() {
     add.disabled = list.children.length >= 21;
     for (const button of list.querySelectorAll('[data-remove]')) button.hidden = list.children.length === 1;
@@ -24,11 +50,14 @@
     updateRows();
     add.focus();
   });
-  form.addEventListener('change', event => {
-    if (event.target.name !== 'type') return;
+  function updateTraining() {
     for (const section of form.querySelectorAll('[data-training]')) {
       section.hidden = section.disabled = section.dataset.training !== form.elements.type.value;
     }
+  }
+  updateTraining();
+  form.addEventListener('change', event => {
+    if (event.target.name === 'type') updateTraining();
   });
   submit.disabled = false;
   form.addEventListener('submit', async event => {
@@ -50,6 +79,7 @@
     }
     data.privacy = form.elements.privacy.checked;
     data.request = request;
+    if (Object.keys(utm).length) data.utm = utm;
     submit.disabled = true;
     try {
       const result = await fetch('https://gestion.cecalicante.es/preinscripciones-api.php', {
