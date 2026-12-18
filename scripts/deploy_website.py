@@ -163,15 +163,17 @@ def publish(remote, release, files):
         if old is None and name in OVERWRITTEN:
             raise RuntimeError(f'Falta el archivo anterior: {name}.')
 
+    pending = {name: data for name, data in files.items() if data != prior[name]}
     remote.directory(PRIVATE, 0o700, create=True)
     backup = PRIVATE + '/' + time.strftime('%Y%m%d-%H%M%SZ', time.gmtime()) + '-' + release[:12]
     remote.directory(backup, 0o700, create=True)
-    for name, old in prior.items():
+    for name in pending:
+        old = prior[name]
         if old is not None:
             remote.write(backup + '/' + name.replace('/', '__'), old, 0o600)
     remote.write(backup + '/restore.json', json.dumps({
         'release': release, 'prior_sha256': {k: digest(v) if v is not None else None
-                                            for k, v in prior.items()},
+                                            for k, v in prior.items() if k in pending},
     }, indent=2).encode(), 0o600)
     print(f'CEC_BACKUP={backup}', flush=True)
 
@@ -179,10 +181,8 @@ def publish(remote, release, files):
         remote.directory(REMOTE + '/' + name, create=True)
     changed = []
     try:
-        for name, data in files.items():
+        for name, data in pending.items():
             path = REMOTE + '/' + name
-            if data == prior[name]:
-                continue
             if remote.read(path) != prior[name]:
                 raise RuntimeError(f'Se detectó una modificación simultánea en {name}.')
             remote.write(path, data)
