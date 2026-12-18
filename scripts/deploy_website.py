@@ -7,7 +7,6 @@ import os
 import posixpath
 import re
 import secrets
-import shlex
 import socket
 import stat
 import sys
@@ -220,19 +219,6 @@ def publish(remote, release, files):
     print(f'CEC_WEB_PUBLICADA={DOMAIN} ARCHIVOS={len(files)}', flush=True)
 
 
-def install_adda_cron(transport, remote_base):
-    with transport.open_session(timeout=15) as channel:
-        channel.settimeout(45)
-        channel.set_combine_stderr(True)
-        channel.exec_command('if [ ! -f public/adda-agenda.php ]; then cd ' + shlex.quote(remote_base) + ' || exit; fi; sh -s')
-        channel.sendall(Path('scripts/install_adda_cron.sh').read_bytes())
-        channel.shutdown_write()
-        output = channel.makefile('r').read().decode(errors='replace')
-        if channel.recv_exit_status() != 0:
-            print(output.rstrip())
-            raise RuntimeError('No se pudo instalar o ejecutar el cron de la agenda del ADDA.')
-        print(output.rstrip())
-
 
 def main():
     release = os.environ.get('GITHUB_SHA', '')
@@ -250,10 +236,6 @@ def main():
         with paramiko.SFTPClient.from_transport(transport) as ftp:
             remote = RemoteFiles(ftp)
             publish(remote, release, release_files())
-        install_adda_cron(transport, remote.base)
-        agenda = json.loads(fetch(ADDA_ENDPOINT, release))
-        if agenda.get('ok') is not True:
-            raise RuntimeError('La agenda publicada no tiene una caché válida.')
 
 
 if __name__ == '__main__':
