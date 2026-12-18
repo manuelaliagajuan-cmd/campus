@@ -1,11 +1,5 @@
 /* Página Sobre CEC: misma identidad y cabecera que el resto del sitio. */
-.about-page .about-hero{display:grid;grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);background:var(--blue);color:var(--white);min-height:clamp(440px,38vw,610px)}
-.about-hero-copy{align-self:center;padding:clamp(42px,6.2vw,96px);padding-left:max(var(--pad),calc((100vw - var(--width))/2 + var(--pad)));padding-right:clamp(24px,4vw,70px)}
-.about-hero-copy h1{max-width:14ch;margin:18px 0 20px;font-size:clamp(2.6rem,4.7vw,4.2rem)}
-.about-hero-copy>p:not(.eyebrow){max-width:38ch}
-.about-hero-copy .button,.about-visit .button:not(.outline){background:var(--white);color:var(--blue)}
-.about-hero-photo{position:relative;min-width:0;min-height:100%;overflow:hidden;background:var(--wash);clip-path:polygon(9% 0,100% 0,100% 100%,0 100%,0 12%)}
-.about-hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 34%}
+.about-page .about-hero{display:grid;grid-template-columns:minmax(0, .9fr) minmax(0, 1.1fr);align-items:center;gap:clamp(24px,5vw,76px);width:100%;max-width:var(--width);margin-inline:auto;padding:clamp(24px,5vw,70px) var(--pad);background:var(--white);color:var(--blue)}
 .about-intro{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,92px);align-items:start}
 .about-intro h2{margin-top:16px;max-width:16ch}
 .about-prose{font-size:clamp(1rem,1.3vw,1.15rem);line-height:1.75}
@@ -30,6 +24,13 @@
 .about-visit-grid{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:32px}
 .about-visit p{margin-top:15px}
 .about-visit .actions{margin:0}
-@media(max-width:860px){.about-page .about-hero{grid-template-columns:1fr;min-height:auto}.about-hero-copy{padding:42px var(--pad)}.about-hero-photo{min-height:clamp(310px,66vw,500px);clip-path:none}.about-hero-photo img{object-position:center 34%}.about-intro,.about-visit-grid{grid-template-columns:1fr;gap:24px}}
+@media(max-width:860px){.about-page .about-hero{grid-template-columns:minmax(0,1fr)}.about-intro,.about-visit-grid{grid-template-columns:minmax(0,1fr);gap:24px}}
 @media(max-width:600px){.about-purpose-grid,.about-team-grid{grid-template-columns:1fr}.about-values{grid-template-columns:repeat(2,minmax(0,1fr))}.about-timeline li{grid-template-columns:1fr;gap:7px;padding-left:22px;border-left:2px solid var(--line)}.about-time{text-align:left;padding:0;border:0}.about-time::after{left:-29px;right:auto}.about-timeline h3{margin-top:4px}}
 @media(max-width:360px){.about-values{grid-template-columns:1fr}}
+
+.about-hero-copy h1{max-width:17ch;margin:.35em 0;font-size:clamp(2.15rem,4.2vw,3.9rem);overflow-wrap:break-word}
+.about-hero-copy p{max-width:44ch}
+.about-hero-photo{min-width:0;background:var(--wash)}
+.about-hero-photo img{width:100%;aspect-ratio:5 / 4;object-fit:cover;object-position:center 34%}
+.about-page main{min-width:0;overflow-wrap:break-word}
+.about-intro,.about-visit-grid,.about-timeline li{min-width:0}

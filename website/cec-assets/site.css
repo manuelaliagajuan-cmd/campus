@@ -241,8 +241,6 @@ dialog::backdrop{background:#212a5edb}
 .service-card .button{margin-top:auto}
 .service-card .card-copy p{margin-bottom:1.15rem}
 .service-card:hover .button,.service-card:focus-visible .button{background:var(--mid)}
-.rent-hero-image{clip-path:polygon(5rem 0,100% 0,100% 100%,0 100%,0 5rem)}
-.rent-page .hero h1{max-width:15ch}
 .rent-page .room-text-only{grid-template-columns:1fr}
 .rent-contact input,.rent-contact textarea{min-width:0}
 .rent-faq h2{margin-bottom:1.2rem}
@@ -256,6 +254,33 @@ dialog::backdrop{background:#212a5edb}
  .cec-header .nav{align-items:flex-start;flex-direction:column;gap:.2rem;max-height:calc(100dvh - 90px);overflow:auto;padding:.45rem 0 .8rem}
  .cec-header .nav>a{width:100%}
 }
-@media(max-width:950px){.rent-hero-image{clip-path:none}}
 
 @media (min-width:1101px){.cec-header .nav{gap:clamp(10px,1.35vw,22px)}.cec-header .header-inner{gap:clamp(10px,1.5vw,25px)}}
+
+/* Each diagonal advances by one full image height across the horizontal axis. */
+@media(min-width:1101px){
+ .home-hero .hero-copy{max-width:600px;padding-inline-end:var(--pad);z-index:1}
+ .home-hero .hero-image{position:absolute;inset:0 0 0 40%;container-type:size}
+ .home-hero .hero-image img{clip-path:polygon(100cqh 0,100% 0,100% 100%,0 100%)}
+ [dir=rtl] .home-hero .hero-image{inset:0 40% 0 0}
+ [dir=rtl] .home-hero .hero-image img{clip-path:polygon(0 0,calc(100% - 100cqh) 0,100% 100%,0 100%)}
+}
+@media(min-width:681px) and (max-width:1100px){
+ .home-hero .hero-image img{object-position:center}
+}
+.rental-hero{display:flex;flex-direction:column;background:var(--blue);color:var(--white)}
+.rental-hero-copy{width:100%;max-width:var(--width);margin-inline:auto;padding:clamp(24px,4vw,52px) var(--pad)}
+.rental-hero h1{max-width:24ch;margin:.25em 0;font-size:clamp(2.15rem,4vw,3.8rem)}
+.rental-hero p:not(.eyebrow){max-width:60ch}
+.rental-hero-image{position:relative}
+.rental-hero-image img{width:100%;height:clamp(230px,40vw,560px);object-fit:cover;object-position:center}
+.rental-hero-image figcaption{position:absolute;inset:auto var(--pad) 1rem auto;background:var(--blue);padding:.25rem .6rem}
+.rental-hero .button{background:var(--white);border-color:var(--white);color:var(--blue)}
+.rental-hero .outline{background:transparent;color:var(--white)}
+.rental-hero .button:focus-visible{outline-color:var(--white)}
+#espacios-alquiler{scroll-margin-top:8rem}
+.english-waitlist{background:var(--white);padding-block:clamp(26px,4vw,52px)}
+.english-waitlist .contact-grid{align-items:start}
+.english-waitlist h1{font-size:clamp(2.4rem,5vw,4rem);margin:.25em 0}
+.english-waitlist h2{font-size:clamp(1.3rem,2.4vw,1.8rem);margin-bottom:.4rem}
+.english-waitlist form{min-width:0}
