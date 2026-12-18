@@ -27,8 +27,8 @@ sys.path.insert(0, str(ROOT / 'build'))
 from localize import LANGUAGES, route
 
 LOCALE_DIRS = tuple(route(lang).strip('/') for lang in LANGUAGES if lang != 'es')
-PUBLIC_DIRS = ('cec-assets', 'refuerzo-academico', 'idiomas', 'alquiler-de-aulas', 'sobre-nosotros', 'inscripciones', 'inscripciones/en',
-               *(part for directory in LOCALE_DIRS for part in (directory, directory + '/thanks')))
+PUBLIC_DIRS = ('cec-assets', 'refuerzo-academico', 'idiomas', 'alquiler-de-aulas', 'sobre-nosotros', 'inscripciones', 'inscripciones/en', 'ingles', 'contacto',
+               *(part for directory in LOCALE_DIRS for part in (directory, directory + '/thanks', directory + '/contacto')))
 LEGACY_ORIGINAL = {
     'aviso-legal': '08dd9a6ab5447212708619454bd561338229b8c3626bd2dc2ecb99b32b76ddf4',
     'gracias': '782fa77e536ec308556b198a401b4d3a43bf19cbd4001ea168dbb73741314c21',
