@@ -57,10 +57,6 @@
 .ref-final .wrap{display:flex;align-items:center;justify-content:space-between;gap:1.2rem;padding-block:2.6rem;flex-wrap:wrap}
 .ref-footer{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap;padding-block:1.5rem}
 .ref-footer .logo{width:175px}
-@media(min-width:861px) and (prefers-reduced-motion:no-preference){
- .ref-hero-copy{animation:ref-enter .45s ease-out both}
- @keyframes ref-enter{from{transform:translateY(8px);opacity:.84}to{transform:none;opacity:1}}
-}
 @media(max-width:860px){
  .formation-links{position:static;box-shadow:none}
  .ref-header-inner{flex-wrap:wrap;padding-block:.7rem;gap:.7rem}

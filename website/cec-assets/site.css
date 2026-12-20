@@ -159,8 +159,25 @@ dialog::backdrop{background:#212a5edb}
 .gallery-tools{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .gallery-tools button{min-width:44px;min-height:44px;font-weight:800;border:1px solid var(--line);margin:2px}
 .gallery-image{margin:10px 0;min-height:100px;max-height:calc(100dvh - 160px);object-fit:contain}
-[data-reveal].enter{animation:appear .48s ease-out both}
-@keyframes appear{from{opacity:.35;transform:translateY(12px)}to{opacity:1;transform:none}}
+/* CEC motion: same restrained entrance as the original Refuerzo hero.
+   Content remains visible without JavaScript and during the short animation. */
+@media(prefers-reduced-motion:no-preference){
+ .ref-page .ref-hero-copy{animation:none}
+ main h1,
+ main>section:first-of-type :is(.hero-copy,.ref-hero-copy,.idi-hero-copy,.rental-showcase-copy,.about-hero-copy,.pre-intro,.contact-grid>div:first-child)>:is(p,h2,.actions,a.button,a.text-link,.contact-tools),
+ main>:is(p,.actions),
+ main.flex-grow>div>h1+p,
+ [data-reveal].enter,.cec-scroll-reveal.enter{
+   animation:cec-enter .45s ease-out backwards;
+ }
+ main h1{animation-delay:.045s}
+ main>section:first-of-type :is(.hero-copy,.ref-hero-copy,.idi-hero-copy,.rental-showcase-copy,.about-hero-copy,.pre-intro,.contact-grid>div:first-child)>:is(p:not(.eyebrow),h2),
+ main>p,main.flex-grow>div>h1+p{animation-delay:.09s}
+ main>section:first-of-type :is(.hero-copy,.ref-hero-copy,.idi-hero-copy,.rental-showcase-copy,.about-hero-copy,.pre-intro,.contact-grid>div:first-child)>:is(.ref-status){animation-delay:.13s}
+ main>section:first-of-type :is(.hero-copy,.ref-hero-copy,.idi-hero-copy,.rental-showcase-copy,.about-hero-copy,.pre-intro,.contact-grid>div:first-child)>:is(.actions,a.button,a.text-link,.contact-tools),
+ main>.actions{animation-delay:.17s}
+}
+@keyframes cec-enter{from{opacity:.84;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(max-width:1100px){
  .header-inner{flex-wrap:wrap;min-height:70px;gap:0}
  .js .menu-toggle{display:flex}

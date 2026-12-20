@@ -306,7 +306,23 @@ function initCec() {
         observer.unobserve(entry.target);
       }
     }, {threshold: 0.12});
-    for (const item of document.querySelectorAll('[data-reveal]')) observer.observe(item);
+    // Keep existing reveal groups; add headings and selected content cards on
+    // subsequent sections. Never animate a form, hidden content or nested groups.
+    const original = [...document.querySelectorAll('[data-reveal]')];
+    for (const item of original) observer.observe(item);
+    const candidates = document.querySelectorAll(
+      'main>section:not(:first-of-type) h2, main>section:not(:first-of-type) h2+p, ' +
+      'main>section:not(:first-of-type) .ref-stage, ' +
+      'main>section:not(:first-of-type) .idi-review-grid>*, ' +
+      'main>section:not(:first-of-type) .about-purpose-grid>*, ' +
+      'main>section:not(:first-of-type) .about-team-grid>*'
+    );
+    for (const item of candidates) {
+      if (item.closest('form, [hidden], [data-reveal], .cec-scroll-reveal') ||
+          item.querySelector('[data-reveal], .cec-scroll-reveal, form')) continue;
+      item.classList.add('cec-scroll-reveal');
+      observer.observe(item);
+    }
   }
 }
 

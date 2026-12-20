@@ -27,9 +27,9 @@ MAP_PLACE_ID = 'ChIJQ-NWUb83Yg0RD2GPT5xDOxM'
 MAP_FEATURE_ID = quote('0xd6237bf5156e343:0x133b439c4f8f610f', safe='')
 MAP = f'https://www.google.com/maps/search/?api=1&query={MAP_NAME}&query_place_id={MAP_PLACE_ID}'
 LOGO_VERSION = 'cec-45'
-SCRIPT_VERSION = 'cec-nav-3'
+SCRIPT_VERSION = 'cec-motion-1'
 CHROME_ASSETS = '\n'.join((
-    '<link rel="stylesheet" href="/cec-assets/site.css?v=cec-editorial-1">',
+    '<link rel="stylesheet" href="/cec-assets/site.css?v=cec-motion-1">',
     '<script src="/cec-assets/language.js?v=cec-lang-2"></script>',
     f'<script src="/cec-assets/site.js?v={SCRIPT_VERSION}" defer></script>',
 ))
