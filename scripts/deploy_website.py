@@ -38,6 +38,10 @@ LEGACY_ORIGINAL = {
 }
 CONTACT_ENDPOINT = 'contacto.php'
 ADDA_ENDPOINT = 'adda-agenda.php'
+ERROR_ENDPOINT = '404.php'
+ERROR_CONFIG = '.htaccess'
+ERROR_BEGIN = b'# BEGIN CEC WEBSITE 404'
+ERROR_END = b'# END CEC WEBSITE 404'
 SPANISH_PRICES = 'pdf/precios-espanol-cec-2026-2027.pdf'
 OVERWRITTEN = ('index.html', 'robots.txt', 'sitemap.xml', 'comprar.html', 'privacidad.html')
 ORIGINAL = {
@@ -54,7 +58,7 @@ def digest(data):
 
 
 def release_files():
-    names = [CONTACT_ENDPOINT, ADDA_ENDPOINT, SPANISH_PRICES, *OVERWRITTEN]
+    names = [CONTACT_ENDPOINT, ADDA_ENDPOINT, ERROR_ENDPOINT, SPANISH_PRICES, *OVERWRITTEN]
     names += [f'{directory}/index.html' for directory in PUBLIC_DIRS[1:]]
     names += [p.as_posix() for p in (ROOT / 'cec-assets').iterdir()
               if p.suffix in {'.css', '.js', '.webp', '.svg', '.png', '.woff2', '.woff'}]
@@ -82,6 +86,44 @@ def fetch(path, release='', status=200):
             if attempt == 2:
                 raise
             time.sleep(2)
+
+
+def error_config(existing):
+    """Preserve server configuration; own only the delimited error-document block."""
+    data = existing or b''
+    block = ERROR_BEGIN + b'\nErrorDocument 404 /404.php\n' + ERROR_END + b'\n'
+    if ERROR_BEGIN in data or ERROR_END in data:
+        if data.count(ERROR_BEGIN) != 1 or data.count(ERROR_END) != 1:
+            raise RuntimeError('Bloque 404 existente ambiguo.')
+        start = data.index(ERROR_BEGIN)
+        end = data.index(ERROR_END, start) + len(ERROR_END)
+        if data[end:end+2] == b'\r\n':
+            end += 2
+        elif data[end:end+1] == b'\n':
+            end += 1
+        return data[:start] + block + data[end:]
+    return data + (b'\n' if data and not data.endswith(b'\n') else b'') + block
+
+
+def verify_error(release):
+    # Test the original HTTP response (without silently following a redirect).
+    class NoRedirect(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, req, fp, code, msg, headers, newurl):
+            return None
+    opener = urllib.request.build_opener(NoRedirect)
+    for path, lang in [('cec-pagina-inexistente-404/', 'es'), ('en/cec-pagina-inexistente-404/', 'en')]:
+        body = fetch(path, release, status=404)
+        if b'data-cec-error="404"' not in body or ('lang="' + lang + '"').encode() not in body:
+            raise RuntimeError('No se muestra la página 404 personalizada.')
+    for path, target in [('idiomass/', '/idiomas/'), ('en/inglss/', '/en/ingles/'), ('refuerzo-escolar/', '/refuerzo-academico/')]:
+        url = DOMAIN + '/' + path + '?cec-release=' + release
+        try:
+            opener.open(url, timeout=18)
+        except urllib.error.HTTPError as error:
+            location = error.headers.get('Location', '')
+            if error.code == 302 and location in (target+'?cec-release='+release, DOMAIN+target+'?cec-release='+release):
+                continue
+        raise RuntimeError('Redirección 404 inesperada para ' + path)
 
 
 class RemoteFiles:
@@ -153,11 +195,18 @@ def publish(remote, release, files):
             raise RuntimeError(f'No se encontró el archivo de {slug}.')
         for name in existing:
             files[name] = content
+    # Read the live IONOS configuration, not Laravel's unrelated .htaccess.
+    htaccess_before = remote.read(REMOTE + '/' + ERROR_CONFIG)
+    files[ERROR_CONFIG] = error_config(htaccess_before)
     prior = {name: remote.read(REMOTE + '/' + name) for name in files}
+    if prior[ERROR_CONFIG] != htaccess_before:
+        raise RuntimeError('La configuración del servidor cambió durante la preparación.')
     live = fetch('', release)
     if not prior['index.html'] or digest(live) != digest(prior['index.html']):
         raise RuntimeError('El dominio principal no corresponde al index.html de /public.')
     for name, old in prior.items():
+        if name == ERROR_CONFIG:
+            continue  # The exact live baseline is checked again before writing.
         original = LEGACY_ORIGINAL.get(name.removesuffix('.html'), ORIGINAL.get(name))
         allowed = {original, managed.get(name), digest(files[name])}
         if old is not None and digest(old) not in allowed:
@@ -190,6 +239,14 @@ def publish(remote, release, files):
             remote.write(path, data)
             changed.append(name)
         for name, expected in pending.items():
+            if name == ERROR_CONFIG:
+                if remote.read(REMOTE + '/' + name) != expected:
+                    raise RuntimeError('La configuración 404 no coincide.')
+                continue
+            if name == ERROR_ENDPOINT:
+                if remote.read(REMOTE + '/' + name) != expected or b'data-cec-error="404"' not in fetch(name, release, status=404):
+                    raise RuntimeError('El endpoint 404 no está activo.')
+                continue
             if name == ADDA_ENDPOINT:
                 if remote.read(REMOTE + '/' + name) != expected:
                     raise RuntimeError('El script de agenda no coincide con la versión publicada.')
@@ -206,6 +263,10 @@ def publish(remote, release, files):
         for slug, expected in legacy_documents.items():
             if (slug in pending or f'{slug}.html' in pending) and fetch(slug, release) != expected:
                 raise RuntimeError(f'La respuesta pública difiere en {slug}.')
+        if any(name in pending for name in (ERROR_ENDPOINT, ERROR_CONFIG, 'cec-assets/error.css', 'cec-assets/error.js')):
+            verify_error(release)
+            if fetch('', release) != files['index.html']:
+                raise RuntimeError('La portada cambió después de configurar el error 404.')
         remote.write(MANIFEST, json.dumps({**managed, **{n: digest(v) for n, v in files.items()}}).encode(), 0o600)
     except Exception:
         for name in reversed(changed):
