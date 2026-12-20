@@ -1,29 +1,78 @@
 (() => {
-  const versions = new Map(
-    Array.from(document.querySelectorAll('link[rel=alternate][hreflang]'))
-      .filter(link => link.hreflang !== 'x-default')
-      .map(link => [link.hreflang.toLowerCase(), new URL(link.href).pathname])
-  );
-  const url = new URL(location.href);
-  const preference = url.searchParams.get('lang')?.toLowerCase();
   const key = 'cec-language';
-  document.addEventListener('click', event => {
-    const link = event.target.closest('a[data-language]');
-    if (!link || !link.closest('.language-options') || link.origin !== location.origin) return;
-    try { localStorage.setItem(key, link.dataset.language); } catch {}
-  });
-  let saved;
-  try {
-    if (versions.has(preference)) localStorage.setItem(key, url.searchParams.get('lang'));
-    saved = localStorage.getItem(key)?.toLowerCase();
-  } catch {}
-  if (versions.has(preference)) {
-    url.searchParams.delete('lang');
-    try { history.replaceState(null, '', url); } catch {}
+  const languages = new Set(['es','en','fr','ru','ar','hi','uk','zh-cn']);
+  const services = new Set(['idiomas','ingles','refuerzo-academico','alquiler-de-aulas','sobre-nosotros']);
+  const url = new URL(location.href);
+  const normalise = value => String(value || '').toLowerCase();
+  function routeInfo(path) {
+    const parts = path.split('/').filter(Boolean);
+    let lang = 'es';
+    if (languages.has(parts[0]) && parts[0] !== 'es') lang = parts.shift();
+    if (parts[0] === 'inscripciones' && languages.has(parts[1])) return {page:'inscripciones', lang:parts[1]};
+    if (!parts.length) return {page:'home', lang};
+    if (parts.length === 1 && (services.has(parts[0]) || ['contacto','inscripciones','thanks','gracias','gracias.html'].includes(parts[0]))) {
+      return {page: ['gracias','gracias.html'].includes(parts[0]) ? 'thanks' : parts[0], lang};
+    }
+    return {page:null, lang: 'es'};
+  }
+  function destination(page, lang) {
+    const prefix = lang === 'es' ? '' : '/' + lang;
+    if (page === 'home') return prefix + '/';
+    if (page === 'contacto') return prefix + '/contacto/';
+    if (page === 'thanks') return lang === 'es' ? '/gracias' : prefix + '/thanks/';
+    if (page === 'inscripciones') return '/inscripciones/' + (lang === 'es' ? '' : lang + '/');
+    if (services.has(page)) return prefix + '/' + page + '/';
+    return null;
+  }
+  let saved = '';
+  try { saved = normalise(localStorage.getItem(key)); } catch {}
+  const explicit = normalise(url.searchParams.get('lang'));
+  const current = routeInfo(url.pathname);
+  const validExplicit = languages.has(explicit);
+  // A language-menu click is authoritative; a directly opened translated URL
+  // also establishes its language. Spanish-only pages never erase the preference.
+  let preferred = validExplicit ? explicit :
+    current.lang !== 'es' ? current.lang : languages.has(saved) ? saved : 'es';
+  try { localStorage.setItem(key, preferred); } catch {}
+  if (validExplicit) url.searchParams.delete('lang');
+  const target = destination(current.page, preferred);
+  if (target && target !== url.pathname &&
+      (validExplicit || current.lang === 'es') &&
+      !(current.page === 'thanks' && preferred === 'es')) {
+    location.replace(target + url.search + url.hash);
     return;
   }
-  if (location.pathname !== '/' || location.hash) return;
+  if (validExplicit) {
+    try { history.replaceState(null, '', url.pathname + url.search + url.hash); } catch {}
+  }
 
-  const destination = versions.get(saved);
-  if (destination && destination !== '/') location.replace(destination + location.search);
+  function prepareLinks() {
+    // All internal navigation follows the preference, including links on pages
+    // whose content is not yet available in that language.
+    for (const link of document.querySelectorAll('a[href]')) {
+      const raw = link.getAttribute('href');
+      if (!raw || raw.startsWith('#') || link.hasAttribute('download')) continue;
+      let next;
+      try { next = new URL(raw, location.href); } catch { continue; }
+      if (next.origin !== location.origin) continue;
+      if (link.matches('[data-language]')) {
+        const chosen = normalise(link.dataset.language);
+        if (!languages.has(chosen)) continue;
+        next = new URL(location.href);
+        next.pathname = destination(current.page, chosen) || url.pathname;
+        next.searchParams.set('lang', chosen);
+        link.href = next.href;
+        continue;
+      }
+      const info = routeInfo(next.pathname);
+      const translated = destination(info.page, preferred);
+      if (translated) {
+        next.pathname = translated;
+        link.href = next.href;
+        link.setAttribute('hreflang', routeInfo(translated).lang);
+      }
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', prepareLinks);
+  else prepareLinks();
 })();

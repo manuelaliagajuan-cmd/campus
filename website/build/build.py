@@ -8,7 +8,7 @@ from xml.etree import ElementTree as ET
 
 from localize import LANGUAGES, route
 from visit import ASSETS as VISIT_ASSETS, travel_guide
-from preinscripciones import CTA, HOME_ACTIONS, pre_route, render_pre
+from preinscripciones import CTA, HOME_ACTIONS, pre_route, render_pre, extra
 
 PUBLIC = Path(__file__).resolve().parents[1]
 ASSETS = PUBLIC / 'cec-assets'
@@ -30,7 +30,7 @@ LOGO_VERSION = 'cec-45'
 SCRIPT_VERSION = 'cec-nav-3'
 CHROME_ASSETS = '\n'.join((
     '<link rel="stylesheet" href="/cec-assets/site.css?v=cec-editorial-1">',
-    '<script src="/cec-assets/language.js?v=cec-nav-1"></script>',
+    '<script src="/cec-assets/language.js?v=cec-lang-2"></script>',
     f'<script src="/cec-assets/site.js?v={SCRIPT_VERSION}" defer></script>',
 ))
 SERVICES = ('idiomas', 'refuerzo-academico', 'alquiler-de-aulas', 'sobre-nosotros', 'ingles')
@@ -44,6 +44,9 @@ TEACHING_LINKS = {
     'ar': ('الإسبانية', 'الإنجليزية', 'الدعم الدراسي'),
     'hi': ('स्पेनिश', 'अंग्रेज़ी', 'शैक्षणिक सहायता'),
 }
+
+def service_route(slug, lang):
+    return route(lang) + slug + '/'
 
 def contact_route(lang):
     return route(lang) + 'contacto/'
@@ -105,7 +108,7 @@ def card(t, idx, lang):
     name, body, cta, alt = t['cards'][idx]
     image, css = (('languages', 'portrait'), ('large-actual', 'room-crop'), ('small-actual', 'room-crop'))[idx]
     status = f'<span class="status">{escape(cta)}</span>' if idx == 1 else ''
-    return f'''<a class="card service-card" href="/{SERVICES[idx]}/" hreflang="es" data-reveal>
+    return f'''<a class="card service-card" href="{service_route(SERVICES[idx], lang)}" hreflang="{lang}" data-reveal>
     <div class="image-frame">{photo(image, alt, css)}</div><div class="card-copy">{status}
     <h3>{name}</h3><p>{body}</p><span class="button">{SERVICE_BUTTONS[lang][idx]}</span></div></a>'''
 
@@ -126,7 +129,7 @@ def room(t, idx, renting=False):
     else:
         media = '' if renting else f'<div class="room-placeholder"><p>{t["missing_images"]}</p></div>'
     href = '#enquiry' if renting else '/alquiler-de-aulas/'
-    action = 'Consultar disponibilidad' if renting else t['info']
+    action = extra(next(code for code, data in TEXT.items() if data is t), 'Check availability', 'Consultar disponibilidad') if renting else t['info']
     layout = " reverse" if media and idx else ""
     if not media:
         layout = " room-text-only"
@@ -151,16 +154,19 @@ def form(t, lang, *, english_waitlist=False, rental=False, refuerzo=False):
     message = f'<label class="field"><span data-message-label>{fields[4]}</span><span data-message-optional hidden>{escape(optional_message)}</span><textarea name="Mensaje" rows="4" maxlength="3000" required></textarea></label>'
     submit = fields[8]
     if refuerzo:
-        topic = f'<label class="field">Etapa educativa<select name="Motivo" id="topic" required><option value="" selected disabled>Selecciona tu etapa educativa</option>{waitlist_options}</select></label>'
-        submit = 'Apuntarme a la lista de espera'
+        stage = extra(lang, 'School stage', 'Etapa educativa')
+        choose_stage = extra(lang, 'Choose your school stage', 'Selecciona tu etapa educativa')
+        topic = f'<label class="field">{stage}<select name="Motivo" id="topic" required><option value="" selected disabled>{choose_stage}</option>{waitlist_options}</select></label>'
+        submit = extra(lang, 'Join the waiting list', 'Apuntarme a la lista de espera')
     if rental:
         topic = '<input type="hidden" name="Motivo" value="Alquiler de aulas">'
-        message = '<label class="field">Fecha, horario y número de asistentes<textarea name="Mensaje" rows="4" maxlength="3000" required></textarea></label>'
-        submit = 'Consultar disponibilidad' 
+        rental_label = extra(lang, 'Date, time and number of attendees', 'Fecha, horario y número de asistentes')
+        message = f'<label class="field">{rental_label}<textarea name="Mensaje" rows="4" maxlength="3000" required></textarea></label>'
+        submit = extra(lang, 'Check availability', 'Consultar disponibilidad') 
     if english_waitlist:
         topic = '<input type="hidden" name="Motivo" value="waitlist-english">'
         message = f'<label class="field">{escape(optional_message)}<textarea name="Mensaje" rows="3" maxlength="3000"></textarea></label>'
-        submit = 'Apuntarme a la lista de espera'
+        submit = extra(lang, 'Join the waiting list', 'Apuntarme a la lista de espera')
     return f'''<form id="enquiry" action="/contacto.php" method="post">
       <input type="hidden" name="_lang" value="{lang}">
       <p class="form-result" role="status" hidden>{sending}</p>
@@ -183,21 +189,21 @@ def header(lang, current=''):
     home = route(lang)
 
     links = (
-        ('idiomas', '/idiomas/', TEACHING_LINKS[lang][0]),
-        ('ingles', '/ingles/', TEACHING_LINKS[lang][1]),
-        ('refuerzo-academico', '/refuerzo-academico/', TEACHING_LINKS[lang][2]),
-        ('alquiler-de-aulas', '/alquiler-de-aulas/', t['nav'][2]),
-        ('sobre-nosotros', '/sobre-nosotros/', t['nav'][3]),
+        ('idiomas', service_route('idiomas', lang), TEACHING_LINKS[lang][0]),
+        ('ingles', service_route('ingles', lang), TEACHING_LINKS[lang][1]),
+        ('refuerzo-academico', service_route('refuerzo-academico', lang), TEACHING_LINKS[lang][2]),
+        ('alquiler-de-aulas', service_route('alquiler-de-aulas', lang), t['nav'][2]),
+        ('sobre-nosotros', service_route('sobre-nosotros', lang), t['nav'][3]),
         ('contacto', contact_route(lang), t['nav'][4]),
     )
     current_page = ' aria-current="page"'
     nav = ''.join(
-        f'<a href="{href}" hreflang="{lang if page == "contacto" else "es"}"'
+        f'<a href="{href}" hreflang="{lang}"'
         f'{current_page if current == page else ""}>{escape(label)}</a>'
         for page, href, label in links)
     selected_language = ' aria-current="page"'
     langs = ''.join(
-        f'<a href="{contact_route(locale) if current == "contacto" else (current_url(current) if locale == lang and current else route(locale))}"'
+        f'<a href="{contact_route(locale) if current == "contacto" else pre_route(locale) if current == "inscripciones" else service_route(current, locale) if current in SERVICES else (current_url(current) if locale == lang and current else route(locale))}"'
         f' data-language="{locale}" hreflang="{locale}" lang="{locale}"'
         f'{selected_language if locale == lang else ""}>'
         f'<bdi>{name}</bdi></a>'
@@ -232,7 +238,7 @@ def body(lang):
 <main id="main">
   <section class="hero">
     <div class="hero-copy"><p class="eyebrow">Campoamor · Alicante</p><h1 id="page-title" tabindex="-1">{t['hero']}</h1><p>{t['intro']}</p>
-      <div class="actions">{button(HOME_ACTIONS[lang][0], '#cursos', 'button button-cut')}{button(HOME_ACTIONS[lang][1], '/alquiler-de-aulas/', 'button outline')}</div>
+      <div class="actions">{button(HOME_ACTIONS[lang][0], '#cursos', 'button button-cut')}{button(HOME_ACTIONS[lang][1], service_route('alquiler-de-aulas', lang), 'button outline')}</div>
       {button(CTA[lang], pre_route(lang), 'text-link')}
     </div>
     <figure class="hero-image">{photo('recepcion-entrada', t['hero_alt'], hero=True)}</figure>
@@ -243,15 +249,15 @@ def body(lang):
   </section>
   <section class="spaces section" id="aulas"><div class="wrap">
     <div class="section-head"><h2>{t['nav'][1]}</h2><p>{t['spaces_intro']}</p></div>
-    {button(SERVICE_BUTTONS[lang][2], '/alquiler-de-aulas/', 'button')}
+    {button(SERVICE_BUTTONS[lang][2], service_route('alquiler-de-aulas', lang), 'button')}
   </div></section>
   <section class="dark section band-cut" id="alquiler"><span id="actividades"></span><div class="wrap cowork" data-reveal>
     <div><p class="eyebrow">{t['nav'][2]}</p><h2>{t['cowork_title']}</h2><p>{t['cowork_intro']}</p>
-    <div class="actions">{button(SERVICE_BUTTONS[lang][2], '/alquiler-de-aulas/', 'button button-cut')}</div></div>
+    <div class="actions">{button(SERVICE_BUTTONS[lang][2], service_route('alquiler-de-aulas', lang), 'button button-cut')}</div></div>
     {line_list(t['audience'])}
   </div></section>
   <section class="section wrap about" id="nosotros" data-reveal>
-    <div class="about-grid"><div><p class="eyebrow">{t['nav'][3]}</p><h2>{t['about_title']}</h2><p>{t['about_copy']}</p><div class="actions"><a class="button" href="/sobre-nosotros/" hreflang="es">{ABOUT_BUTTONS[lang]}</a></div></div>
+    <div class="about-grid"><div><p class="eyebrow">{t['nav'][3]}</p><h2>{t['about_title']}</h2><p>{t['about_copy']}</p><div class="actions"><a class="button" href="{service_route('sobre-nosotros', lang)}" hreflang="{lang}">{ABOUT_BUTTONS[lang]}</a></div></div>
     <figure class="founder"><div class="image-frame">{photo('languages', founder)}</div><figcaption>{founder}</figcaption></figure></div>
   </section>
   {contact_section(lang)}
@@ -388,16 +394,19 @@ def document(lang):
 </head><body id="top">{body(lang)}</body></html>'''
 
 
-def render_service(slug):
-    t = TEXT['es']
-    template = (PUBLIC / f'build/{slug}.html').read_text()
+def render_service(slug, lang='es'):
+    t = TEXT[lang]
+    suffix = '.' + lang if lang != 'es' else ''
+    template = (PUBLIC / f'build/{slug}{suffix}.html').read_text()
+    alternates = ''.join(f'<link rel="alternate" hreflang="{code}" href="{DOMAIN}{service_route(slug, 'es' if code == 'x-default' else code)}">' for code in (*LANGUAGES, 'x-default'))
+    template = template.replace('</head>', alternates + '\n</head>', 1)
     overrides = {
-        'CEC_CHROME_ASSETS': CHROME_ASSETS + ('\n' + VISIT_ASSETS if slug == 'alquiler-de-aulas' else ''), 'CEC_HEADER': header('es', slug),
-        'CEC_FOOTER': footer('es'), 'CEC_CONTROLS': controls('es'),
-        'ENGLISH_WAITLIST_FORM': form(t, 'es', english_waitlist=True),
-        'RENTAL_FORM': form(t, 'es', rental=True), 'REFUERZO_FORM': form(t, 'es', refuerzo=True), 'CEC_GALLERY': gallery(t),
+        'CEC_CHROME_ASSETS': CHROME_ASSETS + ('\n' + VISIT_ASSETS if slug == 'alquiler-de-aulas' else ''), 'CEC_HEADER': header(lang, slug),
+        'CEC_FOOTER': footer(lang), 'CEC_CONTROLS': controls(lang),
+        'ENGLISH_WAITLIST_FORM': form(t, lang, english_waitlist=True),
+        'RENTAL_FORM': form(t, lang, rental=True), 'REFUERZO_FORM': form(t, lang, refuerzo=True), 'CEC_GALLERY': gallery(t),
         'RENTAL_ROOMS': room(t, 1, renting=True) + room(t, 0, renting=True),
-        'RENTAL_TRAVEL': travel_guide('es', MAP_PLACE_ID), 'RENTAL_MAP': escape(MAP),
+        'RENTAL_TRAVEL': travel_guide(lang, MAP_PLACE_ID), 'RENTAL_MAP': escape(MAP),
     }
     for key, value in overrides.items():
         template = template.replace(f'<!-- {key} -->', value)
@@ -443,11 +452,12 @@ def build():
         (target / 'thanks/index.html').write_text(f'''<!doctype html><html lang="{lang}" dir="{LANGUAGES[lang][2]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,follow"><title>{title} · CEC</title>{CHROME_ASSETS}</head><body id="top">{header(lang)}<main class="wrap section"><h1>{title}</h1><p>{description}</p><div class="actions">{button(back, route(lang))}</div></main>{footer(lang)}{controls(lang)}</body></html>''')
 
     for slug in SERVICES:
-        target = PUBLIC / slug
-        target.mkdir(exist_ok=True)
-        (target / 'index.html').write_text(render_service(slug))
+        for lang in LANGUAGES:
+            target = PUBLIC / service_route(slug, lang).strip('/')
+            target.mkdir(parents=True, exist_ok=True)
+            (target / 'index.html').write_text(render_service(slug, lang))
 
-    for lang in ('es', 'en'):
+    for lang in LANGUAGES:
         target = PUBLIC / pre_route(lang).strip('/')
         target.mkdir(parents=True, exist_ok=True)
         (target / 'index.html').write_text(render_pre(
@@ -473,11 +483,15 @@ def build():
             ET.SubElement(entry, f'{{{xhtml}}}link', rel='alternate', hreflang=locale, href=url)
     ET.SubElement(ET.SubElement(sitemap, 'url'), 'loc').text = DOMAIN + '/comprar.html'
     for slug in SERVICES:
-        ET.SubElement(ET.SubElement(sitemap, 'url'), 'loc').text = f'{DOMAIN}/{slug}/'
-    for lang in ('es', 'en'):
+        for lang in LANGUAGES:
+            entry = ET.SubElement(sitemap, 'url')
+            ET.SubElement(entry, 'loc').text = DOMAIN + service_route(slug, lang)
+            for code in (*LANGUAGES, 'x-default'):
+                ET.SubElement(entry, f'{{{xhtml}}}link', rel='alternate', hreflang=code, href=DOMAIN + service_route(slug, 'es' if code == 'x-default' else code))
+    for lang in LANGUAGES:
         entry = ET.SubElement(sitemap, 'url')
         ET.SubElement(entry, 'loc').text = DOMAIN + pre_route(lang)
-        for alternate in ('es', 'en', 'x-default'):
+        for alternate in (*LANGUAGES, 'x-default'):
             url = DOMAIN + pre_route('es' if alternate == 'x-default' else alternate)
             ET.SubElement(entry, f'{{{xhtml}}}link', rel='alternate', hreflang=alternate, href=url)
     ET.indent(sitemap)
