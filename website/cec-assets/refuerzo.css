@@ -77,3 +77,19 @@
  .ref-header-action{padding-inline:.75rem;font-size:.8rem}
  .ref-footer nav{margin:0}
 }
+
+/* Stage cards mirror the home page and keep enrolment links aligned. */
+.ref-stage.card{border:1px solid var(--wash);padding:0;align-items:stretch}
+.ref-stage-image{aspect-ratio:1.86;overflow:hidden;clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,0 100%)}
+.ref-stage-image img{width:100%;height:100%;object-fit:cover;object-position:center 42%}
+.ref-stage-copy{flex:1;gap:.45rem}
+.ref-stage-copy p{margin:0 0 1.15rem}
+.ref-stage-copy .button{margin-top:auto}
+/* The carousel occupies the original image's grid column and diagonal crop. */
+.ref-method-carousel{position:relative;min-width:0;aspect-ratio:960 / 722;overflow:hidden;clip-path:polygon(0 0,100% 0,86% 100%,0 100%)}
+.ref-method-carousel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;clip-path:none;opacity:1}
+.ref-method-carousel img+img{opacity:0;animation:ref-method-fade 12s ease-in-out infinite}
+@keyframes ref-method-fade{0%,43%,100%{opacity:0}50%,93%{opacity:1}}
+.ref-method-carousel:hover img,.ref-method-carousel:focus-within img{animation-play-state:paused}
+@media(max-width:860px){.ref-method-carousel{aspect-ratio:16 / 8;clip-path:none}.ref-method-carousel img{height:100%;aspect-ratio:auto}}
+@media(prefers-reduced-motion:reduce){.ref-method-carousel img+img{animation:none;opacity:0}}
