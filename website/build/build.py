@@ -106,7 +106,7 @@ def line_list(items, css=''):
 
 def card(t, idx, lang):
     name, body, cta, alt = t['cards'][idx]
-    image, css = (('languages', 'portrait'), ('refuerzo-card', ''), ('small-actual', 'room-crop'))[idx]
+    image, css = (('languages', 'portrait'), ('refuerzo-card-onda', ''), ('small-actual', 'room-crop'))[idx]
     status = f'<span class="status">{escape(cta)}</span>' if idx == 1 else ''
     return f'''<a class="card service-card" href="{service_route(SERVICES[idx], lang)}" hreflang="{lang}" data-reveal>
     <div class="image-frame">{photo(image, alt, css)}</div><div class="card-copy">{status}
@@ -241,7 +241,7 @@ def body(lang):
       <div class="actions">{button(HOME_ACTIONS[lang][0], '#cursos', 'button button-cut')}{button(HOME_ACTIONS[lang][1], service_route('alquiler-de-aulas', lang), 'button outline')}</div>
       {button(CTA[lang], pre_route(lang), 'text-link')}
     </div>
-    <figure class="hero-image">{photo('recepcion-entrada', t['hero_alt'], hero=True)}</figure>
+    <figure class="hero-image">{photo('recepcion-iluminada', t['hero_alt'], hero=True)}</figure>
   </section>
   <section class="wrap section" id="cursos">
     <div class="section-head"><h2>{t['areas']}</h2></div>
@@ -271,6 +271,19 @@ def body(lang):
 def contact_section(lang, standalone=False):
     t = TEXT[lang]
     wa = 'https://wa.me/' + PHONE[1:] + '?text=' + quote(t['whatsapp_text'])
+    if standalone:
+        guide = travel_guide(lang, MAP_PLACE_ID).replace('<h4>', '<h3>').replace('</h4>', '</h3>')
+        return f'''<section class="section contact contact-main" id="contacto"><span id="faqs"></span><div class="wrap contact-grid">
+    <div><p class="eyebrow">{t['nav'][4]}</p><h1 id="page-title" tabindex="-1">{t['contact_title']}</h1><p>{t['contact_copy']}</p>
+      <div class="contact-tools">{button(t['whatsapp'],wa,'text-link')}<p><a href="tel:{PHONE}">966 22 15 16</a><a href="mailto:{CONTACT}">{CONTACT}</a></p></div>
+    </div>
+    {form(t, lang)}
+  </div></section>
+<section class="section contact-location" aria-labelledby="como-llegar"><div class="wrap">
+  <div class="contact-location-intro"><div><h2 id="como-llegar">{t['visit']}</h2><address>{ADDRESS}<br>03009 Alicante, España</address><p>{t['location']}</p>{button(t['map'], escape(MAP), 'button', 'target="_blank" rel="noopener"')}</div>
+  <iframe class="location-map" title="{escape(t['visit'])} · Centro de Estudios Campoamor" src="{escape(MAP_EMBED)}" width="360" height="250" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+  {guide}
+</div></section>'''
     title_tag = 'h1' if standalone else 'h2'
     title_attrs = ' id="page-title" tabindex="-1"' if standalone else ''
     return f'''<section class="section contact" id="contacto"><span id="faqs"></span><div class="wrap contact-grid">
@@ -302,6 +315,7 @@ def contact_document(lang):
 <link rel="icon" href="/cec-assets/favicon.png">
 {CHROME_ASSETS}
 {VISIT_ASSETS}
+<link rel="stylesheet" href="/cec-assets/contact-layout.css?v=1">
 </head><body id="top">
 <a class="skip" href="#main">{t['skip']}</a>
 {header(lang, 'contacto')}
@@ -361,7 +375,7 @@ def head(lang):
     t = TEXT[lang]
     page = route(lang)
     alternate = '\n'.join(f'<link rel="alternate" hreflang="{code}" href="{url}">' for code, url in VERSIONS.items())
-    share_photo = DOMAIN + asset('recepcion-entrada-1152.webp')
+    share_photo = DOMAIN + asset('recepcion-iluminada-1152.webp')
     org = {
         '@context': 'https://schema.org', '@type': ['EducationalOrganization', 'LocalBusiness'],
         '@id': DOMAIN + '/#centro', 'name': 'Centro de Estudios Campoamor',
