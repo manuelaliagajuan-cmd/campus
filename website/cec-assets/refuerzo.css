@@ -93,3 +93,7 @@
 .ref-method-carousel:hover img,.ref-method-carousel:focus-within img{animation-play-state:paused}
 @media(max-width:860px){.ref-method-carousel{aspect-ratio:16 / 8;clip-path:none}.ref-method-carousel img{height:100%;aspect-ratio:auto}}
 @media(prefers-reduced-motion:reduce){.ref-method-carousel img+img{animation:none;opacity:0}}
+
+/* Match the image column to the full height of the text on desktop. */
+@media(min-width:861px){.ref-method-carousel{aspect-ratio:auto;align-self:stretch;min-height:0}}
+.ref-stage-image img[src*="-vinilo-"]{object-position:center top}
