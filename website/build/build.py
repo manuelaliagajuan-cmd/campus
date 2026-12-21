@@ -106,7 +106,7 @@ def line_list(items, css=''):
 
 def card(t, idx, lang):
     name, body, cta, alt = t['cards'][idx]
-    image, css = (('languages', 'portrait'), ('large-actual', 'room-crop'), ('small-actual', 'room-crop'))[idx]
+    image, css = (('languages', 'portrait'), ('refuerzo-card', ''), ('small-actual', 'room-crop'))[idx]
     status = f'<span class="status">{escape(cta)}</span>' if idx == 1 else ''
     return f'''<a class="card service-card" href="{service_route(SERVICES[idx], lang)}" hreflang="{lang}" data-reveal>
     <div class="image-frame">{photo(image, alt, css)}</div><div class="card-copy">{status}
