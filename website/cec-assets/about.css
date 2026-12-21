@@ -34,3 +34,10 @@
 .about-hero-photo img{width:100%;aspect-ratio:5 / 4;object-fit:cover;object-position:center 34%}
 .about-page main{min-width:0;overflow-wrap:break-word}
 .about-intro,.about-visit-grid,.about-timeline li{min-width:0}
+
+/* On a light hero, the cut button must be navy instead of the white variant. */
+.about-hero .button-cut{position:relative;isolation:isolate;border-color:transparent;background:transparent;color:var(--white)}
+.about-hero .button-cut::before{background:var(--blue)}
+.about-hero .button-cut:hover,.about-hero .button-cut:active{background:transparent;color:var(--white)}
+.about-hero .button-cut:hover::before,.about-hero .button-cut:active::before{background:var(--mid)}
+.about-hero .button-cut:focus-visible{outline-color:var(--blue)}
