@@ -17,7 +17,8 @@
 <link rel="stylesheet" href="/cec-assets/site.css?v=cec-layout-2">
 <script src="/cec-assets/language.js?v=cec-lang-2"></script>
 <script src="/cec-assets/site.js?v=cec-motion-1" defer></script>
-  <link rel="stylesheet" href="/cec-assets/refuerzo.css?v=6">
+  <link rel="stylesheet" href="/cec-assets/refuerzo.css?v=7">
+  <script src="/cec-assets/refuerzo-pricing.js?v=1" defer></script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://cecalicante.es/en/refuerzo-academico/#pagina","url":"https://cecalicante.es/en/refuerzo-academico/","name":"Academic support in Alicante | CEC","inLanguage":"en","description":"Academic support in Campoamor for primary, lower and upper secondary school.","about":{"@id":"https://cecalicante.es/#centro"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CEC Alicante","item":"https://cecalicante.es/"},{"@type":"ListItem","position":2,"name":"Academic support","item":"https://cecalicante.es/en/refuerzo-academico/"}]}]}
   </script>
@@ -54,19 +55,19 @@
       <h2 id="etapas">A new challenge at every stage</h2>
       <div class="ref-stages">
         <article class="ref-stage card">
-          <div class="ref-stage-image"><img src="/cec-assets/refuerzo-card-onda-960.webp" srcset="/cec-assets/refuerzo-card-onda-420.webp 420w, /cec-assets/refuerzo-card-onda-960.webp 960w" sizes="(max-width: 650px) 90vw, 33vw" width="960" height="640" alt="Primary school pupil working with a tutor" loading="lazy" decoding="async"><div class="ref-stage-pricing"><span>Fees</span><strong><bdi>60 €/month</bdi></strong><span>2 hours per week · Registration fee: €20</span></div></div>
+          <div class="ref-stage-image"><button type="button" class="ref-price-trigger" aria-expanded="false" aria-controls="price-primaria"><img src="/cec-assets/refuerzo-card-onda-960.webp" srcset="/cec-assets/refuerzo-card-onda-420.webp 420w, /cec-assets/refuerzo-card-onda-960.webp 960w" sizes="(max-width: 650px) 90vw, 33vw" width="960" height="640" alt="Primary school pupil working with a tutor" loading="lazy" decoding="async"><span class="ref-price-hint">Fees</span></button><div class="ref-stage-pricing" id="price-primaria"><strong><bdi>60 €/month</bdi></strong><span>2 classes per week · Registration fee: €20</span></div></div>
           <div class="ref-stage-copy card-copy"><h3>Primary school</h3>
           <p>Build strong foundations, gain independence and develop a study routine suited to this stage.</p>
           <a class="button outline" href="/inscripciones/en/?curso=refuerzo&amp;etapa=primaria">Pre-enrol for primary school</a></div>
         </article>
         <article class="ref-stage card">
-          <div class="ref-stage-image"><img src="/cec-assets/refuerzo-eso-vinilo-960.webp" srcset="/cec-assets/refuerzo-eso-vinilo-420.webp 420w, /cec-assets/refuerzo-eso-vinilo-960.webp 960w" sizes="(max-width: 650px) 90vw, 33vw" width="960" height="640" alt="Teenagers studying together" loading="lazy" decoding="async"><div class="ref-stage-pricing"><span>Fees</span><strong><bdi>60 €/month</bdi></strong><span>2 hours per week · Registration fee: €20</span></div></div>
+          <div class="ref-stage-image"><button type="button" class="ref-price-trigger" aria-expanded="false" aria-controls="price-eso"><img src="/cec-assets/refuerzo-eso-vinilo-960.webp" srcset="/cec-assets/refuerzo-eso-vinilo-420.webp 420w, /cec-assets/refuerzo-eso-vinilo-960.webp 960w" sizes="(max-width: 650px) 90vw, 33vw" width="960" height="640" alt="Teenagers studying together" loading="lazy" decoding="async"><span class="ref-price-hint">Fees</span></button><div class="ref-stage-pricing" id="price-eso"><strong><bdi>60 €/month</bdi></strong><span>2 classes per week · Registration fee: €20</span></div></div>
           <div class="ref-stage-copy card-copy"><h3>Lower secondary school (ESO)</h3>
           <p>Organise homework and exams, resolve doubts and find a way to study that works.</p>
           <a class="button outline" href="/inscripciones/en/?curso=refuerzo&amp;etapa=eso">Pre-enrol for lower secondary school</a></div>
         </article>
         <article class="ref-stage card">
-          <div class="ref-stage-image"><img src="/cec-assets/refuerzo-bach-vinilo-960.webp" srcset="/cec-assets/refuerzo-bach-vinilo-420.webp 420w, /cec-assets/refuerzo-bach-vinilo-960.webp 960w" sizes="(max-width: 650px) 90vw, 33vw" width="960" height="640" alt="Older students working in class" loading="lazy" decoding="async"><div class="ref-stage-pricing"><span>Fees</span><strong><bdi>75 €/month</bdi></strong><span>2 hours per week · Registration fee: €20</span></div></div>
+          <div class="ref-stage-image"><button type="button" class="ref-price-trigger" aria-expanded="false" aria-controls="price-bachillerato"><img src="/cec-assets/refuerzo-bach-vinilo-960.webp" srcset="/cec-assets/refuerzo-bach-vinilo-420.webp 420w, /cec-assets/refuerzo-bach-vinilo-960.webp 960w" sizes="(max-width: 650px) 90vw, 33vw" width="960" height="640" alt="Older students working in class" loading="lazy" decoding="async"><span class="ref-price-hint">Fees</span></button><div class="ref-stage-pricing" id="price-bachillerato"><strong><bdi>75 €/month</bdi></strong><span>2 classes per week · Registration fee: €20</span></div></div>
           <div class="ref-stage-copy card-copy"><h3>Upper secondary school</h3>
           <p>Plan study more independently, deepen understanding and prepare for assessments.</p>
           <a class="button outline" href="/inscripciones/en/?curso=refuerzo&amp;etapa=bachillerato">Pre-enrol for upper secondary school</a></div>
@@ -88,10 +89,6 @@
           <div><dt>Academic progress</dt><dd>We review progress and adjust support goals.</dd></div>
         </dl>
       </div>
-    </section>
-    <section class="wrap ref-section ref-team" aria-labelledby="equipo">
-      <h2 id="equipo">Teaching team</h2>
-      <p>We are preparing our academic support team. We will introduce each teacher with their photograph, qualifications and specialism once their appointment is confirmed.</p>
     </section>
     <section class="wrap ref-section ref-faq" aria-labelledby="preguntas">
       <h2 id="preguntas">Frequently asked questions</h2>

@@ -99,17 +99,16 @@
 .ref-stage-image img[src*="-vinilo-"]{object-position:center top}
 
 
-/* The cut is applied to the entire card; no rounded border over the diagonal. */
+
+/* A compact translucent price strip, independently of the card's focus state. */
 .ref-stage-image{position:relative;clip-path:none}
-.ref-stage-pricing{display:flex;flex-direction:column;justify-content:center;gap:.3rem;background:var(--blue);color:white;padding:1rem 1.6rem;line-height:1.35}
-.ref-stage-pricing strong{font-size:clamp(1.7rem,2.6vw,2.6rem);letter-spacing:-.03em}
-.ref-stage-pricing span{font-size:.92rem}
-@media(hover:hover) and (pointer:fine){
- .ref-stage-pricing{position:absolute;inset:0;opacity:0;transition:opacity .2s ease}
- .ref-stage:hover .ref-stage-pricing,.ref-stage:focus-within .ref-stage-pricing{opacity:1}
-}
-@media(hover:none),(pointer:coarse){
- .ref-stage-image{aspect-ratio:auto}
- .ref-stage-image img{height:auto;aspect-ratio:1.86}
-}
+.ref-price-trigger{display:block;width:100%;height:100%;position:relative;padding:0;text-align:start}
+.ref-price-trigger:focus-visible{outline:2px solid white;outline-offset:-5px}
+.ref-price-hint{position:absolute;inset-inline-end:.65rem;bottom:.6rem;padding:.28rem .6rem;color:var(--blue);background:rgba(255,255,255,.9);font-size:.76rem;font-weight:700;border-radius:3px;box-shadow:0 1px 5px #0002}
+.ref-stage-pricing{position:absolute;inset-inline:0;bottom:0;display:flex;flex-direction:column;justify-content:center;gap:.12rem;padding:.55rem .85rem;color:white;background:rgba(33,42,94,.76);line-height:1.35;pointer-events:none;transition:opacity .2s ease,visibility .2s ease}
+.ref-stage-pricing strong{font-size:clamp(1.05rem,1.35vw,1.35rem);letter-spacing:-.02em}
+.ref-stage-pricing span{font-size:clamp(.75rem,.9vw,.86rem)}
+.ref-stage[data-pricing-ready] .ref-stage-pricing{opacity:0;visibility:hidden}
+.ref-stage[data-price-open] .ref-stage-pricing{opacity:1;visibility:visible}
+.ref-stage:not([data-pricing-ready]) .ref-price-hint,.ref-stage[data-price-open] .ref-price-hint{opacity:0}
 @media(prefers-reduced-motion:reduce){.ref-stage-pricing{transition:none}}
