@@ -8,6 +8,18 @@
   const request = Array.from(crypto.getRandomValues(new Uint8Array(16)), x => x.toString(16).padStart(2, '0')).join('');
   const params = new URLSearchParams(location.search);
   const course = params.get('curso');
+  const stage = params.get('etapa');
+  const stages = {primaria: 'Primaria', eso: 'ESO', bachillerato: 'Bachillerato'};
+  if (course === 'refuerzo' && Object.hasOwn(stages, stage)) {
+    const select = form.elements.course;
+    // Keep every year available, but show the requested stage first. Never choose a year for the family.
+    const options = Array.from(select.options).filter(option => option.value);
+    const matches = option => option.value.endsWith(' ' + stages[stage]);
+    for (const option of [...options.filter(matches), ...options.filter(option => !matches(option))]) {
+      select.append(option);
+    }
+    select.selectedIndex = 0;
+  }
   if (course === 'refuerzo') {
     form.elements.type.value = 'Refuerzo escolar';
     form.elements.mode.value = 'Presencial';
@@ -24,10 +36,11 @@
     if (value && encoder.encode(value).length <= 256) utm[key] = value;
   }
 
-  for (const link of document.querySelectorAll('.language-options a[data-language="es"], .language-options a[data-language="en"]')) {
+  for (const link of document.querySelectorAll('.language-options a[data-language]')) {
     const destination = new URL(link.href);
-    if (!['/inscripciones/', '/inscripciones/en/'].includes(destination.pathname)) continue;
+    if (!/^\/inscripciones\/(?:[a-z-]+\/)?$/.test(destination.pathname)) continue;
     if (course === 'refuerzo' || course === 'espanol') destination.searchParams.set('curso', course);
+    if (course === 'refuerzo' && Object.hasOwn(stages, stage)) destination.searchParams.set('etapa', stage);
     for (const [key, value] of Object.entries(utm)) destination.searchParams.set(key, value);
     link.href = destination.href;
   }
@@ -99,3 +112,4 @@
     }
   });
 })();
+

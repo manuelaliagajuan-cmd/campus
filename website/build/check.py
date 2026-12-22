@@ -105,12 +105,14 @@ refuerzo = Page(ROOT / 'refuerzo-academico/index.html')
 assert len(refuerzo.attrs('h1')) == 1
 assert [a['href'] for a in refuerzo.attrs('link') if a.get('rel') == 'canonical'] == [DOMAIN + '/refuerzo-academico/']
 assert refuerzo.schema
-assert [a['action'] for a in refuerzo.attrs('form')] == ['/contacto.php']
-assert [a['value'] for a in refuerzo.attrs('option') if 'data-waitlist-option' in a] == list(WAITLIST_LEVELS)
+assert not refuerzo.attrs('form')
 assert all('alt' in a and (ROOT / urlsplit(a['src']).path.lstrip('/')).is_file() for a in refuerzo.attrs('img'))
-preinscription = [parse_qs(urlsplit(a['href']).query) for a in refuerzo.attrs('a') if 'etapa=' in a.get('href', '')]
-assert {q['etapa'][0] for q in preinscription} == {'primaria', 'eso', 'bachillerato', 'elegir'}
-assert all(q['section'] == ['enquiry'] for q in preinscription)
+for lang in LANGUAGES:
+    page = Page(ROOT / service_route('refuerzo-academico', lang).strip('/') / 'index.html')
+    links = [urlsplit(a['href']) for a in page.attrs('a') if 'curso=refuerzo' in a.get('href', '')]
+    assert len(links) == 5 and all(link.path == pre_route(lang) for link in links)
+    assert {q['etapa'][0] for link in links if 'etapa' in (q := parse_qs(link.query))} == {'primaria', 'eso', 'bachillerato'}
+    assert len([a for a in page.attrs('div') if a.get('class') == 'ref-stage-pricing']) == 3
 home = Page(ROOT / 'index.html')
 assert sum(a.get('href') == '/refuerzo-academico/' for a in home.attrs('a')) >= 2
 idiomas = Page(ROOT / 'idiomas/index.html')
@@ -208,3 +210,4 @@ sitemap = ET.parse(ROOT / 'sitemap.xml')
 assert {e.text for e in sitemap.findall('.//{*}loc')} == {*VERSIONS.values(), DOMAIN + '/comprar.html', *(DOMAIN + service_route(slug, lang) for slug in SERVICES for lang in LANGUAGES), *(DOMAIN + pre_route(lang) for lang in LANGUAGES), *(DOMAIN + contact_route(lang) for lang in LANGUAGES)}
 assert 'Sitemap: https://cecalicante.es/sitemap.xml' in (ROOT / 'robots.txt').read_text()
 print('PASS: public URLs, language hints, canonicals, schema, form target, sitemap and assets.')
+

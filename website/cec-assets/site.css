@@ -280,3 +280,21 @@ dialog::backdrop{background:#212a5edb}
 .english-waitlist h1{font-size:clamp(2.4rem,5vw,4rem);margin:.25em 0}
 .english-waitlist h2{font-size:clamp(1.3rem,2.4vw,1.8rem);margin-bottom:.4rem}
 .english-waitlist form{min-width:0}
+
+
+/* CEC cut geometry: use one silhouette for the whole card/button. */
+.button-cut{position:relative;isolation:isolate;border-color:transparent;background:transparent;border-radius:0;color:var(--white)}
+.button-cut::before{background:var(--blue)}
+.button-cut:hover,.button-cut:active{background:transparent;color:var(--white)}
+.button-cut:hover::before,.button-cut:active::before{background:var(--mid)}
+.hero .button-cut,.dark .button-cut,.ref-page .ref-white-button{color:var(--blue)}
+.hero .button-cut:hover,.dark .button-cut:hover,.ref-page .ref-white-button:hover{color:var(--blue)}
+.hero .button-cut::before,.dark .button-cut::before,.ref-page .ref-white-button::before{background:var(--white)}
+.hero .button-cut:hover::before,.dark .button-cut:hover::before,.ref-page .ref-white-button:hover::before{background:var(--wash)}
+.hero .outline:hover,.dark .outline:hover{background:var(--white);color:var(--blue)}
+.card{border-radius:16px 0 16px 16px;clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,0 100%)}
+.card .image-frame{clip-path:none}
+.card:focus-visible{outline-offset:-4px}
+.contact-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.contact-grid>*{min-width:0}
+@media(max-width:860px){.contact-grid{grid-template-columns:minmax(0,1fr)}}

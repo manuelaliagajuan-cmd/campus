@@ -26,3 +26,12 @@
 .contact-location .cec-visit p{max-width:90ch;margin:0;line-height:1.65}
 @media(max-width:860px){.contact-main .contact-grid,.contact-location-intro,.contact-location .cec-travel{grid-template-columns:minmax(0,1fr)}.contact-location .cec-travel>div:nth-child(3) .cec-travel-rows{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.contact-location .cec-travel-rows>li{grid-template-columns:minmax(0,1fr)}.contact-location .cec-travel-rows>li a{grid-column:1;grid-row:3;justify-self:start;min-height:36px}.contact-location-intro .location-map{height:260px}}
+
+
+.contact-location .wrap,.contact-location-intro>*{min-width:0}
+.contact-location .cec-travel>div{overflow-wrap:anywhere}
+.contact-location .cec-travel-rows>li a{white-space:normal}
+.contact-location .location-map{width:100%;max-width:100%}
+.contact-location .cec-travel-rows>li{grid-template-columns:minmax(0,1fr) minmax(0,auto)}
+.contact-location .cec-travel-rows>li a{max-width:100%}
+@media(max-width:480px){.contact-location .cec-travel-rows>li{grid-template-columns:minmax(0,1fr)}}

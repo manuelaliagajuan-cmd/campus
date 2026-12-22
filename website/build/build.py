@@ -29,7 +29,7 @@ MAP = f'https://www.google.com/maps/search/?api=1&query={MAP_NAME}&query_place_i
 LOGO_VERSION = 'cec-45'
 SCRIPT_VERSION = 'cec-motion-1'
 CHROME_ASSETS = '\n'.join((
-    '<link rel="stylesheet" href="/cec-assets/site.css?v=cec-motion-1">',
+    '<link rel="stylesheet" href="/cec-assets/site.css?v=cec-layout-2">',
     '<script src="/cec-assets/language.js?v=cec-lang-2"></script>',
     f'<script src="/cec-assets/site.js?v={SCRIPT_VERSION}" defer></script>',
 ))
@@ -107,7 +107,7 @@ def line_list(items, css=''):
 def card(t, idx, lang):
     name, body, cta, alt = t['cards'][idx]
     image, css = (('idiomas-paneles', ''), ('refuerzo-card-onda', ''), ('small-actual', 'room-crop'))[idx]
-    status = f'<span class="status">{escape(cta)}</span>' if idx == 1 else ''
+    status = ''
     return f'''<a class="card service-card" href="{service_route(SERVICES[idx], lang)}" hreflang="{lang}" data-reveal>
     <div class="image-frame">{photo(image, alt, css)}</div><div class="card-copy">{status}
     <h3>{name}</h3><p>{body}</p><span class="button">{SERVICE_BUTTONS[lang][idx]}</span></div></a>'''
@@ -268,37 +268,28 @@ def body(lang):
 '''
 
 
-def contact_section(lang, standalone=False):
+def location_section(lang):
     t = TEXT[lang]
-    wa = 'https://wa.me/' + PHONE[1:] + '?text=' + quote(t['whatsapp_text'])
-    if standalone:
-        guide = travel_guide(lang, MAP_PLACE_ID).replace('<h4>', '<h3>').replace('</h4>', '</h3>')
-        return f'''<section class="section contact contact-main" id="contacto"><span id="faqs"></span><div class="wrap contact-grid">
-    <div><p class="eyebrow">{t['nav'][4]}</p><h1 id="page-title" tabindex="-1">{t['contact_title']}</h1><p>{t['contact_copy']}</p>
-      <div class="contact-tools">{button(t['whatsapp'],wa,'text-link')}<p><a href="tel:{PHONE}">966 22 15 16</a><a href="mailto:{CONTACT}">{CONTACT}</a></p></div>
-    </div>
-    {form(t, lang)}
-  </div></section>
-<section class="section contact-location" aria-labelledby="como-llegar"><div class="wrap">
+    guide = travel_guide(lang, MAP_PLACE_ID).replace('<h4>', '<h3>').replace('</h4>', '</h3>')
+    return f'''<section class="section contact-location" aria-labelledby="como-llegar"><div class="wrap">
   <div class="contact-location-intro"><div><h2 id="como-llegar">{t['visit']}</h2><address>{ADDRESS}<br>03009 Alicante, España</address><p>{t['location']}</p>{button(t['map'], escape(MAP), 'button', 'target="_blank" rel="noopener"')}</div>
   <iframe class="location-map" title="{escape(t['visit'])} · Centro de Estudios Campoamor" src="{escape(MAP_EMBED)}" width="360" height="250" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
   {guide}
 </div></section>'''
+
+
+def contact_section(lang, standalone=False):
+    t = TEXT[lang]
+    wa = 'https://wa.me/' + PHONE[1:] + '?text=' + quote(t['whatsapp_text'])
     title_tag = 'h1' if standalone else 'h2'
     title_attrs = ' id="page-title" tabindex="-1"' if standalone else ''
-    return f'''<section class="section contact" id="contacto"><span id="faqs"></span><div class="wrap contact-grid">
+    return f'''<section class="section contact contact-main" id="contacto"><span id="faqs"></span><div class="wrap contact-grid">
     <div><p class="eyebrow">{t['nav'][4]}</p><{title_tag}{title_attrs}>{t['contact_title']}</{title_tag}><p>{t['contact_copy']}</p>
       <div class="contact-tools">{button(t['whatsapp'],wa,'text-link')}<p><a href="tel:{PHONE}">966 22 15 16</a><a href="mailto:{CONTACT}">{CONTACT}</a></p></div>
-      <div class="location">
-        <h3>{t['visit']}</h3><address>{ADDRESS}<br>03009 Alicante, España</address>
-        <iframe class="location-map" title="{escape(t['visit'])} · Centro de Estudios Campoamor" src="{escape(MAP_EMBED)}" width="360" height="250" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-        <p>{t['location']}</p>
-        {travel_guide(lang, MAP_PLACE_ID)}
-        {button(t['map'], escape(MAP), 'text-link', 'target="_blank" rel="noopener"')}
-      </div>
     </div>
     {form(t, lang)}
-  </div></section>'''
+  </div></section>
+{location_section(lang)}'''
 
 
 def contact_document(lang):
@@ -315,7 +306,7 @@ def contact_document(lang):
 <link rel="icon" href="/cec-assets/favicon.png">
 {CHROME_ASSETS}
 {VISIT_ASSETS}
-<link rel="stylesheet" href="/cec-assets/contact-layout.css?v=1">
+<link rel="stylesheet" href="/cec-assets/contact-layout.css?v=2">
 </head><body id="top">
 <a class="skip" href="#main">{t['skip']}</a>
 {header(lang, 'contacto')}
@@ -405,6 +396,7 @@ def document(lang):
 <link rel="icon" href="{asset('favicon.png')}">
 {CHROME_ASSETS}
 {VISIT_ASSETS}
+<link rel="stylesheet" href="/cec-assets/contact-layout.css?v=2">
 </head><body id="top">{body(lang)}</body></html>'''
 
 
@@ -415,12 +407,12 @@ def render_service(slug, lang='es'):
     alternates = ''.join(f'<link rel="alternate" hreflang="{code}" href="{DOMAIN}{service_route(slug, 'es' if code == 'x-default' else code)}">' for code in (*LANGUAGES, 'x-default'))
     template = template.replace('</head>', alternates + '\n</head>', 1)
     overrides = {
-        'CEC_CHROME_ASSETS': CHROME_ASSETS + ('\n' + VISIT_ASSETS if slug == 'alquiler-de-aulas' else ''), 'CEC_HEADER': header(lang, slug),
+        'CEC_CHROME_ASSETS': CHROME_ASSETS + ('\n' + VISIT_ASSETS + '\n<link rel="stylesheet" href="/cec-assets/contact-layout.css?v=2">' if slug == 'alquiler-de-aulas' else ''), 'CEC_HEADER': header(lang, slug),
         'CEC_FOOTER': footer(lang), 'CEC_CONTROLS': controls(lang),
         'ENGLISH_WAITLIST_FORM': form(t, lang, english_waitlist=True),
         'RENTAL_FORM': form(t, lang, rental=True), 'REFUERZO_FORM': form(t, lang, refuerzo=True), 'CEC_GALLERY': gallery(t),
         'RENTAL_ROOMS': room(t, 1, renting=True) + room(t, 0, renting=True),
-        'RENTAL_TRAVEL': travel_guide(lang, MAP_PLACE_ID), 'RENTAL_MAP': escape(MAP),
+        'RENTAL_LOCATION': location_section(lang),
     }
     for key, value in overrides.items():
         template = template.replace(f'<!-- {key} -->', value)
@@ -514,3 +506,4 @@ def build():
 
 if __name__ == '__main__':
     build()
+

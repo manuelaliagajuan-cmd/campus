@@ -97,3 +97,19 @@
 /* Match the image column to the full height of the text on desktop. */
 @media(min-width:861px){.ref-method-carousel{aspect-ratio:auto;align-self:stretch;min-height:0}}
 .ref-stage-image img[src*="-vinilo-"]{object-position:center top}
+
+
+/* The cut is applied to the entire card; no rounded border over the diagonal. */
+.ref-stage-image{position:relative;clip-path:none}
+.ref-stage-pricing{display:flex;flex-direction:column;justify-content:center;gap:.3rem;background:var(--blue);color:white;padding:1rem 1.6rem;line-height:1.35}
+.ref-stage-pricing strong{font-size:clamp(1.7rem,2.6vw,2.6rem);letter-spacing:-.03em}
+.ref-stage-pricing span{font-size:.92rem}
+@media(hover:hover) and (pointer:fine){
+ .ref-stage-pricing{position:absolute;inset:0;opacity:0;transition:opacity .2s ease}
+ .ref-stage:hover .ref-stage-pricing,.ref-stage:focus-within .ref-stage-pricing{opacity:1}
+}
+@media(hover:none),(pointer:coarse){
+ .ref-stage-image{aspect-ratio:auto}
+ .ref-stage-image img{height:auto;aspect-ratio:1.86}
+}
+@media(prefers-reduced-motion:reduce){.ref-stage-pricing{transition:none}}

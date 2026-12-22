@@ -41,3 +41,7 @@
 .about-hero .button-cut:hover,.about-hero .button-cut:active{background:transparent;color:var(--white)}
 .about-hero .button-cut:hover::before,.about-hero .button-cut:active::before{background:var(--mid)}
 .about-hero .button-cut:focus-visible{outline-color:var(--blue)}
+
+
+.about-team-intro{max-width:76ch;font-size:1.13rem;line-height:1.65;margin:0 0 1.8rem}
+.about-person p:last-child{max-width:none;line-height:1.65}
