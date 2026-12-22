@@ -22,7 +22,7 @@
 .course-cover{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:4/3;background:#484c62;color:white;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%)}
 .course-photo,.course-veil{position:absolute;inset:0;width:100%;height:100%}
 .course-photo{object-fit:cover;object-position:center 40%;transition:transform .4s}
-.cover-dele .course-photo{object-position:center 35%}
+.cover-dele .course-photo{object-position:center top}
 .cover-particulares-online .course-photo{object-position:center 50%}
 .course-card:hover .course-photo{transform:scale(1.035)}
 .course-veil{background:linear-gradient(0deg,#17204cf5 0%,#212a5edb 19%,#212a5e82 43%,#212a5e05 78%);pointer-events:none}
@@ -50,7 +50,7 @@
 .course-rates fieldset{display:grid;gap:6px}
 .course-rate{display:flex;gap:12px;align-items:center;padding:11px 15px;border:1px solid var(--line);border-radius:3px;font-size:.88rem;font-weight:500}
 .course-rate b{margin-inline-start:auto;white-space:nowrap}
-.course-rate input{accent-color:var(--blue)}
+.course-rate input{accent-color:var(--blue);width:18px;height:18px;min-height:0;padding:0;flex:none;margin:0}
 .course-rate:has(input:checked){background:var(--wash);border-color:var(--blue)}
 .course-enrol{justify-self:start;margin-top:5px}
 .course-availability{font-size:.8rem;color:var(--mid)}
