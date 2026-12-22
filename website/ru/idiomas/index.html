@@ -14,10 +14,12 @@
   <meta property="og:url" content="https://cecalicante.es/ru/idiomas/">
   <meta property="og:image" content="https://cecalicante.es/cec-assets/espanol-paneles-1800.webp">
   <link rel="icon" href="/cec-assets/favicon.png">
-<link rel="stylesheet" href="/cec-assets/site.css?v=cec-layout-2">
-<script src="/cec-assets/language.js?v=cec-lang-2"></script>
+<link rel="stylesheet" href="/cec-assets/site.css?v=cec-catalog-1">
+<script src="/cec-assets/language.js?v=cec-lang-3"></script>
 <script src="/cec-assets/site.js?v=cec-motion-1" defer></script>
   <link rel="stylesheet" href="/cec-assets/idiomas.css?v=2">
+  <link rel="stylesheet" href="/cec-assets/catalog.css?v=1">
+  <script src="/cec-assets/catalog.js?v=1" defer></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://cecalicante.es/ru/idiomas/#pagina","url":"https://cecalicante.es/ru/idiomas/","name":"Курсы испанского языка в Аликанте | CEC Кампоамор","inLanguage":"ru","about":{"@id":"https://cecalicante.es/#centro"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CEC Alicante","item":"https://cecalicante.es/"},{"@type":"ListItem","position":2,"name":"Идиомы","item":"https://cecalicante.es/ru/idiomas/"}]}]}</script>
 <link rel="alternate" hreflang="es" href="https://cecalicante.es/idiomas/"><link rel="alternate" hreflang="en" href="https://cecalicante.es/en/idiomas/"><link rel="alternate" hreflang="ru" href="https://cecalicante.es/ru/idiomas/"><link rel="alternate" hreflang="fr" href="https://cecalicante.es/fr/idiomas/"><link rel="alternate" hreflang="ar" href="https://cecalicante.es/ar/idiomas/"><link rel="alternate" hreflang="hi" href="https://cecalicante.es/hi/idiomas/"><link rel="alternate" hreflang="uk" href="https://cecalicante.es/uk/idiomas/"><link rel="alternate" hreflang="zh-CN" href="https://cecalicante.es/zh-cn/idiomas/"><link rel="alternate" hreflang="x-default" href="https://cecalicante.es/idiomas/">
 </head>
@@ -47,41 +49,12 @@
       </figure>
     </section>
 
-    <section class="wrap idi-section idi-options" id="elige-idioma" aria-labelledby="idiomas-titulo">
-      <h2 id="idiomas-titulo">Курсы испанского языка</h2>
-      <fieldset class="idi-picker">
-        <legend class="idi-sr">Язык, который вы хотите выучить</legend>
-        <label><input type="radio" name="idioma" value="es" checked><span><strong>Испанский</strong><small>Доступно</small></span></label>
-        <label><input type="radio" name="idioma" value="en"><span><strong>английский</strong><small>Скоро</small></span></label>
-      </fieldset>
-      <div class="idi-language-panel idi-spanish">
-        <div><h3>Личный испанский в Аликанте</h3><p>Учитесь в Кампоаморе, участвуя в разговорах и практикуясь в соответствии с вашим уровнем. Изучите наши курсы или пройдите вступительный тест по испанскому языку в кампусе.</p></div>
-        <div class="idi-actions">
-          <a class="button idi-cut" href="/comprar.html">Просмотр курсов</a>
-          <a class="button idi-outline" href="https://campus.cecalicante.es/prueba-espanol.html">Пройдите вступительный тест</a>
-          <a class="text-link" href="/pdf/precios-espanol-cec-2026-2027.pdf">Посмотреть информацию и цены</a>
-          <a class="text-link" href="/pdf/precios-espanol-cec-2026-2027.pdf" download>Скачать PDF</a>
-        </div>
-        
-      </div>
-      <div class="idi-language-panel idi-english">
-        <div><h3>Русский · Лист ожидания</h3><p>Мы готовим уроки английского языка. Оставьте свои данные и мы сообщим вам, когда появятся новости.</p></div>
-        <form id="enquiry" action="/contacto.php" method="post">
-      <input type="hidden" name="_lang" value="ru">
-      <p class="form-result" role="status" hidden>Отправляем ваш запрос…</p>
-      <p class="form-result" data-form-error role="alert" hidden>Не удалось подтвердить отправку запроса. <a href="mailto:info@cecalicante.es">Напишите нам по почте</a>.</p>
-      <div hidden><input name="_honey" tabindex="-1" autocomplete="off"></div>
-      <label class="field">Имя<input name="Nombre" maxlength="120" autocomplete="name" required></label>
-      <div class="form-row">
-        <label class="field">Электронная почта<input name="email" type="email" maxlength="254" autocomplete="email" required></label>
-        <label class="field">Телефон (необязательно)<input name="Telefono" type="tel" maxlength="35" autocomplete="tel"></label>
-      </div>
-      <input type="hidden" name="Motivo" value="waitlist-english">
-      <label class="field">Сообщение (необязательно)<textarea name="Mensaje" rows="3" maxlength="3000"></textarea></label>
-      <label class="consent"><input type="checkbox" name="Acepta_Privacidad" value="Sí" required><span>Я прочитал(а) и принимаю <a href="/privacidad" target="_blank" rel="noopener">политику конфиденциальности</a> в отношении обработки моих данных.</span></label>
-      <button class="button" type="submit">Присоединяйтесь к листу ожидания</button>
-    </form>
-      </div>
+    <section class="wrap idi-section catalog-section" id="elige-idioma" aria-labelledby="idiomas-titulo">
+    <div class="catalog-heading"><h2 id="idiomas-titulo">Курсы испанского</h2><div class="catalog-tools"><a href="https://campus.cecalicante.es/prueba-espanol.html">Тест уровня ↗</a><a href="/pdf/precios-espanol-cec-2026-2027.pdf" download>Скачать цены (PDF) ↓</a></div></div>
+    <div class="catalog-filters" data-catalog-filters hidden><div class="catalog-filter-title"><strong>Фильтры курсов</strong><button type="button" class="catalog-reset" data-catalog-reset>Сбросить фильтры</button></div><div class="catalog-filter-row"><fieldset><legend>Формат</legend><div class="catalog-pills"><label><input type="radio" name="mode" value="all" checked><span>Все</span></label><label><input type="radio" name="mode" value="onsite"><span>Очно</span></label><label><input type="radio" name="mode" value="online"><span>Онлайн</span></label></div></fieldset><fieldset><legend>Тип курса</legend><div class="catalog-pills"><label><input type="radio" name="kind" value="all" checked><span>Все</span></label><label><input type="radio" name="kind" value="group"><span>В группе</span></label><label><input type="radio" name="kind" value="private"><span>Индивидуально</span></label></div></fieldset></div></div>
+    <p class="catalog-count" data-catalog-count aria-live="polite"><span>6</span> · Доступные курсы</p>
+    <div class="catalog-grid"><a class="course-card" href="/ru/idiomas/cursos/profesional/" data-course-card data-kind="group" data-mode="onsite"><div class="course-cover cover-profesional"><img class="course-photo" src="/cec-assets/curso-profesional.webp" alt="" loading="lazy" decoding="async" width="960" height="720"><div class="course-veil"></div><div class="course-cover-content"><span class="course-mode">Очно</span><strong>Испанский для работы</strong><img class="course-mark" src="/cec-assets/logo-white.svg?v=cec-45" alt="CEC" width="936" height="254" loading="lazy"></div></div><div class="course-card-bottom"><p>В группе · 2 ч/нед.</p><div class="course-card-price"><span><b>80 €</b><small> / мес.</small></span><span class="course-arrow" aria-hidden="true">↗</span></div></div></a><a class="course-card" href="/ru/idiomas/cursos/refuerzo-espanol/" data-course-card data-kind="group" data-mode="onsite"><div class="course-cover cover-refuerzo-espanol"><img class="course-photo" src="/cec-assets/espanol-paneles-768.webp" alt="" loading="lazy" decoding="async" width="960" height="720"><div class="course-veil"></div><div class="course-cover-content"><span class="course-mode">Очно</span><strong>Дополнительный испанский</strong><img class="course-mark" src="/cec-assets/logo-white.svg?v=cec-45" alt="CEC" width="936" height="254" loading="lazy"></div></div><div class="course-card-bottom"><p>В группе · 2 ч/нед.</p><div class="course-card-price"><span><b>75 €</b><small> / мес.</small></span><span class="course-arrow" aria-hidden="true">↗</span></div></div></a><a class="course-card" href="/ru/idiomas/cursos/dele/" data-course-card data-kind="group" data-mode="onsite"><div class="course-cover cover-dele"><img class="course-photo" src="/cec-assets/curso-dele.webp" alt="" loading="lazy" decoding="async" width="960" height="720"><div class="course-veil"></div><div class="course-cover-content"><span class="course-mode">Очно</span><strong>Подготовка к DELE</strong><img class="course-mark" src="/cec-assets/logo-white.svg?v=cec-45" alt="CEC" width="936" height="254" loading="lazy"></div></div><div class="course-card-bottom"><p>В группе · 2 ч/нед.</p><div class="course-card-price"><span><b>75 €</b><small> / мес.</small></span><span class="course-arrow" aria-hidden="true">↗</span></div></div></a><a class="course-card" href="/ru/idiomas/cursos/intensivo/" data-course-card data-kind="group" data-mode="onsite"><div class="course-cover cover-intensivo"><img class="course-photo" src="/cec-assets/idiomas-paneles-960.webp" alt="" loading="lazy" decoding="async" width="960" height="720"><div class="course-veil"></div><div class="course-cover-content"><span class="course-mode">Очно</span><strong>Интенсивный испанский</strong><img class="course-mark" src="/cec-assets/logo-white.svg?v=cec-45" alt="CEC" width="936" height="254" loading="lazy"></div></div><div class="course-card-bottom"><p>В группе · 8 ч/нед.</p><div class="course-card-price"><span><b>245 €</b><small> / мес.</small></span><span class="course-arrow" aria-hidden="true">↗</span></div></div></a><a class="course-card" href="/ru/idiomas/cursos/particulares-presencial/" data-course-card data-kind="private" data-mode="onsite"><div class="course-cover cover-particulares-presencial"><img class="course-photo" src="/cec-assets/curso-particular.webp" alt="" loading="lazy" decoding="async" width="960" height="720"><div class="course-veil"></div><div class="course-cover-content"><span class="course-mode">Очно</span><strong>Индивидуальный испанский</strong><img class="course-mark" src="/cec-assets/logo-white.svg?v=cec-45" alt="CEC" width="936" height="254" loading="lazy"></div></div><div class="course-card-bottom"><p>Индивидуально · Гибкое расписание</p><div class="course-card-price"><span><b>30 €</b><small> / занятие</small></span><span class="course-arrow" aria-hidden="true">↗</span></div></div></a><a class="course-card" href="/ru/idiomas/cursos/particulares-online/" data-course-card data-kind="private" data-mode="online"><div class="course-cover cover-particulares-online"><img class="course-photo" src="/cec-assets/curso-online.webp" alt="" loading="lazy" decoding="async" width="960" height="720"><div class="course-veil"></div><div class="course-cover-content"><span class="course-mode">Онлайн</span><strong>Индивидуальный испанский</strong><img class="course-mark" src="/cec-assets/logo-white.svg?v=cec-45" alt="CEC" width="936" height="254" loading="lazy"></div></div><div class="course-card-bottom"><p>Индивидуально · Гибкое расписание</p><div class="course-card-price"><span><b>25 €</b><small> / занятие</small></span><span class="course-arrow" aria-hidden="true">↗</span></div></div></a></div>
+    <p class="catalog-empty" data-catalog-empty hidden>Нет курсов по этим фильтрам.</p><p class="catalog-photo-note">Иллюстративные фотографии.</p>
     </section>
 
     <section class="idi-method" aria-labelledby="metodo">
@@ -144,15 +117,24 @@
       </div>
     </section>
   </main>
-<footer class="dark footer"><div class="wrap">
-  <div class="footer-inner"><a class="logo" href="/ru/"><img src="/cec-assets/logo-white.svg?v=cec-45" width="936" height="254" alt="CEC · Centro de Estudios Campoamor"></a><div class="footer-links">
-    <a href="https://www.instagram.com/cecalicante/">Instagram</a><a href="https://campus.cecalicante.es">Виртуальный кампус</a><a href="/aviso-legal">Правовая информация</a><a href="/privacidad">Конфиденциальность</a><a href="/cookies">Файлы cookie</a>
-    <a href="https://speakyu.com/" target="_blank" rel="noopener noreferrer">Speakyu</a>
-    <a href="tel:+34966221516">966 22 15 16</a><a href="mailto:info@cecalicante.es">info@cecalicante.es</a>
-    <button type="button" data-cookies-open>Настройки cookie</button>
-  </div></div><p class="footer-legal">Centro de Estudios Campoamor · CEC Alicante</p>
-</div></footer>
-
+<footer class="footer cec-footer"><div class="wrap">
+    <div class="cec-footer-grid">
+      <div class="cec-footer-brand"><a class="logo" href="/ru/"><img src="/cec-assets/logo.svg?v=cec-45" width="936" height="254" alt="CEC · Centro de Estudios Campoamor"></a>
+        <h2>Часы работы</h2><p>Пн – пт: 9:00 – 21:00<br>Суббота: 9:00 – 14:00</p>
+        <div class="cec-footer-socials"><a href="https://www.instagram.com/cecalicante/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="https://campus.cecalicante.es" target="_blank" rel="noopener noreferrer">Виртуальный кампус ↗</a></div>
+      </div>
+      <div class="cec-footer-contact"><h2>Как нас найти</h2>
+        <address><a href="/ru/contacto/#como-llegar">Calle Teniente Llorca, 4<br>03009 Alicante, España</a></address>
+        <dl><div><dt>Телефон</dt><dd><a href="tel:+34966221516" dir="ltr">+34 966 22 15 16</a></dd></div>
+        <div><dt>WhatsApp</dt><dd><a href="https://wa.me/34966221516" target="_blank" rel="noopener noreferrer" dir="ltr">+34 966 22 15 16</a></dd></div>
+        <div><dt>Эл. почта</dt><dd><a href="mailto:info@cecalicante.es" dir="ltr">info@cecalicante.es</a></dd></div></dl>
+      </div>
+      <div class="cec-footer-info"><h2>Информация</h2><ul><li><a href="/aviso-legal">Правовая информация</a></li><li><a href="/privacidad">Конфиденциальность</a></li><li><a href="/cookies">Файлы cookie</a></li>
+        <li><button type="button" class="footer-cookie" data-cookies-open>Настройки cookie</button></li>
+        <li><a href="https://speakyu.com/" target="_blank" rel="noopener noreferrer">Speakyu ↗</a></li></ul>
+      </div>
+    </div><div class="cec-footer-bottom"><p>© 2026 Centro de Estudios Campoamor · CEC Alicante</p><p>Все права защищены.</p></div>
+    </div></footer>
 <aside class="cookie" id="cookies-panel" aria-label="Настройки cookie" hidden>
   <p>Мы используем файлы cookie Google Analytics с вашего согласия. <a href="/cookies">Файлы cookie</a></p>
   <div class="actions"><button type="button" class="button" data-cookie="si">Принять</button><button type="button" class="button" data-cookie="no">Отклонить</button></div>

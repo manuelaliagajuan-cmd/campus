@@ -42,8 +42,8 @@
 <style>.cec-foot{background:#202951;color:#fff;font:inherit;padding:clamp(32px,5vw,64px) 0 20px}.cec-foot-inner{max-width:1200px;margin:auto;padding:0 clamp(20px,4vw,48px)}.cec-foot-grid{display:grid;grid-template-columns:1fr;gap:32px}.cec-foot section{min-width:0}.cec-foot h2{color:white;font-size:1.12rem;line-height:1.3;font-weight:700;margin:0 0 14px}.cec-foot p,.cec-foot address,.cec-foot li,.cec-foot button,.cec-foot a{font-size:.95rem;line-height:1.55}.cec-foot p,.cec-foot address{color:#e0e4f1;margin:0 0 10px;font-style:normal}.cec-foot a,.cec-foot button{color:white;text-decoration:underline;text-underline-offset:3px}.cec-foot a:hover,.cec-foot button:hover{color:#c7d6ff}.cec-foot a:focus-visible,.cec-foot button:focus-visible{outline:2px solid white;outline-offset:3px}.cec-foot ul{list-style:none;padding:0;margin:0}.cec-foot li{margin:4px 0}.cec-foot .cec-mark{height:46px;width:auto;transform:scale(3.2);transform-origin:left center}.cec-foot-brand{overflow:hidden;margin-bottom:14px}.cec-foot .cec-partner{display:inline-block;border:1px solid #acbad8;padding:6px 16px;border-radius:5px;font-weight:bold;text-decoration:none}.cec-foot h3{font-size:.95rem;font-weight:bold;margin:18px 0 5px}.cec-foot iframe{width:100%;height:105px;margin-top:12px}.cec-foot .cec-copy{border-top:1px solid #586180;margin:28px 0 0;padding-top:15px;font-size:.83rem}@media(min-width:640px){.cec-foot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:1000px){.cec-foot-grid{grid-template-columns:1.05fr 1fr 1.4fr .95fr}}</style>
 
 
-<!-- CEC_CHROME_START --><link rel="stylesheet" href="/cec-assets/site.css?v=cec-layout-2">
-<script src="/cec-assets/language.js?v=cec-lang-2"></script>
+<!-- CEC_CHROME_START --><link rel="stylesheet" href="/cec-assets/site.css?v=cec-catalog-1">
+<script src="/cec-assets/language.js?v=cec-lang-3"></script>
 <script src="/cec-assets/site.js?v=cec-motion-1" defer></script><!-- CEC_CHROME_END -->
 </head>
 <body class="bg-white text-campoamor antialiased relative text-left">
@@ -62,15 +62,24 @@
 </header>
 <main id="comprar" class="max-w-5xl mx-auto px-4 sm:px-6 py-12 md:py-20"><p class="text-nota font-bold uppercase tracking-widest mb-3">Sigue aprendiendo con CEC</p><h1 class="text-t1 font-extrabold uppercase mb-5">Comprar clases y cursos</h1><p class="text-texto mb-8">Elige tu bono de sesiones o un curso del campus. Precios y disponibilidad actualizados con el centro.</p><p id="catalog-status" role="status" class="mb-6"></p><section class="border border-campoamor20 p-6 md:p-8 mb-10" id="public-pass-section" hidden><h2 class="text-t2 font-bold mb-5">Bonos de sesiones</h2><label for="public-pass-select" class="block font-bold mb-2">Selecciona un bono</label><select id="public-pass-select" class="w-full border border-campoamor20 bg-white p-3 mb-6" aria-controls="public-pass-details"></select><div id="public-pass-details" aria-live="polite"></div></section><section id="public-courses-section" hidden><h2 class="text-t2 font-bold mb-5">Cursos del campus</h2><div id="public-courses" class="grid md:grid-cols-2 gap-6"></div></section><p class="text-nota mt-8">Para comprar, iniciarás sesión en tu cuenta del campus. El pago se confirma mediante Stripe y tu compra queda registrada en el centro.</p><noscript><p>Activa JavaScript para consultar el catálogo actualizado o <a href="https://campus.cecalicante.es/comprar/desde-web">abre el catálogo del campus</a>.</p></noscript></main>
     <!-- Pie de página -->
-    <footer class="dark footer"><div class="wrap">
-  <div class="footer-inner"><a class="logo" href="/"><img src="/cec-assets/logo-white.svg?v=cec-45" width="936" height="254" alt="CEC · Centro de Estudios Campoamor"></a><div class="footer-links">
-    <a href="https://www.instagram.com/cecalicante/">Instagram</a><a href="https://campus.cecalicante.es">Campus virtual</a><a href="/aviso-legal">Aviso legal</a><a href="/privacidad">Privacidad</a><a href="/cookies">Cookies</a>
-    <a href="https://speakyu.com/" target="_blank" rel="noopener noreferrer">Speakyu</a>
-    <a href="tel:+34966221516">966 22 15 16</a><a href="mailto:info@cecalicante.es">info@cecalicante.es</a>
-    <button type="button" data-cookies-open>Configurar cookies</button>
-  </div></div><p class="footer-legal">Centro de Estudios Campoamor · CEC Alicante</p>
-</div></footer>
-<!-- CEC_CONTROLS_START --><!-- CEC_CONTROLS_END -->
+    <footer class="footer cec-footer"><div class="wrap">
+    <div class="cec-footer-grid">
+      <div class="cec-footer-brand"><a class="logo" href="/"><img src="/cec-assets/logo.svg?v=cec-45" width="936" height="254" alt="CEC · Centro de Estudios Campoamor"></a>
+        <h2>Horario</h2><p>Lunes – viernes: 9:00 – 21:00<br>Sábados: 9:00 – 14:00</p>
+        <div class="cec-footer-socials"><a href="https://www.instagram.com/cecalicante/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="https://campus.cecalicante.es" target="_blank" rel="noopener noreferrer">Campus virtual ↗</a></div>
+      </div>
+      <div class="cec-footer-contact"><h2>Encuéntranos</h2>
+        <address><a href="/contacto/#como-llegar">Calle Teniente Llorca, 4<br>03009 Alicante, España</a></address>
+        <dl><div><dt>Teléfono</dt><dd><a href="tel:+34966221516" dir="ltr">+34 966 22 15 16</a></dd></div>
+        <div><dt>WhatsApp</dt><dd><a href="https://wa.me/34966221516" target="_blank" rel="noopener noreferrer" dir="ltr">+34 966 22 15 16</a></dd></div>
+        <div><dt>Correo electrónico</dt><dd><a href="mailto:info@cecalicante.es" dir="ltr">info@cecalicante.es</a></dd></div></dl>
+      </div>
+      <div class="cec-footer-info"><h2>Información</h2><ul><li><a href="/aviso-legal">Aviso legal</a></li><li><a href="/privacidad">Privacidad</a></li><li><a href="/cookies">Cookies</a></li>
+        <li><button type="button" class="footer-cookie" data-cookies-open>Configurar cookies</button></li>
+        <li><a href="https://speakyu.com/" target="_blank" rel="noopener noreferrer">Speakyu ↗</a></li></ul>
+      </div>
+    </div><div class="cec-footer-bottom"><p>© 2026 Centro de Estudios Campoamor · CEC Alicante</p><p>Todos los derechos reservados.</p></div>
+    </div></footer><!-- CEC_CONTROLS_START --><!-- CEC_CONTROLS_END -->
 
     <!-- BANNER DE COOKIES -->
     <div id="cookie-banner" class="fixed bottom-0 w-full bg-white border-t-4 border-campoamor shadow-[0_-10px_20px_rgba(0,0,0,0.1)] z-[100] transform translate-y-full transition-transform duration-500 ease-in-out hidden">

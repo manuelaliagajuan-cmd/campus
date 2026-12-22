@@ -1,0 +1,62 @@
+/* CEC course covers — photographs, original corporate mark and a restrained navy fade. */
+.catalog-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+.catalog-heading h2{margin:0;max-width:none}
+.catalog-tools{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;font-size:.86rem;font-weight:700}
+.catalog-tools a{text-underline-offset:.24em}
+.catalog-filters{border-block:1px solid var(--line);padding:20px 0 24px;margin-bottom:20px}
+.catalog-filter-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.catalog-reset{font-size:.84rem;text-decoration:underline;border:0;background:transparent;padding:4px 0;color:var(--blue)}
+.catalog-filter-row{display:flex;gap:clamp(24px,6vw,80px);flex-wrap:wrap}
+.catalog-filter-row fieldset,.course-rates fieldset{margin:0;padding:0;border:0;min-width:0}
+.catalog-filter-row legend{font-size:.8rem;margin-bottom:8px;letter-spacing:0;font-weight:700}
+.catalog-pills{display:flex;gap:8px;flex-wrap:wrap}
+.catalog-pills label,.course-rate{position:relative;cursor:pointer}
+.catalog-pills input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0}
+.catalog-pills span{display:block;border:1px solid var(--line);padding:8px 17px;border-radius:4px;font-size:.87rem;font-weight:500;transition:background .15s,color .15s}
+.catalog-pills input:checked+span{background:var(--blue);border-color:var(--blue);color:white}
+.catalog-pills input:focus-visible+span{outline:2px solid var(--blue);outline-offset:3px}
+.catalog-count{font-size:.79rem;letter-spacing:.02em;color:var(--mid);margin:18px 0}
+.catalog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.course-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid #e1e2e8;border-radius:0 0 5px 5px;text-decoration:none;background:#fff;box-shadow:0 7px 23px #212a5e0b;transition:transform .2s,box-shadow .2s;color:var(--blue)}
+.course-card:hover,.course-card:focus-visible{transform:translateY(-3px);box-shadow:0 12px 32px #212a5e1f}
+.course-cover{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:4/3;background:#484c62;color:white;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%)}
+.course-photo,.course-veil{position:absolute;inset:0;width:100%;height:100%}
+.course-photo{object-fit:cover;object-position:center 40%;transition:transform .4s}
+.cover-dele .course-photo{object-position:center 35%}
+.cover-particulares-online .course-photo{object-position:center 50%}
+.course-card:hover .course-photo{transform:scale(1.035)}
+.course-veil{background:linear-gradient(0deg,#17204cf5 0%,#212a5edb 19%,#212a5e82 43%,#212a5e05 78%);pointer-events:none}
+.course-cover-content{position:absolute;inset:auto 0 0;display:grid;gap:8px;justify-items:start;padding:clamp(15px,2.1vw,25px)}
+.course-mode{font-size:.72rem;font-weight:700;letter-spacing:.04em;border:1px solid #ffffff99;background:#20295662;color:white;padding:3px 9px;border-radius:2px;line-height:1.4}
+.course-cover-content strong{font-size:clamp(1.25rem,2.15vw,1.95rem);line-height:1.08;letter-spacing:-.03em;max-width:16ch}
+.course-mark{width:clamp(85px,34%,138px);height:auto;opacity:.81;margin-top:8px}
+.course-card-bottom{padding:17px 19px 19px;display:grid;gap:7px;flex:1}
+.course-card-bottom p{font-size:.84rem;color:var(--mid)}
+.course-card-price{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.88rem}
+.course-card-price b{font-size:1.27rem}.course-card-price small{font-size:.77rem}
+.course-arrow{font-size:1.3rem;line-height:1;border:1px solid var(--line);width:32px;height:32px;display:grid;place-items:center;flex:none}
+.course-card:hover .course-arrow{background:var(--blue);color:white;border-color:var(--blue)}
+.catalog-empty{padding:28px 0;color:var(--mid)}.catalog-photo-note{font-size:.72rem;color:var(--mid);margin-top:15px}
+.course-detail{padding-top:clamp(35px,5vw,70px)}.course-back{display:inline-block;font-size:.87rem;font-weight:700;margin-bottom:30px}
+.course-detail-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,75px);align-items:start}
+.course-detail-grid>.course-cover{aspect-ratio:1/1}
+.course-detail-grid .course-cover-content{padding:clamp(24px,4vw,48px)}
+.course-detail-grid .course-cover-content strong{font-size:clamp(2rem,4vw,3.8rem)}
+.course-detail-grid .course-mark{width:30%;max-width:200px}
+.course-info{display:grid;gap:15px;min-width:0}
+.course-info h1{max-width:none;font-size:clamp(2rem,4.2vw,3.8rem)}
+.course-duration{color:var(--mid);font-size:.9rem}
+.course-rates h2{font-size:1.2rem;letter-spacing:0;margin:6px 0 10px}
+.course-rates fieldset{display:grid;gap:6px}
+.course-rate{display:flex;gap:12px;align-items:center;padding:11px 15px;border:1px solid var(--line);border-radius:3px;font-size:.88rem;font-weight:500}
+.course-rate b{margin-inline-start:auto;white-space:nowrap}
+.course-rate input{accent-color:var(--blue)}
+.course-rate:has(input:checked){background:var(--wash);border-color:var(--blue)}
+.course-enrol{justify-self:start;margin-top:5px}
+.course-availability{font-size:.8rem;color:var(--mid)}
+.course-related{padding-top:clamp(46px,8vw,95px)}
+.course-related h2{font-size:clamp(1.8rem,3vw,2.5rem);margin-bottom:26px}
+@media(min-width:1500px){.catalog-grid{gap:32px}}
+@media(max-width:900px){.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.course-detail-grid{grid-template-columns:1fr}.course-detail-grid>.course-cover{aspect-ratio:4/3;max-height:590px}}
+@media(max-width:510px){.catalog-grid{grid-template-columns:1fr;gap:20px}.catalog-tools{gap:10px 15px}.course-cover-content strong{font-size:1.7rem}.course-card-bottom{padding:14px 16px}.catalog-filter-row{gap:18px}.course-cover-content{padding:20px}.course-detail-grid .course-cover-content strong{font-size:2rem}}
+@media(prefers-reduced-motion:reduce){.course-card,.course-photo,.catalog-pills span{transition:none}.course-card:hover,.course-card:hover .course-photo{transform:none}}

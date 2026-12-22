@@ -12,6 +12,7 @@ DOMAIN = 'https://cecalicante.es'
 sys.path.insert(0, str(ROOT / 'build'))
 from localize import LANGUAGES, route
 from build import MAP_FEATURE_ID, MAP_PLACE_ID, WAITLIST_LEVELS, contact_route, service_route, SERVICES, pre_route
+from catalog import COURSES, course_route, options
 
 VERSIONS = {lang: DOMAIN + route(lang) for lang in LANGUAGES} | {'x-default': DOMAIN + route('es')}
 
@@ -119,18 +120,16 @@ idiomas = Page(ROOT / 'idiomas/index.html')
 assert len(idiomas.attrs('h1')) == 1
 assert [a['href'] for a in idiomas.attrs('link') if a.get('rel') == 'canonical'] == [DOMAIN + '/idiomas/']
 assert idiomas.schema
-assert {a['value'] for a in idiomas.attrs('input') if a.get('name') == 'idioma'} == {'es', 'en'}
+assert not any(a.get('name') == 'idioma' for a in idiomas.attrs('input'))
 assert sum(a.get('href') == '/idiomas/' for a in home.attrs('a')) >= 2
-assert len(idiomas.attrs('form')) == 1
-assert idiomas.attrs('form')[0]['action'] == '/contacto.php'
-assert any(a.get('name') == 'Motivo' and a.get('value') == 'waitlist-english' for a in idiomas.attrs('input'))
+assert len(idiomas.attrs('form')) == 0
 assert all('alt' in a and (ROOT / urlsplit(a['src']).path.lstrip('/')).is_file() for a in idiomas.attrs('img'))
-assert {'/comprar.html', 'https://campus.cecalicante.es/prueba-espanol.html', 'https://speakyu.com/'} <= {
+assert {'https://campus.cecalicante.es/prueba-espanol.html', 'https://speakyu.com/'} <= {
     a['href'] for a in idiomas.attrs('a')
 }
 price_pdf = '/pdf/precios-espanol-cec-2026-2027.pdf'
 price_links = [a for a in idiomas.attrs('a') if a.get('href') == price_pdf]
-assert price_links and sum('download' in a for a in price_links) == 1
+assert price_links and sum('download' in a for a in price_links) >= 1
 assert (ROOT / price_pdf.lstrip('/')).read_bytes().startswith(b'%PDF-')
 
 rental = Page(ROOT / 'alquiler-de-aulas/index.html')
@@ -206,8 +205,31 @@ for lang in LANGUAGES:
         for form in page.attrs('form'):
             assert form['action'] == '/contacto.php'
             assert any(a.get('name') == '_lang' and a['value'] == lang for a in page.attrs('input'))
+for lang in LANGUAGES:
+    page = Page(ROOT / service_route('idiomas',lang).strip('/') / 'index.html')
+    cards = [a for a in page.attrs('a') if 'data-course-card' in a]
+    assert len(cards) == 6 and {a['href'] for a in cards} == {course_route(c[0],lang) for c in COURSES}
+    assert {a['value'] for a in page.attrs('input') if a.get('name') == 'mode'} == {'all','online','onsite'}
+    assert {a['value'] for a in page.attrs('input') if a.get('name') == 'kind'} == {'all','group','private'}
+    for idx, course in enumerate(COURSES):
+        url = course_route(course[0],lang)
+        detail = Page(ROOT / url.strip('/') / 'index.html')
+        assert len(detail.attrs('h1')) == 1
+        assert detail.attrs('html')[0]['lang'] == lang
+        assert [a['href'] for a in detail.attrs('link') if a.get('rel') == 'canonical'] == [DOMAIN+url]
+        assert {a['data-language']:a['href'] for a in detail.attrs('a') if 'data-language' in a} == {code:course_route(course[0],code) for code in LANGUAGES}
+        rates = [a for a in detail.attrs('input') if a.get('name') == 'course-rate']
+        assert [int(a['data-price']) for a in rates] == [opt[2] for opt in options(idx,lang)]
+        for rate in rates:
+            parsed=urlsplit(rate['value'])
+            query=parse_qs(parsed.query)
+            assert parsed.path==pre_route(lang) and query['curso']==['espanol'] and query['programa']==[course[0]]
+        assert any('data-course-enrol' in a for a in detail.attrs('a'))
+        assert all((ROOT / urlsplit(a['src']).path.lstrip('/')).is_file() for a in detail.attrs('img'))
+        assert any('cec-footer' in a.get('class','').split() for a in detail.attrs('footer'))
+
 sitemap = ET.parse(ROOT / 'sitemap.xml')
-assert {e.text for e in sitemap.findall('.//{*}loc')} == {*VERSIONS.values(), DOMAIN + '/comprar.html', *(DOMAIN + service_route(slug, lang) for slug in SERVICES for lang in LANGUAGES), *(DOMAIN + pre_route(lang) for lang in LANGUAGES), *(DOMAIN + contact_route(lang) for lang in LANGUAGES)}
+assert {e.text for e in sitemap.findall('.//{*}loc')} == {*VERSIONS.values(), DOMAIN + '/comprar.html', *(DOMAIN + service_route(slug, lang) for slug in SERVICES for lang in LANGUAGES), *(DOMAIN + pre_route(lang) for lang in LANGUAGES), *(DOMAIN + contact_route(lang) for lang in LANGUAGES), *(DOMAIN + course_route(c[0],lang) for lang in LANGUAGES for c in COURSES)}
 assert 'Sitemap: https://cecalicante.es/sitemap.xml' in (ROOT / 'robots.txt').read_text()
 print('PASS: public URLs, language hints, canonicals, schema, form target, sitemap and assets.')
 

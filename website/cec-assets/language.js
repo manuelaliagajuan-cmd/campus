@@ -9,6 +9,10 @@
     let lang = 'es';
     if (languages.has(parts[0]) && parts[0] !== 'es') lang = parts.shift();
     if (parts[0] === 'inscripciones' && languages.has(parts[1])) return {page:'inscripciones', lang:parts[1]};
+    if (parts.length === 3 && parts[0] === 'idiomas' && parts[1] === 'cursos' &&
+        ['profesional','refuerzo-espanol','dele','intensivo','particulares-presencial','particulares-online'].includes(parts[2])) {
+      return {page:parts.join('/'),lang};
+    }
     if (!parts.length) return {page:'home', lang};
     if (parts.length === 1 && (services.has(parts[0]) || ['contacto','inscripciones','thanks','gracias','gracias.html'].includes(parts[0]))) {
       return {page: ['gracias','gracias.html'].includes(parts[0]) ? 'thanks' : parts[0], lang};
@@ -21,6 +25,7 @@
     if (page === 'contacto') return prefix + '/contacto/';
     if (page === 'thanks') return lang === 'es' ? '/gracias' : prefix + '/thanks/';
     if (page === 'inscripciones') return '/inscripciones/' + (lang === 'es' ? '' : lang + '/');
+    if (page && page.startsWith('idiomas/cursos/')) return prefix + '/' + page + '/';
     if (services.has(page)) return prefix + '/' + page + '/';
     return null;
   }
@@ -76,3 +81,4 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', prepareLinks);
   else prepareLinks();
 })();
+

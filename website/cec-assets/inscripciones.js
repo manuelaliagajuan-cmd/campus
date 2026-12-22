@@ -9,6 +9,19 @@
   const params = new URLSearchParams(location.search);
   const course = params.get('curso');
   const stage = params.get('etapa');
+  const program = params.get('programa');
+  const selectedRate = params.get('tarifa');
+  const programs = {
+    profesional:['Español profesional','Presencial',['mes','trimestre']],
+    'refuerzo-espanol':['Refuerzo de español','Presencial',['mes','trimestre']],
+    dele:['Preparación DELE','Presencial',['mes','trimestre']],
+    intensivo:['Español intensivo','Presencial',['mes']],
+    'particulares-presencial':['Clases particulares de español','Presencial',['clase','5','8','12']],
+    'particulares-online':['Clases particulares de español','Online',['clase','5','8','12']]
+  };
+  const validProgram = course === 'espanol' && Object.hasOwn(programs,program);
+  const optionNames = {mes:'Mensual',trimestre:'Trimestral',clase:'Clase suelta',5:'Bono de 5 clases',8:'Bono de 8 clases',12:'Bono de 12 clases'};
+  const validRate = validProgram && programs[program][2].includes(selectedRate);
   const stages = {primaria: 'Primaria', eso: 'ESO', bachillerato: 'Bachillerato'};
   if (course === 'refuerzo' && Object.hasOwn(stages, stage)) {
     const select = form.elements.course;
@@ -25,6 +38,10 @@
     form.elements.mode.value = 'Presencial';
   } else if (course === 'espanol') {
     form.elements.type.value = 'Español';
+    if (validProgram) {
+      form.elements.mode.value = programs[program][1];
+      form.elements.notes.value = programs[program][0] + ' · ' + programs[program][1] + (validRate ? ' · ' + optionNames[selectedRate] : '');
+    }
   }
 
   const utmKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_id', 'utm_term',
@@ -41,6 +58,8 @@
     if (!/^\/inscripciones\/(?:[a-z-]+\/)?$/.test(destination.pathname)) continue;
     if (course === 'refuerzo' || course === 'espanol') destination.searchParams.set('curso', course);
     if (course === 'refuerzo' && Object.hasOwn(stages, stage)) destination.searchParams.set('etapa', stage);
+    if (validProgram) destination.searchParams.set('programa', program);
+    if (validRate) destination.searchParams.set('tarifa', selectedRate);
     for (const [key, value] of Object.entries(utm)) destination.searchParams.set(key, value);
     link.href = destination.href;
   }

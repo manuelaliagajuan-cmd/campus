@@ -9,6 +9,8 @@ from xml.etree import ElementTree as ET
 from localize import LANGUAGES, route
 from visit import ASSETS as VISIT_ASSETS, travel_guide
 from preinscripciones import CTA, HOME_ACTIONS, pre_route, render_pre, extra
+from catalog import COURSES, catalogue, course_route, detail
+from footer_copy import FOOTER
 
 PUBLIC = Path(__file__).resolve().parents[1]
 ASSETS = PUBLIC / 'cec-assets'
@@ -29,8 +31,8 @@ MAP = f'https://www.google.com/maps/search/?api=1&query={MAP_NAME}&query_place_i
 LOGO_VERSION = 'cec-45'
 SCRIPT_VERSION = 'cec-motion-1'
 CHROME_ASSETS = '\n'.join((
-    '<link rel="stylesheet" href="/cec-assets/site.css?v=cec-layout-2">',
-    '<script src="/cec-assets/language.js?v=cec-lang-2"></script>',
+    '<link rel="stylesheet" href="/cec-assets/site.css?v=cec-catalog-1">',
+    '<script src="/cec-assets/language.js?v=cec-lang-3"></script>',
     f'<script src="/cec-assets/site.js?v={SCRIPT_VERSION}" defer></script>',
 ))
 SERVICES = ('idiomas', 'refuerzo-academico', 'alquiler-de-aulas', 'sobre-nosotros', 'ingles')
@@ -199,11 +201,11 @@ def header(lang, current=''):
     current_page = ' aria-current="page"'
     nav = ''.join(
         f'<a href="{href}" hreflang="{lang}"'
-        f'{current_page if current == page else ""}>{escape(label)}</a>'
+        f'{current_page if (current == page or (page == "idiomas" and current.startswith("idiomas/cursos/"))) else ""}>{escape(label)}</a>'
         for page, href, label in links)
     selected_language = ' aria-current="page"'
     langs = ''.join(
-        f'<a href="{contact_route(locale) if current == "contacto" else pre_route(locale) if current == "inscripciones" else service_route(current, locale) if current in SERVICES else (current_url(current) if locale == lang and current else route(locale))}"'
+        f'<a href="{contact_route(locale) if current == "contacto" else pre_route(locale) if current == "inscripciones" else service_route(current, locale) if current in SERVICES else course_route(current.split("/")[-1], locale) if current.startswith("idiomas/cursos/") else (current_url(current) if locale == lang and current else route(locale))}"'
         f' data-language="{locale}" hreflang="{locale}" lang="{locale}"'
         f'{selected_language if locale == lang else ""}>'
         f'<bdi>{name}</bdi></a>'
@@ -319,17 +321,27 @@ def contact_document(lang):
 def footer(lang):
     t = TEXT[lang]
     home = route(lang)
-    legal = ''.join(f'<a href="{link}">{label}</a>' for link, label in zip(
+    hours, weekdays, saturday, find, information, phone, whatsapp, email, rights = FOOTER[lang]
+    legal = ''.join(f'<li><a href="{link}">{label}</a></li>' for link, label in zip(
         ['/aviso-legal', '/privacidad', '/cookies'], t['legal']))
-    return f'''<footer class="dark footer"><div class="wrap">
-  <div class="footer-inner">{logo(True, home)}<div class="footer-links">
-    <a href="https://www.instagram.com/cecalicante/">Instagram</a><a href="https://campus.cecalicante.es">{t['legal'][4]}</a>{legal}
-    <a href="https://speakyu.com/" target="_blank" rel="noopener noreferrer">Speakyu</a>
-    <a href="tel:{PHONE}">966 22 15 16</a><a href="mailto:{CONTACT}">{CONTACT}</a>
-    <button type="button" data-cookies-open>{t['legal'][3]}</button>
-  </div></div><p class="footer-legal">Centro de Estudios Campoamor · CEC Alicante</p>
-</div></footer>
-'''
+    return f'''<footer class="footer cec-footer"><div class="wrap">
+    <div class="cec-footer-grid">
+      <div class="cec-footer-brand">{logo(False, home)}
+        <h2>{hours}</h2><p>{weekdays}<br>{saturday}</p>
+        <div class="cec-footer-socials"><a href="https://www.instagram.com/cecalicante/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="https://campus.cecalicante.es" target="_blank" rel="noopener noreferrer">{t['legal'][4]} ↗</a></div>
+      </div>
+      <div class="cec-footer-contact"><h2>{find}</h2>
+        <address><a href="{contact_route(lang)}#como-llegar">{ADDRESS}<br>03009 Alicante, España</a></address>
+        <dl><div><dt>{phone}</dt><dd><a href="tel:{PHONE}" dir="ltr">+34 966 22 15 16</a></dd></div>
+        <div><dt>{whatsapp}</dt><dd><a href="https://wa.me/{PHONE[1:]}" target="_blank" rel="noopener noreferrer" dir="ltr">+34 966 22 15 16</a></dd></div>
+        <div><dt>{email}</dt><dd><a href="mailto:{CONTACT}" dir="ltr">{CONTACT}</a></dd></div></dl>
+      </div>
+      <div class="cec-footer-info"><h2>{information}</h2><ul>{legal}
+        <li><button type="button" class="footer-cookie" data-cookies-open>{t['legal'][3]}</button></li>
+        <li><a href="https://speakyu.com/" target="_blank" rel="noopener noreferrer">Speakyu ↗</a></li></ul>
+      </div>
+    </div><div class="cec-footer-bottom"><p>© 2026 Centro de Estudios Campoamor · CEC Alicante</p><p>{rights}</p></div>
+    </div></footer>'''
 
 
 def controls(lang):
@@ -408,7 +420,7 @@ def render_service(slug, lang='es'):
     template = template.replace('</head>', alternates + '\n</head>', 1)
     overrides = {
         'CEC_CHROME_ASSETS': CHROME_ASSETS + ('\n' + VISIT_ASSETS + '\n<link rel="stylesheet" href="/cec-assets/contact-layout.css?v=2">' if slug == 'alquiler-de-aulas' else ''), 'CEC_HEADER': header(lang, slug),
-        'CEC_FOOTER': footer(lang), 'CEC_CONTROLS': controls(lang),
+        'CEC_FOOTER': footer(lang), 'CEC_CONTROLS': controls(lang), 'CEC_CATALOG': catalogue(lang),
         'ENGLISH_WAITLIST_FORM': form(t, lang, english_waitlist=True),
         'RENTAL_FORM': form(t, lang, rental=True), 'REFUERZO_FORM': form(t, lang, refuerzo=True), 'CEC_GALLERY': gallery(t),
         'RENTAL_ROOMS': room(t, 1, renting=True) + room(t, 0, renting=True),
@@ -463,6 +475,13 @@ def build():
             target.mkdir(parents=True, exist_ok=True)
             (target / 'index.html').write_text(render_service(slug, lang))
 
+    for i, course in enumerate(COURSES):
+        for lang in LANGUAGES:
+            slug = course[0]
+            target = PUBLIC / course_route(slug, lang).strip('/')
+            target.mkdir(parents=True, exist_ok=True)
+            (target / 'index.html').write_text(detail(i, lang, header(lang, 'idiomas/cursos/'+slug), footer(lang), controls(lang), CHROME_ASSETS, DOMAIN))
+
     for lang in LANGUAGES:
         target = PUBLIC / pre_route(lang).strip('/')
         target.mkdir(parents=True, exist_ok=True)
@@ -500,6 +519,12 @@ def build():
         for alternate in (*LANGUAGES, 'x-default'):
             url = DOMAIN + pre_route('es' if alternate == 'x-default' else alternate)
             ET.SubElement(entry, f'{{{xhtml}}}link', rel='alternate', hreflang=alternate, href=url)
+    for course in COURSES:
+        for lang in LANGUAGES:
+            entry = ET.SubElement(sitemap, 'url')
+            ET.SubElement(entry, 'loc').text = DOMAIN + course_route(course[0], lang)
+            for code in (*LANGUAGES, 'x-default'):
+                ET.SubElement(entry, f'{{{xhtml}}}link', rel='alternate', hreflang=code, href=DOMAIN+course_route(course[0], 'es' if code == 'x-default' else code))
     ET.indent(sitemap)
     ET.ElementTree(sitemap).write(PUBLIC / 'sitemap.xml', encoding='utf-8', xml_declaration=True)
 

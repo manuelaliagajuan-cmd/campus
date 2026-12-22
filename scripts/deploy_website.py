@@ -26,11 +26,14 @@ ROOT = Path('website')
 sys.path.insert(0, str(ROOT / 'build'))
 from localize import LANGUAGES, route
 from build import SERVICES
+from catalog import COURSES, course_route
 
 LOCALE_DIRS = tuple(route(lang).strip('/') for lang in LANGUAGES if lang != 'es')
 PUBLIC_DIRS = ('cec-assets', 'refuerzo-academico', 'idiomas', 'alquiler-de-aulas', 'sobre-nosotros', 'inscripciones', 'inscripciones/en', 'ingles', 'contacto',
                *(f'inscripciones/{directory}' for directory in LOCALE_DIRS if directory != 'en'),
                *(part for directory in LOCALE_DIRS for part in (directory, directory + '/thanks', directory + '/contacto', *(f'{directory}/{slug}' for slug in SERVICES))))
+COURSE_PARENTS = tuple(route(lang).strip('/') + '/idiomas/cursos' if lang != 'es' else 'idiomas/cursos' for lang in LANGUAGES)
+PUBLIC_DIRS += (*COURSE_PARENTS, *(course_route(course[0], lang).strip('/') for lang in LANGUAGES for course in COURSES))
 LEGACY_ORIGINAL = {
     'aviso-legal': '08dd9a6ab5447212708619454bd561338229b8c3626bd2dc2ecb99b32b76ddf4',
     'gracias': '782fa77e536ec308556b198a401b4d3a43bf19cbd4001ea168dbb73741314c21',
@@ -59,7 +62,7 @@ def digest(data):
 
 def release_files():
     names = [CONTACT_ENDPOINT, ADDA_ENDPOINT, ERROR_ENDPOINT, SPANISH_PRICES, *OVERWRITTEN]
-    names += [f'{directory}/index.html' for directory in PUBLIC_DIRS[1:]]
+    names += [f'{directory}/index.html' for directory in PUBLIC_DIRS[1:] if directory not in COURSE_PARENTS]
     names += [p.as_posix() for p in (ROOT / 'cec-assets').iterdir()
               if p.suffix in {'.css', '.js', '.webp', '.svg', '.png', '.woff2', '.woff'}]
     names = [name.removeprefix('website/') for name in names]
@@ -303,3 +306,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+
