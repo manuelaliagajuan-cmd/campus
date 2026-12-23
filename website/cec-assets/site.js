@@ -38,6 +38,69 @@ function initCec() {
     if (!header.contains(event.target) && nav.classList.contains('open')) setMenu(false);
   });
 
+  // Preserve actual links and the existing locale routing; enhance every header.
+  const locale = document.documentElement.lang;
+  const serviceNames = {es:'Servicios',en:'Services',fr:'Services',ru:'Услуги',uk:'Послуги','zh-CN':'服务',ar:'الخدمات',hi:'सेवाएँ'};
+  const rental = [...nav.querySelectorAll('a')].find(a => new URL(a.href).pathname.endsWith('/alquiler-de-aulas/'));
+  if (rental) {
+    const services = document.createElement('details');
+    services.className = 'cec-services-menu';
+    const summary = document.createElement('summary');
+    summary.textContent = serviceNames[locale] || 'Services';
+    if (rental.hasAttribute('aria-current')) services.classList.add('current-service');
+    const panel = document.createElement('div');
+    panel.className = 'cec-services-options';
+    rental.before(services);
+    panel.append(rental);
+    services.append(summary,panel);
+    services.addEventListener('toggle',()=>{if(services.open) languages.open=false;});
+    languages.addEventListener('toggle',()=>{if(languages.open) services.open=false;});
+    document.addEventListener('click',event=>{if(!services.contains(event.target)) services.open=false;});
+    services.addEventListener('keydown',event=>{if(event.key==='Escape' && services.open){event.stopPropagation();services.open=false;summary.focus();}});
+    rental.addEventListener('click',()=>{services.open=false;});
+  }
+  const flag = code => {
+    const icon=document.createElement('span');
+    icon.className='cec-lang-flag';
+    icon.dataset.flag=code;
+    icon.setAttribute('aria-hidden','true');
+    return icon;
+  };
+  languages.querySelector('summary').prepend(flag(locale));
+  for (const link of languages.querySelectorAll('[data-language]')) link.prepend(flag(link.dataset.language));
+
+  const film = document.querySelector('.cec-hero-film');
+  if (film) {
+    const toggle=document.querySelector('.cec-film-toggle');
+    const sync=()=>{toggle.setAttribute('aria-label',film.paused?toggle.dataset.play:toggle.dataset.pause);toggle.firstElementChild.textContent=film.paused?'▶':'Ⅱ';};
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+    const start=()=>{if(!film.src) film.src=film.dataset.src;film.play().catch(sync);};
+    toggle.hidden=false;
+    film.muted=true;
+    film.addEventListener('play',sync);
+    film.addEventListener('pause',sync);
+    toggle.addEventListener('click',()=>film.paused?start():film.pause());
+    if(!reduced.matches && !navigator.connection?.saveData) start();
+    else sync();
+    reduced.addEventListener?.('change',event=>{if(event.matches)film.pause();});
+  }
+
+  for(const faq of document.querySelectorAll('.cec-faq-section')) {
+    const tabs=[...faq.querySelectorAll('[data-faq-tab]')];
+    const panels=[...faq.querySelectorAll('[data-faq-panel]')];
+    const select=tab=>{
+      tabs.forEach(b=>b.setAttribute('aria-pressed',String(b===tab)));
+      panels.forEach(panel=>{panel.hidden=panel.dataset.faqPanel!==tab.dataset.faqTab; if(panel.hidden)panel.querySelectorAll('details[open]').forEach(d=>d.open=false);});
+    };
+    if(tabs.length){faq.querySelector('.cec-faq-tabs').hidden=false;select(tabs[0]);tabs.forEach(tab=>tab.addEventListener('click',()=>select(tab)));}
+  }
+  for(const faq of document.querySelectorAll('.cec-faq-section,.idi-faq,.ref-faq,.rent-faq')){
+    faq.addEventListener('toggle',event=>{
+      const item=event.target;
+      if(item.tagName==='DETAILS' && item.open) faq.querySelectorAll('details[open]').forEach(other=>{if(other!==item)other.open=false;});
+    },true);
+  }
+
   const address = new URL(location.href);
   let currentSection = address.searchParams.get('section') || location.hash.slice(1);
   function scrollToSection(section, behavior) {
@@ -327,3 +390,4 @@ function initCec() {
 }
 
 if (!document.body?.hasAttribute('data-preview')) initCec();
+

@@ -11,6 +11,7 @@ from visit import ASSETS as VISIT_ASSETS, travel_guide
 from preinscripciones import CTA, HOME_ACTIONS, pre_route, render_pre, extra
 from catalog import COURSES, catalogue, course_route, detail
 from footer_copy import FOOTER
+from home_redesign import hero as film_hero, faq as home_faq, CONTACT_COPY
 
 PUBLIC = Path(__file__).resolve().parents[1]
 ASSETS = PUBLIC / 'cec-assets'
@@ -238,13 +239,7 @@ def body(lang):
 <a class="skip" href="#main">{t['skip']}</a>
 {header(lang)}
 <main id="main">
-  <section class="hero">
-    <div class="hero-copy"><p class="eyebrow">Campoamor · Alicante</p><h1 id="page-title" tabindex="-1">{t['hero']}</h1><p>{t['intro']}</p>
-      <div class="actions">{button(HOME_ACTIONS[lang][0], '#cursos', 'button button-cut')}{button(HOME_ACTIONS[lang][1], service_route('alquiler-de-aulas', lang), 'button outline')}</div>
-      {button(CTA[lang], pre_route(lang), 'text-link')}
-    </div>
-    <figure class="hero-image">{photo('recepcion-iluminada', t['hero_alt'], hero=True)}</figure>
-  </section>
+  {film_hero(lang, service_route)}
   <section class="wrap section" id="cursos">
     <div class="section-head"><h2>{t['areas']}</h2></div>
     <div class="cards">{''.join(card(t, i, lang) for i in range(3))}</div>
@@ -262,6 +257,7 @@ def body(lang):
     <div class="about-grid"><div><p class="eyebrow">{t['nav'][3]}</p><h2>{t['about_title']}</h2><p>{t['about_copy']}</p><div class="actions"><a class="button" href="{service_route('sobre-nosotros', lang)}" hreflang="{lang}">{ABOUT_BUTTONS[lang]}</a></div></div>
     <figure class="founder"><div class="image-frame">{photo('languages', founder)}</div><figcaption>{founder}</figcaption></figure></div>
   </section>
+  {home_faq(lang, t, service_route)}
   {contact_section(lang)}
 </main>
 {footer(lang)}
@@ -270,12 +266,15 @@ def body(lang):
 '''
 
 
-def location_section(lang):
+def map_iframe(t):
+    return f'<iframe class="location-map" title="{escape(t["visit"])} · Centro de Estudios Campoamor" src="{escape(MAP_EMBED)}" width="360" height="250" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>'
+
+def location_section(lang, map_in_contact=False):
     t = TEXT[lang]
     guide = travel_guide(lang, MAP_PLACE_ID).replace('<h4>', '<h3>').replace('</h4>', '</h3>')
     return f'''<section class="section contact-location" aria-labelledby="como-llegar"><div class="wrap">
-  <div class="contact-location-intro"><div><h2 id="como-llegar">{t['visit']}</h2><address>{ADDRESS}<br>03009 Alicante, España</address><p>{t['location']}</p>{button(t['map'], escape(MAP), 'button', 'target="_blank" rel="noopener"')}</div>
-  <iframe class="location-map" title="{escape(t['visit'])} · Centro de Estudios Campoamor" src="{escape(MAP_EMBED)}" width="360" height="250" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+  <div class="contact-location-intro{' contact-location-text' if map_in_contact else ''}"><div><h2 id="como-llegar">{t['visit']}</h2><address>{ADDRESS}<br>03009 Alicante, España</address><p>{t['location']}</p>{'' if map_in_contact else button(t['map'], escape(MAP), 'button', 'target="_blank" rel="noopener"')}</div>
+  {'' if map_in_contact else map_iframe(t)}</div>
   {guide}
 </div></section>'''
 
@@ -285,13 +284,14 @@ def contact_section(lang, standalone=False):
     wa = 'https://wa.me/' + PHONE[1:] + '?text=' + quote(t['whatsapp_text'])
     title_tag = 'h1' if standalone else 'h2'
     title_attrs = ' id="page-title" tabindex="-1"' if standalone else ''
-    return f'''<section class="section contact contact-main" id="contacto"><span id="faqs"></span><div class="wrap contact-grid">
-    <div><p class="eyebrow">{t['nav'][4]}</p><{title_tag}{title_attrs}>{t['contact_title']}</{title_tag}><p>{t['contact_copy']}</p>
-      <div class="contact-tools">{button(t['whatsapp'],wa,'text-link')}<p><a href="tel:{PHONE}">966 22 15 16</a><a href="mailto:{CONTACT}">{CONTACT}</a></p></div>
+    return f'''<section class="section contact contact-main" id="contacto"><div class="wrap contact-grid">
+    <div class="cec-contact-panel"><p class="eyebrow">{t['nav'][4]}</p><{title_tag}{title_attrs}>{t['contact_title']}</{title_tag}><p>{CONTACT_COPY[lang]}</p>
+      <div class="contact-tools"><p><a href="tel:{PHONE}">+34 966 22 15 16</a><a href="mailto:{CONTACT}">{CONTACT}</a></p>{button(t['whatsapp'],wa,'button cec-contact-wa', 'target="_blank" rel="noopener"')}</div>
+      <div class="cec-contact-map">{map_iframe(t)}{button(t['visit'],escape(MAP),'cec-contact-directions', 'target="_blank" rel="noopener"')}</div><address>{ADDRESS}<br>03009 Alicante, España</address>
     </div>
     {form(t, lang)}
   </div></section>
-{location_section(lang)}'''
+{location_section(lang, map_in_contact=True)}'''
 
 
 def contact_document(lang):
@@ -306,9 +306,9 @@ def contact_document(lang):
 <link rel="canonical" href="{DOMAIN}{contact_route(lang)}">
 {alternates}<link rel="alternate" hreflang="x-default" href="{DOMAIN}/contacto/">
 <link rel="icon" href="/cec-assets/favicon.png">
-{CHROME_ASSETS}
+{CHROME_ASSETS.replace("cec-catalog-1", "cec-film-1").replace("cec-motion-1", "cec-film-1")}
 {VISIT_ASSETS}
-<link rel="stylesheet" href="/cec-assets/contact-layout.css?v=2">
+<link rel="stylesheet" href="/cec-assets/contact-layout.css?v=3">
 </head><body id="top">
 <a class="skip" href="#main">{t['skip']}</a>
 {header(lang, 'contacto')}
@@ -406,9 +406,9 @@ def document(lang):
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 {head(lang)}
 <link rel="icon" href="{asset('favicon.png')}">
-{CHROME_ASSETS}
+{CHROME_ASSETS.replace("cec-catalog-1", "cec-film-1").replace("cec-motion-1", "cec-film-1")}
 {VISIT_ASSETS}
-<link rel="stylesheet" href="/cec-assets/contact-layout.css?v=2">
+<link rel="stylesheet" href="/cec-assets/contact-layout.css?v=3">
 </head><body id="top">{body(lang)}</body></html>'''
 
 

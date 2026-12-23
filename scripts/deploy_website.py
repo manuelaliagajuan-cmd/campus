@@ -64,7 +64,7 @@ def release_files():
     names = [CONTACT_ENDPOINT, ADDA_ENDPOINT, ERROR_ENDPOINT, SPANISH_PRICES, *OVERWRITTEN]
     names += [f'{directory}/index.html' for directory in PUBLIC_DIRS[1:] if directory not in COURSE_PARENTS]
     names += [p.as_posix() for p in (ROOT / 'cec-assets').iterdir()
-              if p.suffix in {'.css', '.js', '.webp', '.svg', '.png', '.woff2', '.woff'}]
+              if p.suffix in {'.css', '.js', '.webp', '.svg', '.png', '.woff2', '.woff', '.mp4'}]
     names = [name.removeprefix('website/') for name in names]
     files = {name: (ROOT / name).read_bytes() for name in names}
     return dict(sorted(files.items(), key=lambda entry: (entry[0] not in {CONTACT_ENDPOINT, SPANISH_PRICES}, entry[0] == 'index.html', entry[0])))

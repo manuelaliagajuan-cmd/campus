@@ -323,3 +323,57 @@ dialog::backdrop{background:#212a5edb}
 .cec-footer-bottom p{font-size:.75rem;color:var(--mid)}
 @media(max-width:850px){.cec-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}.cec-footer-info{grid-column:1/-1}.cec-footer-info ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:510px){.cec-footer-grid{grid-template-columns:1fr;gap:32px}.cec-footer-info{grid-column:auto}.cec-footer-info ul{grid-template-columns:1fr}.cec-footer-contact,.cec-footer-info{padding-top:0}.cec-footer-bottom{flex-direction:column;gap:4px;padding-bottom:70px}}
+
+/* CEC film-first homepage, localized navigation and FAQ. */
+.cec-header .language summary{display:flex;align-items:center;justify-content:center;gap:.45rem;padding:.45rem .65rem;background:#f7f7fa;border:1px solid var(--line);border-radius:8px;white-space:nowrap}
+.cec-header .language-options{min-width:172px;border-radius:8px;padding:5px}
+.cec-header .language-options a{gap:.7rem;border-radius:4px}
+.cec-lang-flag{display:inline-block;width:25px;height:17px;flex:none;border-radius:3px;background-size:cover;background-position:center;box-shadow:0 0 0 1px #212a5e15}
+.cec-services-menu{position:relative;border:0;padding:0;white-space:nowrap}
+.cec-services-menu summary{list-style:none;padding:.75rem .4rem;display:flex;align-items:center;gap:6px;min-height:44px}
+.cec-services-menu summary::-webkit-details-marker{display:none}
+.cec-services-menu summary::after{content:"";width:6px;height:6px;border-bottom:1.6px solid currentColor;border-right:1.6px solid currentColor;transform:rotate(45deg);margin-top:-3px}
+.cec-services-menu[open] summary::after{transform:rotate(225deg);margin-top:3px}
+.cec-services-menu.current-service summary,.cec-services-menu[open] summary{background:var(--wash)}
+.cec-services-options{position:absolute;inset-block-start:100%;inset-inline-start:0;background:white;min-width:195px;border:1px solid var(--line);border-radius:6px;box-shadow:0 8px 20px #212a5e20;padding:5px;z-index:5}
+.cec-services-options a{display:block;text-decoration:none;padding:.8rem;border-radius:3px}
+.cec-services-options a:hover,.cec-services-options a[aria-current]{background:var(--wash)}
+.cec-film-hero{position:relative;isolation:isolate;min-height:clamp(530px,72vh,780px);display:flex;align-items:end;overflow:hidden;background:var(--blue) url('/cec-assets/alicante-centro.webp') center/cover no-repeat;color:#fff}
+.cec-hero-film,.cec-hero-shade{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cec-hero-film{object-fit:cover;z-index:-2}
+.cec-hero-shade{z-index:-1;background:linear-gradient(90deg,rgba(17,24,61,.87) 0%,rgba(17,24,61,.55) 42%,rgba(17,24,61,.05) 100%),linear-gradient(0deg,#151b3d78,transparent 50%)}
+.cec-film-content{width:100%;padding-block:clamp(48px,8vw,100px)}
+.cec-film-copy{max-width:760px}
+.cec-film-copy h1{max-width:14ch;line-height:1.04;font-size:clamp(2.6rem,5.4vw,5rem);margin:.32em 0 .45em;text-shadow:0 2px 24px #12183b4f}
+.cec-film-primary{background:white;color:var(--blue);border-color:white;min-height:52px;padding-inline:1.25rem}
+.cec-film-primary:hover{background:#e8eaf3;color:var(--blue)}
+.cec-film-primary span{font-size:1.2rem}
+.cec-film-secondary{display:flex;align-items:center;justify-content:space-between;gap:1rem;width:min(100%,600px);padding:1rem 1.15rem;margin-top:1.7rem;background:#202a5e99;border-inline-start:3px solid white;text-decoration:none;backdrop-filter:blur(8px)}
+.cec-film-secondary>span{font-size:clamp(1.12rem,2vw,1.5rem);font-weight:800;line-height:1.25}
+.cec-film-secondary small{font-size:.77rem;white-space:normal}
+.cec-film-secondary:hover{background:#212a5edb}
+.cec-film-toggle{position:absolute;bottom:1.1rem;inset-inline-end:1.2rem;border:1px solid #fff9;border-radius:50%;width:46px;height:46px;color:white;background:#212a5e90;display:grid;place-items:center;font-size:1rem}
+.cec-film-hero :focus-visible{outline-color:white}
+.cec-faq-section{background:#f4f5f8}
+.cec-faq-section h2{margin-bottom:1.8rem}
+.cec-faq-tabs{display:flex;flex-wrap:wrap;gap:.55rem;border-bottom:1px solid var(--line);padding-bottom:1.1rem;margin-bottom:.6rem}
+.cec-faq-tabs button{font-weight:700;text-align:start;padding:.75rem 1rem;border:1px solid var(--line);background:white;border-radius:5px;font-size:.88rem;min-height:44px}
+.cec-faq-tabs button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:white}
+:is(.cec-faq-panel,.idi-faq,.ref-faq,.rent-faq) details{border:0;border-bottom:1px solid var(--line);padding:0!important}
+:is(.cec-faq-panel,.idi-faq,.ref-faq,.rent-faq) details summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:1.2rem;padding:1.1rem 0;font-size:clamp(1rem,1.5vw,1.16rem);line-height:1.4}
+:is(.cec-faq-panel,.idi-faq,.ref-faq,.rent-faq) details summary::-webkit-details-marker{display:none}
+:is(.cec-faq-panel,.idi-faq,.ref-faq,.rent-faq) details summary::after{content:"+";display:grid;place-items:center;border-radius:50%;width:34px;height:34px;flex:none;background:#e4e6f0;color:var(--blue);font-size:1.3rem;font-weight:400}
+:is(.cec-faq-panel,.idi-faq,.ref-faq,.rent-faq) details[open] summary::after{content:"−";background:var(--blue);color:white}
+:is(.cec-faq-panel,.idi-faq,.ref-faq,.rent-faq) details p{max-width:76ch;padding:0 0 1.2rem;margin:0;line-height:1.65}
+@media(min-width:1101px){.cec-header .nav{gap:clamp(8px,1vw,18px)}}
+@media(max-width:1100px){.cec-services-menu{width:100%}.cec-services-options{position:static;box-shadow:none;border:0;padding-inline-start:1rem}.cec-services-menu summary{padding-inline:0}.cec-services-menu.current-service summary{padding-inline:.4rem}}
+@media(max-width:680px){.cec-film-hero{min-height:620px;align-items:end}.cec-hero-shade{background:linear-gradient(0deg,#151b3df2 0%,#151b3d99 50%,#151b3d15 100%)}.cec-film-content{padding-block:35px 75px}.cec-film-copy h1{font-size:clamp(2.5rem,10vw,3.8rem)}.cec-film-secondary{display:grid;gap:.35rem;margin-top:1.2rem}.cec-faq-tabs{gap:.45rem}.cec-faq-tabs button{padding:.65rem .8rem}.cec-film-toggle{bottom:12px}}
+@media(prefers-reduced-motion:reduce){.cec-film-hero *{animation:none!important;transition:none!important}}
+.cec-lang-flag[data-flag="es"]{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAbCAMAAAA5zj1cAAAApVBMVEX6vQCtFRnBPxP3tgCkSRTxsQC9miCtkjL3ugDcdwrVkwndpwauUEi3k3ecLQyvGx01YomtXy3Zhha+gw+4LiCzn4jKeBKyYgjmoAOkXUK/RhC1kJmmKh+0oKCbYwN5OAWWHxSVi0HypQNcdGsDAgC9g1j6vgSWhnLfsSXCn169cE24eBuaNwzQaiOYagW8bxWIOhqoKhPLdq4yUHR+UgVZLWaBHkAs3esWAAAAk0lEQVQ4y+WTVxLDIAxESQwBAwb33tKc3sv9j5YbWJp8JvurNzsrzYpMkCI/BU6RIt9phqIcJSOpEGBu7c2WA+iXOWmbtTmTACh42PdelSgwp+d2nXdvTjuAc3X5vL6qJo4XQEZ9qd8PXaR7yDE5GFOf6XbNRrmB8cgcKaUraJm5z4NiE4RLH3FyIUaG6Pb85XN9AIg9CvrV7UGSAAAAAElFTkSuQmCC)}
+.cec-lang-flag[data-flag="en"]{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAUCAMAAADImI+JAAAANlBMVEX////w8vfyxcx8jbJCWpAOLHFVa5sBIWnIEC7WTGLnv8qAkLTheYpecqHx0digrMfz3+T21dqBS5WQAAAApUlEQVQoz8WTyxpFMAyEpyqOuhTv/7IntImmurAzC59kfsIIhA5wnn6iASMLgzbIT2Fk6joUaAUKBsiJm+kJ0iyuR1mQBam8Cex1dINkZ6EesSZwrR8JfdYWl7AcbCRw5ypytYmPpy6w3X6jL8HXL6PxOODgTPYEcnXmFe94cuBsdJzwpIFrRwK3WPkJLQqL2aUoUVisXjOvLizWWNyMVljrV0gz/wdhEi0lRIbcAAAAAElFTkSuQmCC)}
+.cec-lang-flag[data-flag="fr"]{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAbBAMAAAD8PtBdAAAAD1BMVEUAJlT////OESbvr7aqtsYrjF9NAAAAGUlEQVQoz2NgAAMWQTAwUgIDhlHBUUG8ggBpKyX5efKDZQAAAABJRU5ErkJggg==)}
+.cec-lang-flag[data-flag="ru"]{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAbAgMAAABzfiX9AAAACVBMVEUAOabVKx7///95ANL1AAAAFUlEQVQY02NYBQcMtGLSAYTCAa2YAJQLWaccQRfwAAAAAElFTkSuQmCC)}
+.cec-lang-flag[data-flag="uk"]{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAbAgMAAABzfiX9AAAACVBMVEUAW7v/1QCAmF1B+3A0AAAAFUlEQVQY02NgGFxgFRwwhMLBYGACAOpnMc9afqfwAAAAAElFTkSuQmCC)}
+.cec-lang-flag[data-flag="zh-CN"]{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAbCAMAAAA5zj1cAAAAOVBMVEXuHCX3jRL//wDuISPyURvvLCH6ugrwPh7xSRz0ZxjwNyD1ehX+6QP7wgn/+AH5ow793wX3lhHzXBqicYSuAAAAX0lEQVQYGe3BSRKCQBAAweplVgYB//9YY/QMdHgmk7+kxB1janvhhjD5mzvD+XHn3CKbriIJsG3lXMqqOipTMa4MVSegvo5d+KqdC61gwmQ5GyG9E+ALMS0XYhKPR9wHPPwBnsz8tAoAAAAASUVORK5CYII=)}
+.cec-lang-flag[data-flag="hi"]{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAbBAMAAAD8PtBdAAAAMFBMVEUEajj/aCD////f3/GpqNhPTa7MzOiOjMthX7f5+fxubLyFg8b4+Py+veF1dMD9/f41r+HyAAAATElEQVQoz2MQxAIYhoqgEhRoloZPgrHhgqZuKcEYgotNnK3QBfXb/J5koAsq722NuG2Ern2Z95YsDDOLTZzNMQRPuKX0YAiiuHMoAwA5/S6KfoLQ6QAAAABJRU5ErkJggg==)}
+.cec-lang-flag[data-flag="ar"]{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAbCAMAAAA5zj1cAAAAQlBMVEUAVDBvnoohakoTYD9bkHkGWDU7e2ACVTFDgWaBq5kmbU95pZJRinFVjXU1d1pLhm2Os6OiwbMtclRkl4EKWje50MYuwG0pAAAAnklEQVQ4y+XTuQ4DMQgEULABj+9r9/9/NV0qK0qRajP1k9AgoEBfJdBDoRJdpD5cpEtTUtJ0HWEraXNp1sCoq0ssUo/QbY3ZyoZUKa5ice9H2GXbkI6SknCrSFHkCCtszlmQMTJ2he98Hg0Doy1nc9y5GXuzcoQ2B3oemfdwbQgyO3feYwruIu+8Nu8V60FHoZ/K+BzfueOUf3iFH8EXincH0Y/Lci4AAAAASUVORK5CYII=)}
