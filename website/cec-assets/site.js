@@ -1,8 +1,102 @@
+// Shared contact strip and enquiry dialog, localized to the current page.
+function initCecSignup(header) {
+  if (!header || header.querySelector('.cec-contact-strip')) return;
+  const lang = document.documentElement.lang || 'es';
+  const copy = {
+    es:['Inscríbete','Solicita información','Nombre completo','Correo electrónico','País / prefijo','Teléfono','Mensaje (opcional)','Cuéntanos qué curso o servicio te interesa…','Utilizaremos tus datos para responder a tu consulta.','He leído y acepto la','política de privacidad','Enviar consulta','Enviando…','¡Gracias! Hemos recibido tu consulta.','No se ha podido confirmar el envío. Inténtalo de nuevo o escríbenos por correo.','Cerrar','Otro prefijo','Prefijo internacional'],
+    en:['Sign up','Request information','Full name','Email','Country / dialling code','Phone','Message (optional)','Tell us which course or service interests you…','We will use your data to respond to your enquiry.','I have read and accept the','privacy policy','Send enquiry','Sending…','Thank you! We have received your enquiry.','We could not confirm sending. Please try again or email us.','Close','Other dialling code','International dialling code'],
+    fr:['Inscrivez-vous','Demander des informations','Nom complet','E-mail','Pays / indicatif','Téléphone','Message (facultatif)','Indiquez le cours ou service qui vous intéresse…','Nous utiliserons vos données pour répondre à votre demande.','J’ai lu et j’accepte la','politique de confidentialité','Envoyer la demande','Envoi…','Merci ! Nous avons reçu votre demande.','L’envoi n’a pas pu être confirmé. Réessayez ou écrivez-nous.','Fermer','Autre indicatif','Indicatif international'],
+    ru:['Записаться','Запросить информацию','Полное имя','Электронная почта','Страна / код','Телефон','Сообщение (необязательно)','Расскажите, какой курс или услуга вас интересует…','Мы используем ваши данные для ответа на запрос.','Я прочитал(а) и принимаю','политику конфиденциальности','Отправить запрос','Отправка…','Спасибо! Мы получили ваш запрос.','Не удалось подтвердить отправку. Повторите попытку или напишите нам.','Закрыть','Другой код','Международный код'],
+    ar:['سجّل الآن','طلب معلومات','الاسم الكامل','البريد الإلكتروني','الدولة / مفتاح الاتصال','الهاتف','الرسالة (اختياري)','أخبرنا بالدورة أو الخدمة التي تهمك…','سنستخدم بياناتك للرد على استفسارك.','قرأت وأوافق على','سياسة الخصوصية','إرسال الاستفسار','جارٍ الإرسال…','شكراً! لقد تلقينا استفسارك.','تعذر تأكيد الإرسال. حاول مجدداً أو راسلنا.','إغلاق','مفتاح آخر','مفتاح الاتصال الدولي'],
+    hi:['नाम लिखाएँ','जानकारी का अनुरोध','पूरा नाम','ईमेल','देश / डायलिंग कोड','फ़ोन','संदेश (वैकल्पिक)','बताएँ कि आप किस पाठ्यक्रम या सेवा में रुचि रखते हैं…','हम आपके प्रश्न का उत्तर देने के लिए आपके डेटा का उपयोग करेंगे।','मैंने पढ़ी और स्वीकार की है','गोपनीयता नीति','अनुरोध भेजें','भेज रहे हैं…','धन्यवाद! आपका अनुरोध प्राप्त हुआ।','भेजने की पुष्टि नहीं हुई। फिर कोशिश करें या हमें ईमेल करें।','बंद करें','अन्य कोड','अंतरराष्ट्रीय डायलिंग कोड'],
+    uk:['Записатися','Запитати інформацію','Повне ім’я','Електронна пошта','Країна / код','Телефон','Повідомлення (необов’язково)','Розкажіть, який курс або послуга вас цікавить…','Ми використаємо ваші дані для відповіді на запит.','Я прочитав(-ла) і приймаю','політику конфіденційності','Надіслати запит','Надсилання…','Дякуємо! Ми отримали ваш запит.','Не вдалося підтвердити надсилання. Спробуйте ще раз або напишіть нам.','Закрити','Інший код','Міжнародний код'],
+    'zh-CN':['报名','咨询课程信息','姓名','电子邮箱','国家 / 区号','电话号码','留言（选填）','告诉我们您感兴趣的课程或服务…','我们将使用您的信息回复咨询。','我已阅读并同意','隐私政策','发送咨询','发送中…','谢谢！我们已收到您的咨询。','无法确认发送。请重试或发送电子邮件。','关闭','其他区号','国际区号']
+  }[lang] || ['Sign up','Request information','Full name','Email','Country / dialling code','Phone','Message (optional)','Tell us which course or service interests you…','We will use your data to respond to your enquiry.','I have read and accept the','privacy policy','Send enquiry','Sending…','Thank you! We have received your enquiry.','Could not confirm sending. Please try again or email us.','Close','Other dialling code','International dialling code'];
+  const [signup,title,name,email,country,phone,message,placeholder,privacy,consent,policy,send,sending,success,error,close,other,international] = copy;
+  const strip = document.createElement('div');
+  strip.className = 'cec-contact-strip';
+  strip.innerHTML = '<div class="wrap cec-contact-strip-inner"><a class="cec-strip-phone" href="tel:+34966221516" dir="ltr">+34 966 22 15 16</a><a class="cec-strip-email" href="mailto:info@cecalicante.es" dir="ltr">info@cecalicante.es</a><button type="button" class="cec-signup-trigger" aria-haspopup="dialog" aria-controls="cec-signup-dialog"></button></div>';
+  header.prepend(strip);
+  const trigger = strip.querySelector('button');
+  trigger.textContent = signup;
+  const dialog = document.createElement('dialog');
+  dialog.id = 'cec-signup-dialog';
+  dialog.className = 'cec-signup-dialog';
+  dialog.setAttribute('aria-labelledby','cec-signup-title');
+  dialog.innerHTML = `
+    <div class="cec-signup-heading"><h2 id="cec-signup-title"></h2><button type="button" class="cec-signup-close">×</button></div>
+    <form class="cec-signup-form" action="/contacto.php" method="post">
+      <input type="hidden" name="_lang"><input type="hidden" name="Motivo" value="signup-interest">
+      <input type="hidden" name="Telefono"><div hidden><input name="_honey" tabindex="-1" autocomplete="off"></div>
+      <div class="cec-signup-grid">
+        <label><span data-copy="name"></span><input name="Nombre" autocomplete="name" maxlength="120" required></label>
+        <label><span data-copy="email"></span><input name="email" type="email" autocomplete="email" maxlength="254" required dir="ltr"></label>
+        <label><span data-copy="country"></span><select id="cec-signup-prefix" required autocomplete="tel-country-code"></select></label>
+        <label><span data-copy="phone"></span><input id="cec-signup-phone" type="tel" autocomplete="tel-national" inputmode="tel" maxlength="30" required dir="ltr"></label>
+        <label class="cec-other-prefix" hidden><span data-copy="international"></span><input id="cec-signup-other" type="tel" inputmode="tel" maxlength="5" pattern="\\+[0-9]{1,4}" placeholder="+34" dir="ltr"></label>
+        <label class="cec-signup-wide"><span data-copy="message"></span><textarea name="Mensaje" rows="4" maxlength="3000"></textarea></label>
+      </div>
+      <p class="cec-signup-privacy"></p>
+      <label class="cec-signup-consent"><input type="checkbox" name="Acepta_Privacidad" value="Sí" required><span><span data-copy="consent"></span> <a href="/privacidad" target="_blank" rel="noopener" data-copy="policy"></a> *</span></label>
+      <p class="cec-signup-status" role="status" hidden></p><p class="cec-signup-error" role="alert" hidden></p>
+      <div class="cec-signup-actions"><button type="submit" class="cec-signup-send"><span></span><span aria-hidden="true">→</span></button></div>
+    </form>`;
+  document.body.append(dialog);
+  dialog.querySelector('h2').textContent=title;
+  const dismiss = dialog.querySelector('.cec-signup-close');
+  dismiss.setAttribute('aria-label',close);
+  const form=dialog.querySelector('form');
+  form.elements._lang.value=lang;
+  const fields={name:name+' *',email:email+' *',country:country+' *',phone:phone+' *',message,international:international+' *',consent,policy};
+  dialog.querySelectorAll('[data-copy]').forEach(node=>node.textContent=fields[node.dataset.copy]);
+  form.elements.Mensaje.placeholder=placeholder;
+  dialog.querySelector('.cec-signup-privacy').textContent=privacy;
+  const submit=dialog.querySelector('.cec-signup-send');
+  submit.firstElementChild.textContent=send;
+  const status=dialog.querySelector('.cec-signup-status'), failure=dialog.querySelector('.cec-signup-error');
+  failure.textContent=error;
+  const prefix=dialog.querySelector('#cec-signup-prefix'), number=dialog.querySelector('#cec-signup-phone'), custom=dialog.querySelector('#cec-signup-other');
+  const codes={ES:'34',GB:'44',FR:'33',DE:'49',IT:'39',PT:'351',NL:'31',BE:'32',CH:'41',AT:'43',IE:'353',PL:'48',RO:'40',UA:'380',RU:'7',BY:'375',CN:'86',IN:'91',PK:'92',US:'1',CA:'1',MX:'52',AR:'54',CO:'57',CL:'56',PE:'51',EC:'593',VE:'58',BR:'55',MA:'212',DZ:'213',TN:'216',EG:'20',SA:'966',AE:'971',QA:'974',TR:'90',IL:'972',JP:'81',KR:'82',AU:'61',NZ:'64',SE:'46',NO:'47',DK:'45',FI:'358',CZ:'420',HU:'36',GR:'30',BG:'359',SK:'421',HR:'385',LT:'370',LV:'371',EE:'372',IS:'354',LU:'352',ZA:'27',NG:'234',KE:'254',GH:'233',SN:'221',BD:'880',PH:'63',ID:'62',VN:'84',TH:'66',SG:'65',MY:'60',HK:'852',TW:'886'};
+  let countries;
+  try {countries=new Intl.DisplayNames([lang],{type:'region'});} catch {}
+  const entries=Object.entries(codes).map(([region,code])=>[region,code,countries?.of(region)||region]).sort((a,b)=>a[2].localeCompare(b[2],lang));
+  for (const [region,code,label] of entries) prefix.add(new Option(label+' (+'+code+')',region,false,region==='ES'));
+  prefix.add(new Option(other,'other'));
+  prefix.addEventListener('change',()=>{custom.parentElement.hidden=prefix.value!=='other';custom.required=prefix.value==='other';});
+  const show=()=>{if(!dialog.open){dialog.showModal();form.querySelector('[name=Nombre]').focus();}};
+  trigger.addEventListener('click',show);
+  dismiss.addEventListener('click',()=>dialog.close());
+  dialog.addEventListener('click',event=>{if(event.target===dialog){const rect=dialog.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)dialog.close();}});
+  dialog.addEventListener('close',()=>trigger.focus({preventScroll:true}));
+  form.addEventListener('submit',async event=>{
+    event.preventDefault();
+    if(submit.disabled)return;
+    const raw=number.value.trim();
+    const digits=raw.replace(/[^0-9]/g,'');
+    if(digits.length<5 || digits.length>15 || !/^[+0-9 ()-]+$/.test(raw)){number.setCustomValidity(phone);number.reportValidity();return;}
+    const dial=prefix.value==='other'?custom.value.trim():'+'+codes[prefix.value];
+    form.elements.Telefono.value=raw.startsWith('+')?'+'+digits:dial+' '+digits;
+    submit.disabled=true;failure.hidden=true;status.hidden=false;status.textContent=sending;
+    const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),15000);
+    try {
+      const response=await fetch(form.action,{method:'POST',headers:{Accept:'application/json'},body:new URLSearchParams(new FormData(form)),signal:controller.signal});
+      const result=await response.json();
+      if(!response.ok||result.ok!==true)throw Error();
+      form.reset();custom.parentElement.hidden=true;custom.required=false;
+      status.textContent=success;
+    } catch {status.hidden=true;failure.hidden=false;}
+    finally {clearTimeout(timer);submit.disabled=false;}
+  });
+  number.addEventListener('input',()=>number.setCustomValidity(''));
+}
+
 function initCec() {
   const root = document.documentElement;
   root.classList.add('js');
   const preview = document.body.hasAttribute('data-preview');
   const header = document.querySelector('.cec-header');
+  if (!header) return;
+  initCecSignup(header);
   const menu = header.querySelector('.menu-toggle');
   const nav = header.querySelector('#nav');
   const languages = header.querySelector('.language');
