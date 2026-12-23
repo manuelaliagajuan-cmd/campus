@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DOMAIN = 'https://cecalicante.es'
 sys.path.insert(0, str(ROOT / 'build'))
 from localize import LANGUAGES, route
+from legal_copy import LEGAL_SLUGS, legal_route
 from build import MAP_FEATURE_ID, MAP_PLACE_ID, WAITLIST_LEVELS, contact_route, service_route, SERVICES, pre_route
 from catalog import COURSES, course_route, options
 
@@ -184,6 +185,19 @@ english = Page(ROOT / 'ingles/index.html')
 assert [a['action'] for a in english.attrs('form')] == ['/contacto.php']
 assert any(a.get('name') == 'Motivo' and a.get('value') == 'waitlist-english' for a in english.attrs('input'))
 
+
+for slug in LEGAL_SLUGS:
+    for lang in LANGUAGES:
+        url = legal_route(slug, lang)
+        path = ROOT / (f'{slug}.html' if lang == 'es' else url.strip('/') + '/index.html')
+        page = Page(path)
+        assert page.attrs('html')[0]['lang'] == lang
+        assert len(page.attrs('h1')) == 1
+        assert [a['href'] for a in page.attrs('link') if a.get('rel') == 'canonical'] == [DOMAIN + url]
+        assert {a['hreflang']: a['href'] for a in page.attrs('link') if a.get('rel') == 'alternate'} == {locale: DOMAIN + legal_route(slug, 'es' if locale == 'x-default' else locale) for locale in (*LANGUAGES, 'x-default')}
+        assert {a['data-language']: a['href'] for a in page.attrs('a') if 'data-language' in a} == {locale: legal_route(slug, locale) for locale in LANGUAGES}
+        assert all(any(a.get('href') == legal_route(other,lang) for a in page.attrs('a')) for other in LEGAL_SLUGS)
+        assert len([a for a in page.attrs('aside') if a.get('id') == 'cookies-panel']) == 1
 
 for path in ('cookies', 'privacidad'):
     legal = Page(ROOT / f'{path}.html')

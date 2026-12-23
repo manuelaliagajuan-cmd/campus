@@ -2,6 +2,7 @@
   const key = 'cec-language';
   const languages = new Set(['es','en','fr','ru','ar','hi','uk','zh-cn']);
   const services = new Set(['idiomas','ingles','refuerzo-academico','alquiler-de-aulas','sobre-nosotros','servicios','asesoramiento-legal']);
+  const legal = new Set(['aviso-legal','privacidad','cookies']);
   const url = new URL(location.href);
   const normalise = value => String(value || '').toLowerCase();
   function routeInfo(path) {
@@ -14,6 +15,7 @@
       return {page:parts.join('/'),lang};
     }
     if (!parts.length) return {page:'home', lang};
+    if (parts.length === 1 && legal.has(parts[0].replace(/\.html$/, ''))) return {page:parts[0].replace(/\.html$/, ''), lang};
     if (parts.length === 1 && (services.has(parts[0]) || ['contacto','inscripciones','thanks','gracias','gracias.html'].includes(parts[0]))) {
       return {page: ['gracias','gracias.html'].includes(parts[0]) ? 'thanks' : parts[0], lang};
     }
@@ -22,6 +24,7 @@
   function destination(page, lang) {
     const prefix = lang === 'es' ? '' : '/' + lang;
     if (page === 'home') return prefix + '/';
+    if (legal.has(page)) return prefix + '/' + page + (lang === 'es' ? '' : '/');
     if (page === 'contacto') return prefix + '/contacto/';
     if (page === 'thanks') return lang === 'es' ? '/gracias' : prefix + '/thanks/';
     if (page === 'inscripciones') return '/inscripciones/' + (lang === 'es' ? '' : lang + '/');

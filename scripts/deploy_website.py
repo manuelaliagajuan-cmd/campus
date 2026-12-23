@@ -26,12 +26,13 @@ ROOT = Path('website')
 sys.path.insert(0, str(ROOT / 'build'))
 from localize import LANGUAGES, route
 from build import SERVICES
+from legal_copy import LEGAL_SLUGS
 from catalog import COURSES, course_route
 
 LOCALE_DIRS = tuple(route(lang).strip('/') for lang in LANGUAGES if lang != 'es')
 PUBLIC_DIRS = ('cec-assets', 'refuerzo-academico', 'idiomas', 'alquiler-de-aulas', 'sobre-nosotros', 'inscripciones', 'inscripciones/en', 'ingles', 'contacto', 'servicios', 'asesoramiento-legal',
                *(f'inscripciones/{directory}' for directory in LOCALE_DIRS if directory != 'en'),
-               *(part for directory in LOCALE_DIRS for part in (directory, directory + '/thanks', directory + '/contacto', *(f'{directory}/{slug}' for slug in SERVICES))))
+               *(part for directory in LOCALE_DIRS for part in (directory, directory + '/thanks', directory + '/contacto', *(f'{directory}/{slug}' for slug in (*SERVICES, *LEGAL_SLUGS)))))
 COURSE_PARENTS = tuple(route(lang).strip('/') + '/idiomas/cursos' if lang != 'es' else 'idiomas/cursos' for lang in LANGUAGES)
 PUBLIC_DIRS += (*COURSE_PARENTS, *(course_route(course[0], lang).strip('/') for lang in LANGUAGES for course in COURSES))
 LEGACY_ORIGINAL = {
@@ -67,7 +68,7 @@ def release_files():
               if p.suffix in {'.css', '.js', '.webp', '.svg', '.png', '.woff2', '.woff', '.mp4'}]
     names = [name.removeprefix('website/') for name in names]
     files = {name: (ROOT / name).read_bytes() for name in names}
-    return dict(sorted(files.items(), key=lambda entry: (entry[0] not in {CONTACT_ENDPOINT, SPANISH_PRICES}, entry[0] == 'index.html', entry[0])))
+    return dict(sorted(files.items(), key=lambda entry: (entry[0] not in {CONTACT_ENDPOINT, SPANISH_PRICES}, entry[0] in ('index.html', 'cec-assets/language.js'), entry[0])))
 
 
 def fetch(path, release='', status=200):

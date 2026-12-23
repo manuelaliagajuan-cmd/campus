@@ -13,6 +13,7 @@ from catalog import COURSES, catalogue, course_route, detail
 from footer_copy import FOOTER
 from home_redesign import hero as film_hero, faq as home_faq, CONTACT_COPY, HERO
 from services import COPY as SERVICE_COPY, render as render_services
+from legal_copy import LEGAL_SLUGS, legal_route, render_legal
 
 PUBLIC = Path(__file__).resolve().parents[1]
 ASSETS = PUBLIC / 'cec-assets'
@@ -211,7 +212,7 @@ def header(lang, current=''):
     nav += nav_link('contacto',contact_route(lang),t['nav'][4])
     selected_language = ' aria-current="page"'
     langs = ''.join(
-        f'<a href="{contact_route(locale) if current == "contacto" else pre_route(locale) if current == "inscripciones" else service_route(current, locale) if current in SERVICES else course_route(current.split("/")[-1], locale) if current.startswith("idiomas/cursos/") else (current_url(current) if locale == lang and current else route(locale))}"'
+        f'<a href="{contact_route(locale) if current == "contacto" else pre_route(locale) if current == "inscripciones" else service_route(current, locale) if current in SERVICES else course_route(current.split("/")[-1], locale) if current.startswith("idiomas/cursos/") else legal_route(current, locale) if current in LEGAL_SLUGS else (current_url(current) if locale == lang and current else route(locale))}"'
         f' data-language="{locale}" hreflang="{locale}" lang="{locale}"'
         f'{selected_language if locale == lang else ""}>'
         f'<span class="cec-lang-flag" data-flag="{locale}" aria-hidden="true"></span><bdi>{name}</bdi></a>'
@@ -496,8 +497,14 @@ def build():
             lang, header(lang, 'inscripciones'), footer(lang), controls(lang), CHROME_ASSETS
         ))
 
-    for name in ('comprar', 'cookies', 'privacidad', 'aviso-legal', 'gracias'):
+    for name in ('comprar', 'gracias'):
         update_legacy(PUBLIC / f'{name}.html')
+
+    for slug in LEGAL_SLUGS:
+        for lang in LANGUAGES:
+            target = PUBLIC / (f'{slug}.html' if lang == 'es' else legal_route(slug, lang).strip('/') + '/index.html')
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(render_legal(slug, lang, header(lang, slug), footer(lang), controls(lang), CHROME_ASSETS, DOMAIN, LANGUAGES))
 
     xhtml = 'http://www.w3.org/1999/xhtml'
     ET.register_namespace('xhtml', xhtml)
