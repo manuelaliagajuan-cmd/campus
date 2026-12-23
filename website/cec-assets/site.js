@@ -97,6 +97,18 @@ function initCec() {
   const header = document.querySelector('.cec-header');
   if (!header) return;
   initCecSignup(header);
+  // Let the contact strip scroll out naturally while the navigation stays sticky.
+  const contactStrip = header.querySelector('.cec-contact-strip');
+  if (contactStrip) {
+    const syncStripHeight = () => header.style.setProperty('--cec-strip-height', contactStrip.getBoundingClientRect().height + 'px');
+    syncStripHeight();
+    if ('ResizeObserver' in window) new ResizeObserver(syncStripHeight).observe(contactStrip);
+    else window.addEventListener('resize', syncStripHeight, {passive: true});
+    // Keyboard users must be able to see the contact controls when focused.
+    contactStrip.addEventListener('focusin', () => {
+      if (contactStrip.getBoundingClientRect().top < -1) window.scrollTo({top: 0, behavior: 'instant'});
+    });
+  }
   const menu = header.querySelector('.menu-toggle');
   const nav = header.querySelector('#nav');
   const languages = header.querySelector('.language');
@@ -210,18 +222,27 @@ function initCec() {
   const toTop = document.querySelector('#btn-arriba.floating-button');
   const whatsapp = document.querySelector('#btn-whatsapp.floating-button');
   if (toTop && whatsapp) {
-    let idleTimer;
+    let tipTimer;
     let hideTipTimer;
     function showTopButton() {
       toTop.hidden = window.scrollY < 320;
     }
-    function waitForInactivity() {
-      clearTimeout(idleTimer);
-      if (document.hidden || whatsapp.classList.contains('tip-open')) return;
-      idleTimer = setTimeout(() => {
+    function scheduleHelpTip(delay = 45000) {
+      clearTimeout(tipTimer);
+      if (document.hidden) return;
+      tipTimer = setTimeout(() => {
+        if (document.hidden) return;
+        // Do not distract while consent or an enquiry dialog is open.
+        if (document.querySelector('#cookies-panel:not([hidden]), dialog[open]')) {
+          scheduleHelpTip(10000);
+          return;
+        }
         whatsapp.classList.add('tip-open');
-        hideTipTimer = setTimeout(() => whatsapp.classList.remove('tip-open'), 4000);
-      }, 10000);
+        hideTipTimer = setTimeout(() => {
+          whatsapp.classList.remove('tip-open');
+          scheduleHelpTip();
+        }, 5000);
+      }, delay);
     }
     showTopButton();
     window.addEventListener('scroll', showTopButton, {passive: true});
@@ -231,17 +252,13 @@ function initCec() {
       document.querySelector('#page-title, main h1')?.focus({preventScroll: true});
       window.scrollTo({top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
     });
-    for (const event of ['pointermove', 'pointerdown', 'scroll', 'keydown']) {
-      window.addEventListener(event, waitForInactivity, {passive: true});
-    }
     document.addEventListener('visibilitychange', () => {
-      if (document.hidden) {
-        clearTimeout(hideTipTimer);
-        whatsapp.classList.remove('tip-open');
-      }
-      waitForInactivity();
+      clearTimeout(tipTimer);
+      clearTimeout(hideTipTimer);
+      whatsapp.classList.remove('tip-open');
+      if (!document.hidden) scheduleHelpTip(12000);
     });
-    waitForInactivity();
+    scheduleHelpTip(12000);
   }
 
   const form = document.querySelector('#enquiry');
@@ -464,4 +481,5 @@ function initCec() {
 }
 
 if (!document.body?.hasAttribute('data-preview')) initCec();
+
 
