@@ -1,7 +1,7 @@
 (() => {
   const key = 'cec-language';
   const languages = new Set(['es','en','fr','ru','ar','hi','uk','zh-cn']);
-  const services = new Set(['idiomas','ingles','refuerzo-academico','alquiler-de-aulas','sobre-nosotros']);
+  const services = new Set(['idiomas','ingles','refuerzo-academico','alquiler-de-aulas','sobre-nosotros','servicios','asesoramiento-legal']);
   const url = new URL(location.href);
   const normalise = value => String(value || '').toLowerCase();
   function routeInfo(path) {

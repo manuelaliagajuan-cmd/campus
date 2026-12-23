@@ -38,36 +38,16 @@ function initCec() {
     if (!header.contains(event.target) && nav.classList.contains('open')) setMenu(false);
   });
 
-  // Preserve actual links and the existing locale routing; enhance every header.
-  const locale = document.documentElement.lang;
-  const serviceNames = {es:'Servicios',en:'Services',fr:'Services',ru:'Услуги',uk:'Послуги','zh-CN':'服务',ar:'الخدمات',hi:'सेवाएँ'};
-  const rental = [...nav.querySelectorAll('a')].find(a => new URL(a.href).pathname.endsWith('/alquiler-de-aulas/'));
-  if (rental) {
-    const services = document.createElement('details');
-    services.className = 'cec-services-menu';
-    const summary = document.createElement('summary');
-    summary.textContent = serviceNames[locale] || 'Services';
-    if (rental.hasAttribute('aria-current')) services.classList.add('current-service');
-    const panel = document.createElement('div');
-    panel.className = 'cec-services-options';
-    rental.before(services);
-    panel.append(rental);
-    services.append(summary,panel);
+  // Every page now renders the same complete header before JavaScript runs.
+  const services = nav.querySelector('.cec-services-menu');
+  if (services) {
+    const summary = services.querySelector('summary');
     services.addEventListener('toggle',()=>{if(services.open) languages.open=false;});
     languages.addEventListener('toggle',()=>{if(languages.open) services.open=false;});
     document.addEventListener('click',event=>{if(!services.contains(event.target)) services.open=false;});
     services.addEventListener('keydown',event=>{if(event.key==='Escape' && services.open){event.stopPropagation();services.open=false;summary.focus();}});
-    rental.addEventListener('click',()=>{services.open=false;});
+    services.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{services.open=false;}));
   }
-  const flag = code => {
-    const icon=document.createElement('span');
-    icon.className='cec-lang-flag';
-    icon.dataset.flag=code;
-    icon.setAttribute('aria-hidden','true');
-    return icon;
-  };
-  languages.querySelector('summary').prepend(flag(locale));
-  for (const link of languages.querySelectorAll('[data-language]')) link.prepend(flag(link.dataset.language));
 
   const film = document.querySelector('.cec-hero-film');
   if (film) {

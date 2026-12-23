@@ -79,7 +79,7 @@ for page_path, lang, url in pages:
         assert len(map_links) == 1 and map_links[0].path == '/maps/search/'
         assert parse_qs(map_links[0].query)['query_place_id'] == [MAP_PLACE_ID]
         cards = [a for a in anchors if 'service-card' in a.get('class', '').split()]
-        assert [a['href'] for a in cards] == [service_route(slug, lang) for slug in SERVICES[:3]]
+        assert [a['href'] for a in cards] == [service_route(slug, lang) for slug in ('idiomas','refuerzo-academico','servicios')]
         assert {a['data-language']: a['href'] for a in anchors if 'data-language' in a} == {
             locale: route(locale) for locale in LANGUAGES
         }
@@ -151,6 +151,7 @@ assert (ROOT / 'cec-assets/about.css').is_file()
 
 chrome_pages = [*ROOT.glob('*/index.html'), *ROOT.glob('*/thanks/index.html'),
                 *ROOT.glob('*/contacto/index.html'), *(ROOT / service_route(slug, lang).strip('/') / 'index.html' for slug in SERVICES for lang in LANGUAGES if lang != 'es'), *(ROOT / pre_route(lang).strip('/') / 'index.html' for lang in LANGUAGES if lang != 'es'),
+                *(ROOT / course_route(c[0],lang).strip('/') / 'index.html' for c in COURSES for lang in LANGUAGES),
                 *(ROOT / f'{name}.html' for name in ('index', 'comprar', 'aviso-legal', 'privacidad', 'cookies', 'gracias'))]
 for path in chrome_pages:
     page = Page(path)
@@ -164,10 +165,12 @@ for path in chrome_pages:
     HTMLParser.__init__(nav)
     nav.tags, nav.schema, nav.in_schema = [], [], False
     nav.feed(path.read_text().split('id="nav"', 1)[1].split('>', 1)[1].split('</nav>', 1)[0])
-    assert not nav.attrs('details'), path
+    assert len(nav.attrs('details')) == 1 and nav.attrs('details')[0]['class'].startswith('cec-services-menu'), path
+    assert len([a for a in page.attrs('span') if a.get('class') == 'cec-lang-flag']) == 9, path
+    assert 'site.css?v=cec-header-2' in path.read_text() and 'site.js?v=cec-header-2' in path.read_text(), path
     links = nav.attrs('a')
     assert [a['href'] for a in links] == [
-        *(service_route(slug, lang) for slug in ('idiomas', 'ingles', 'refuerzo-academico', 'alquiler-de-aulas', 'sobre-nosotros')), contact_route(lang)
+        *(service_route(slug, lang) for slug in ('idiomas', 'ingles', 'refuerzo-academico', 'servicios', 'alquiler-de-aulas', 'asesoramiento-legal', 'sobre-nosotros')), contact_route(lang)
     ], path
     assert not any('target' in a for a in links), path
 

@@ -29,7 +29,7 @@ from build import SERVICES
 from catalog import COURSES, course_route
 
 LOCALE_DIRS = tuple(route(lang).strip('/') for lang in LANGUAGES if lang != 'es')
-PUBLIC_DIRS = ('cec-assets', 'refuerzo-academico', 'idiomas', 'alquiler-de-aulas', 'sobre-nosotros', 'inscripciones', 'inscripciones/en', 'ingles', 'contacto',
+PUBLIC_DIRS = ('cec-assets', 'refuerzo-academico', 'idiomas', 'alquiler-de-aulas', 'sobre-nosotros', 'inscripciones', 'inscripciones/en', 'ingles', 'contacto', 'servicios', 'asesoramiento-legal',
                *(f'inscripciones/{directory}' for directory in LOCALE_DIRS if directory != 'en'),
                *(part for directory in LOCALE_DIRS for part in (directory, directory + '/thanks', directory + '/contacto', *(f'{directory}/{slug}' for slug in SERVICES))))
 COURSE_PARENTS = tuple(route(lang).strip('/') + '/idiomas/cursos' if lang != 'es' else 'idiomas/cursos' for lang in LANGUAGES)

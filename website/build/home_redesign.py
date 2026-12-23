@@ -26,19 +26,26 @@ CONTACT_COPY = {
 }
 SPANISH = {'es':'Español','en':'Spanish','fr':'Espagnol','ru':'Испанский','uk':'Іспанська','zh-CN':'西班牙语','ar':'الإسبانية','hi':'स्पेनिश'}
 
-def hero(lang, service_route):
-    headline, support, spanish_cta, support_cta, _, pause, play, *_ = COPY[lang]
-    return f'''<section class="cec-film-hero" aria-labelledby="page-title">
-    <video class="cec-hero-film" data-src="/cec-assets/alicante-centro.mp4" poster="/cec-assets/alicante-centro.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
-    <div class="cec-hero-shade"></div>
-    <div class="wrap cec-film-content"><div class="cec-film-copy">
-      <p class="eyebrow">CEC · Campoamor, Alicante</p>
+HERO = {
+'es': ('Español y refuerzo escolar en Alicante','Clases de español para comunicarte con confianza y apoyo escolar para Primaria, ESO y Bachillerato. Aprende a tu ritmo en nuestro centro de Campoamor.','Ver clases de español','Ver refuerzo escolar'),
+'en': ('Spanish and school support in Alicante','Build confidence in Spanish and get academic support for primary and secondary school, at our centre in Campoamor.','Spanish classes','School support'),
+'fr': ('Espagnol et soutien scolaire à Alicante','Apprenez à communiquer en espagnol et bénéficiez d’un soutien scolaire du primaire au lycée, dans notre centre de Campoamor.','Cours d’espagnol','Soutien scolaire'),
+'ru': ('Испанский язык и школьная поддержка в Аликанте','Изучайте испанский для общения и получайте поддержку в учёбе в начальной и средней школе в нашем центре в Кампоаморе.','Курсы испанского','Школьная поддержка'),
+'uk': ('Іспанська мова та шкільна підтримка в Аліканте','Вивчайте іспанську для спілкування й отримуйте підтримку у навчанні в початковій та середній школі в нашому центрі в Кампоаморі.','Курси іспанської','Шкільна підтримка'),
+'zh-CN': ('阿利坎特西班牙语与课业辅导','在坎波阿莫尔中心学习实用西班牙语，并为小学、初中和高中学生提供课业辅导。','西班牙语课程','课业辅导'),
+'ar': ('اللغة الإسبانية والدعم المدرسي في أليكانتي','تعلّم التواصل بالإسبانية واحصل على دعم دراسي للمرحلتين الابتدائية والثانوية في مركزنا في كامبوامور.','دروس الإسبانية','الدعم المدرسي'),
+'hi': ('अलिकांते में स्पेनिश और स्कूल सहायता','कैम्पोआमोर के हमारे केंद्र में आत्मविश्वास के साथ स्पेनिश सीखें और प्राथमिक व माध्यमिक स्तर की पढ़ाई में सहायता पाएँ।','स्पेनिश कक्षाएँ','स्कूल सहायता'),
+}
+
+def hero(lang, service_route, image):
+    headline, lead, spanish_cta, support_cta = HERO[lang]
+    return f'''<section class="hero cec-home-hero" aria-labelledby="page-title">
+    <div class="hero-copy"><p class="eyebrow">Campoamor · Alicante</p>
       <h1 id="page-title" tabindex="-1">{headline}</h1>
-      <a class="button cec-film-primary" href="{service_route('idiomas',lang)}">{spanish_cta} <span aria-hidden="true">→</span></a>
-      <a class="cec-film-secondary" href="{service_route('refuerzo-academico',lang)}"><span>{support}</span><small>{support_cta} <span aria-hidden="true">→</span></small></a>
-    </div></div>
-    <button class="cec-film-toggle" type="button" aria-label="{pause}" data-pause="{pause}" data-play="{play}" hidden><span aria-hidden="true">Ⅱ</span></button>
-    </section>'''
+      <p>{lead}</p>
+      <div class="actions"><a class="button button-cut" href="{service_route('idiomas',lang)}">{spanish_cta}</a>
+      <a class="button outline" href="{service_route('refuerzo-academico',lang)}">{support_cta}</a></div>
+    </div><figure class="hero-image">{image}</figure></section>'''
 
 def faq(lang, text, service_route):
     suffix = '' if lang == 'es' else '.' + lang

@@ -11,7 +11,8 @@ from visit import ASSETS as VISIT_ASSETS, travel_guide
 from preinscripciones import CTA, HOME_ACTIONS, pre_route, render_pre, extra
 from catalog import COURSES, catalogue, course_route, detail
 from footer_copy import FOOTER
-from home_redesign import hero as film_hero, faq as home_faq, CONTACT_COPY
+from home_redesign import hero as film_hero, faq as home_faq, CONTACT_COPY, HERO
+from services import COPY as SERVICE_COPY, render as render_services
 
 PUBLIC = Path(__file__).resolve().parents[1]
 ASSETS = PUBLIC / 'cec-assets'
@@ -30,13 +31,13 @@ MAP_PLACE_ID = 'ChIJQ-NWUb83Yg0RD2GPT5xDOxM'
 MAP_FEATURE_ID = quote('0xd6237bf5156e343:0x133b439c4f8f610f', safe='')
 MAP = f'https://www.google.com/maps/search/?api=1&query={MAP_NAME}&query_place_id={MAP_PLACE_ID}'
 LOGO_VERSION = 'cec-45'
-SCRIPT_VERSION = 'cec-motion-1'
+SCRIPT_VERSION = 'cec-header-2'
 CHROME_ASSETS = '\n'.join((
-    '<link rel="stylesheet" href="/cec-assets/site.css?v=cec-catalog-1">',
-    '<script src="/cec-assets/language.js?v=cec-lang-3"></script>',
+    '<link rel="stylesheet" href="/cec-assets/site.css?v=cec-header-2">',
+    '<script src="/cec-assets/language.js?v=cec-header-2"></script>',
     f'<script src="/cec-assets/site.js?v={SCRIPT_VERSION}" defer></script>',
 ))
-SERVICES = ('idiomas', 'refuerzo-academico', 'alquiler-de-aulas', 'sobre-nosotros', 'ingles')
+SERVICES = ('idiomas', 'refuerzo-academico', 'alquiler-de-aulas', 'sobre-nosotros', 'ingles', 'servicios', 'asesoramiento-legal')
 TEACHING_LINKS = {
     'es': ('Español', 'Inglés', 'Refuerzo escolar'),
     'en': ('Spanish', 'English', 'Academic support'),
@@ -111,9 +112,14 @@ def card(t, idx, lang):
     name, body, cta, alt = t['cards'][idx]
     image, css = (('idiomas-paneles', ''), ('refuerzo-card-onda', ''), ('small-actual', 'room-crop'))[idx]
     status = ''
-    return f'''<a class="card service-card" href="{service_route(SERVICES[idx], lang)}" hreflang="{lang}" data-reveal>
+    slug = SERVICES[idx]
+    label = SERVICE_BUTTONS[lang][idx]
+    if idx == 2:
+        name, _, body = SERVICE_COPY[lang][:3]
+        image, css, alt, label, slug = 'servicios', '', '', {'es':'Ver servicios','en':'Explore services','fr':'Voir les services','ru':'Все услуги','uk':'Усі послуги','zh-CN':'查看服务','ar':'استكشف الخدمات','hi':'सेवाएँ देखें'}[lang], 'servicios'
+    return f'''<a class="card service-card" href="{service_route(slug, lang)}" hreflang="{lang}" data-reveal>
     <div class="image-frame">{photo(image, alt, css)}</div><div class="card-copy">{status}
-    <h3>{name}</h3><p>{body}</p><span class="button">{SERVICE_BUTTONS[lang][idx]}</span></div></a>'''
+    <h3>{name}</h3><p>{body}</p><span class="button">{label}</span></div></a>'''
 
 
 def room(t, idx, renting=False):
@@ -191,25 +197,24 @@ def header(lang, current=''):
     t = TEXT[lang]
     home = route(lang)
 
-    links = (
-        ('idiomas', service_route('idiomas', lang), TEACHING_LINKS[lang][0]),
-        ('ingles', service_route('ingles', lang), TEACHING_LINKS[lang][1]),
-        ('refuerzo-academico', service_route('refuerzo-academico', lang), TEACHING_LINKS[lang][2]),
-        ('alquiler-de-aulas', service_route('alquiler-de-aulas', lang), t['nav'][2]),
-        ('sobre-nosotros', service_route('sobre-nosotros', lang), t['nav'][3]),
-        ('contacto', contact_route(lang), t['nav'][4]),
-    )
     current_page = ' aria-current="page"'
-    nav = ''.join(
-        f'<a href="{href}" hreflang="{lang}"'
-        f'{current_page if (current == page or (page == "idiomas" and current.startswith("idiomas/cursos/"))) else ""}>{escape(label)}</a>'
-        for page, href, label in links)
+    def nav_link(page, href, label):
+        active = current == page or (page == "idiomas" and current.startswith("idiomas/cursos/"))
+        return f'<a href="{href}" hreflang="{lang}"{current_page if active else ""}>{escape(label)}</a>'
+    nav = ''.join(nav_link(page, service_route(page,lang), label) for page,label in zip(('idiomas','ingles','refuerzo-academico'), TEACHING_LINKS[lang]))
+    service_label, legal_label = SERVICE_COPY[lang][:2]
+    items = ''.join(nav_link(page, service_route(page,lang), label) for page,label in (
+        ('servicios',service_label), ('alquiler-de-aulas', t['nav'][2]), ('asesoramiento-legal', legal_label)))
+    active = ' current-service' if current in ('servicios','alquiler-de-aulas','asesoramiento-legal') else ''
+    nav += f'<details class="cec-services-menu{active}"><summary>{escape(service_label)}</summary><div class="cec-services-options">{items}</div></details>'
+    nav += nav_link('sobre-nosotros',service_route('sobre-nosotros',lang),t['nav'][3])
+    nav += nav_link('contacto',contact_route(lang),t['nav'][4])
     selected_language = ' aria-current="page"'
     langs = ''.join(
         f'<a href="{contact_route(locale) if current == "contacto" else pre_route(locale) if current == "inscripciones" else service_route(current, locale) if current in SERVICES else course_route(current.split("/")[-1], locale) if current.startswith("idiomas/cursos/") else (current_url(current) if locale == lang and current else route(locale))}"'
         f' data-language="{locale}" hreflang="{locale}" lang="{locale}"'
         f'{selected_language if locale == lang else ""}>'
-        f'<bdi>{name}</bdi></a>'
+        f'<span class="cec-lang-flag" data-flag="{locale}" aria-hidden="true"></span><bdi>{name}</bdi></a>'
         for locale, (name, _, _) in LANGUAGES.items()
     )
     return f'''<header class="header cec-header">
@@ -218,7 +223,7 @@ def header(lang, current=''):
     <button class="menu-toggle" type="button" aria-controls="nav" aria-expanded="false">{t['menu']} <span aria-hidden="true">☰</span></button>
     <nav class="nav" id="nav" aria-label="{t['menu']}">{nav}</nav>
     <details class="language" translate="no">
-      <summary aria-label="{t['language']}"><span aria-hidden="true">{lang.split('-')[0].upper()} ⌄</span></summary>
+      <summary aria-label="{t['language']}"><span class="cec-lang-flag" data-flag="{lang}" aria-hidden="true"></span><span aria-hidden="true">{lang.split('-')[0].upper()} ⌄</span></summary>
       <div class="language-options">{langs}</div>
     </details>
   </div>
@@ -239,7 +244,7 @@ def body(lang):
 <a class="skip" href="#main">{t['skip']}</a>
 {header(lang)}
 <main id="main">
-  {film_hero(lang, service_route)}
+  {film_hero(lang, service_route, photo('recepcion-iluminada', t['hero_alt'], hero=True))}
   <section class="wrap section" id="cursos">
     <div class="section-head"><h2>{t['areas']}</h2></div>
     <div class="cards">{''.join(card(t, i, lang) for i in range(3))}</div>
@@ -306,7 +311,7 @@ def contact_document(lang):
 <link rel="canonical" href="{DOMAIN}{contact_route(lang)}">
 {alternates}<link rel="alternate" hreflang="x-default" href="{DOMAIN}/contacto/">
 <link rel="icon" href="/cec-assets/favicon.png">
-{CHROME_ASSETS.replace("cec-catalog-1", "cec-film-1").replace("cec-motion-1", "cec-film-1")}
+{CHROME_ASSETS}
 {VISIT_ASSETS}
 <link rel="stylesheet" href="/cec-assets/contact-layout.css?v=3">
 </head><body id="top">
@@ -375,7 +380,7 @@ def gallery(t):
 
 
 def head(lang):
-    t = TEXT[lang]
+    t = dict(TEXT[lang], title=HERO[lang][0]+' | CEC Alicante', description=HERO[lang][1])
     page = route(lang)
     alternate = '\n'.join(f'<link rel="alternate" hreflang="{code}" href="{url}">' for code, url in VERSIONS.items())
     share_photo = DOMAIN + asset('recepcion-iluminada-1152.webp')
@@ -406,7 +411,7 @@ def document(lang):
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 {head(lang)}
 <link rel="icon" href="{asset('favicon.png')}">
-{CHROME_ASSETS.replace("cec-catalog-1", "cec-film-1").replace("cec-motion-1", "cec-film-1")}
+{CHROME_ASSETS}
 {VISIT_ASSETS}
 <link rel="stylesheet" href="/cec-assets/contact-layout.css?v=3">
 </head><body id="top">{body(lang)}</body></html>'''
@@ -414,6 +419,8 @@ def document(lang):
 
 def render_service(slug, lang='es'):
     t = TEXT[lang]
+    if slug in ('servicios','asesoramiento-legal'):
+        return render_services(slug, lang, header(lang,slug), footer(lang), controls(lang), CHROME_ASSETS, DOMAIN, service_route, t)
     suffix = '.' + lang if lang != 'es' else ''
     template = (PUBLIC / f'build/{slug}{suffix}.html').read_text()
     alternates = ''.join(f'<link rel="alternate" hreflang="{code}" href="{DOMAIN}{service_route(slug, 'es' if code == 'x-default' else code)}">' for code in (*LANGUAGES, 'x-default'))

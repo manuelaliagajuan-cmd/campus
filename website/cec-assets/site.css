@@ -377,3 +377,40 @@ dialog::backdrop{background:#212a5edb}
 .cec-lang-flag[data-flag="zh-CN"]{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAbCAMAAAA5zj1cAAAAOVBMVEXuHCX3jRL//wDuISPyURvvLCH6ugrwPh7xSRz0ZxjwNyD1ehX+6QP7wgn/+AH5ow793wX3lhHzXBqicYSuAAAAX0lEQVQYGe3BSRKCQBAAweplVgYB//9YY/QMdHgmk7+kxB1janvhhjD5mzvD+XHn3CKbriIJsG3lXMqqOipTMa4MVSegvo5d+KqdC61gwmQ5GyG9E+ALMS0XYhKPR9wHPPwBnsz8tAoAAAAASUVORK5CYII=)}
 .cec-lang-flag[data-flag="hi"]{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAbBAMAAAD8PtBdAAAAMFBMVEUEajj/aCD////f3/GpqNhPTa7MzOiOjMthX7f5+fxubLyFg8b4+Py+veF1dMD9/f41r+HyAAAATElEQVQoz2MQxAIYhoqgEhRoloZPgrHhgqZuKcEYgotNnK3QBfXb/J5koAsq722NuG2Ern2Z95YsDDOLTZzNMQRPuKX0YAiiuHMoAwA5/S6KfoLQ6QAAAABJRU5ErkJggg==)}
 .cec-lang-flag[data-flag="ar"]{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAbCAMAAAA5zj1cAAAAQlBMVEUAVDBvnoohakoTYD9bkHkGWDU7e2ACVTFDgWaBq5kmbU95pZJRinFVjXU1d1pLhm2Os6OiwbMtclRkl4EKWje50MYuwG0pAAAAnklEQVQ4y+XTuQ4DMQgEULABj+9r9/9/NV0qK0qRajP1k9AgoEBfJdBDoRJdpD5cpEtTUtJ0HWEraXNp1sCoq0ssUo/QbY3ZyoZUKa5ice9H2GXbkI6SknCrSFHkCCtszlmQMTJ2he98Hg0Doy1nc9y5GXuzcoQ2B3oemfdwbQgyO3feYwruIu+8Nu8V60FHoZ/K+BzfueOUf3iFH8EXincH0Y/Lci4AAAAASUVORK5CYII=)}
+
+/* Shared service hub and legal guidance. */
+.cec-header .cec-services-options{min-width:225px}
+.cec-header .cec-services-options a{white-space:normal;line-height:1.35}
+.cec-header .cec-services-options [aria-current]{box-shadow:none;background:var(--wash)}
+.cec-services-intro>h1{max-width:22ch;margin:.4em 0 .3em}
+.cec-services-intro>p:not(.eyebrow){max-width:65ch}
+.cec-service-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:2.4rem}
+.cec-service-choice{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 20px #212a5e12;text-decoration:none;overflow:hidden}
+.cec-service-choice img{width:100%;height:clamp(200px,24vw,340px);object-fit:cover}
+.cec-service-choice>div{flex:1;display:flex;flex-direction:column;align-items:flex-start;padding:clamp(24px,3vw,40px);gap:1rem}
+.cec-service-choice h2{font-size:clamp(1.7rem,2.7vw,2.5rem)}
+.cec-service-choice .button{margin-top:auto}
+.cec-service-choice:hover{border-color:var(--mid)}
+.cec-legal-hero{background:#f3f4f8;padding-block:clamp(42px,5.5vw,84px)}
+.cec-legal-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);align-items:center;gap:clamp(30px,5vw,76px)}
+.cec-legal-grid h1{max-width:19ch;font-size:clamp(2.4rem,4.2vw,4rem);margin:.35em 0 .45em}
+.cec-legal-grid p:not(.eyebrow){max-width:57ch;margin-bottom:1.4rem}
+.cec-legal-grid img{width:100%;height:clamp(300px,32vw,470px);object-fit:cover;border-radius:12px}
+.cec-legal-areas h2{margin-bottom:1.7rem}
+.cec-legal-list{border-top:1px solid var(--line);max-width:100%}
+.cec-legal-list details{border-bottom:1px solid var(--line)}
+.cec-legal-list summary{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.2rem 0;list-style:none;font-size:clamp(1.05rem,1.8vw,1.3rem)}
+.cec-legal-list summary::-webkit-details-marker{display:none}
+.cec-legal-list summary::after{content:"+";display:grid;place-items:center;background:var(--wash);border-radius:50%;width:35px;height:35px;flex:none;font-size:1.4rem;font-weight:400}
+.cec-legal-list details[open] summary::after{content:"−";color:white;background:var(--blue)}
+.cec-legal-list details p{max-width:85ch;padding-bottom:1.2rem;line-height:1.7}
+.cec-legal-contact{background:var(--wash)}
+.cec-legal-contact h2{margin-bottom:1rem}
+.cec-legal-contact p{max-width:75ch;margin-bottom:1.4rem}
+@media(max-width:780px){.cec-service-choices,.cec-legal-grid{grid-template-columns:1fr}.cec-legal-grid img{height:clamp(230px,60vw,380px)}}
+
+/* Original split reception hero; prioritize the two educational offerings. */
+.cec-home-hero h1{max-width:16ch;font-size:clamp(2.6rem,4.35vw,4.15rem)}
+.cec-home-hero .actions .button{min-height:50px}
+.cec-home-hero .actions .outline:hover{background:#ffffff1a;color:white}
+@media(max-width:680px){.cec-home-hero h1{font-size:clamp(2.45rem,8vw,3.55rem)}}
