@@ -78,24 +78,24 @@
  .idi-footer nav{margin:0}
 }
 
-/* Editorial hero: full-colour photography, a lower side-aligned white copy panel.
-   No whole-image tint or lateral blur. The catalogue is immediately next. */
+/* Editorial hero: full-colour photograph with a translucent CEC-blue panel.
+   The tint is confined to the text panel; the catalogue remains immediately next. */
 .idi-hero{--idi-photo-h:clamp(360px,35vw,550px);position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr);background:var(--white);color:var(--blue)}
 .idi-hero-media{position:absolute;inset:0 0 auto;width:100%;height:var(--idi-photo-h);margin:0;z-index:-1;overflow:hidden}
 .idi-hero-media img{width:100%;height:100%;object-fit:cover;object-position:center 21%}
-.idi-hero-copy{width:min(calc(100% - var(--pad)*2),600px);margin-inline-start:max(var(--pad),calc((100vw - var(--width))/2 + var(--pad)));margin-inline-end:auto;margin-block-start:calc(var(--idi-photo-h) - 108px);padding:clamp(22px,2.4vw,36px) clamp(22px,3vw,42px) 25px;background:var(--white);border-radius:0 24px 0 0}
+.idi-hero-copy{width:min(calc(100% - var(--pad)*2),600px);margin-inline-start:max(var(--pad),calc((100vw - var(--width))/2 + var(--pad)));margin-inline-end:auto;margin-block-start:calc(var(--idi-photo-h) - clamp(108px,11vw,180px));padding:clamp(22px,2.4vw,36px) clamp(22px,3vw,42px) 25px;background:rgba(33,42,94,.84);color:var(--white);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);border-radius:0 24px 0 0}
 [dir=rtl] .idi-hero-copy{border-radius:24px 0 0 0}
 .idi-hero h1{max-width:23ch;margin:.32em 0;font-size:clamp(2rem,3vw,3rem);line-height:1.04;text-wrap:balance}
 .idi-hero .idi-lead{max-width:46ch;margin:0 0 .85rem;line-height:1.47}
-.idi-hero .button{margin-top:.35rem;background:var(--blue);border-color:var(--blue);color:var(--white)}
-.idi-hero .button:hover{background:var(--mid);border-color:var(--mid)}
-.idi-hero .button:focus-visible{outline-color:var(--blue)}
+.idi-hero .button{margin-top:.35rem;background:var(--white);border-color:var(--white);color:var(--blue)}
+.idi-hero .button:hover{background:var(--wash);border-color:var(--wash);color:var(--blue)}
+.idi-hero .button:focus-visible{outline-color:var(--white)}
 #elige-idioma{scroll-margin-top:8rem;padding-block-start:clamp(1.7rem,3vw,3rem)}
 @media(max-width:760px){
  .idi-hero{--idi-photo-h:clamp(235px,64vw,430px)}
  .idi-hero-media img{object-position:center 30%}
- .idi-hero-copy{margin-block-start:var(--idi-photo-h);width:auto;margin-inline:0;padding:24px var(--pad) 14px;border-radius:0}
- [dir=rtl] .idi-hero-copy{border-radius:0}
+  .idi-hero-copy{margin-block-start:calc(var(--idi-photo-h) - 34px);width:auto;margin-inline:var(--pad);padding:24px 20px 24px;border-radius:0 16px 0 0}
+ [dir=rtl] .idi-hero-copy{border-radius:16px 0 0 0}
  .idi-hero h1{max-width:23ch;font-size:clamp(2rem,6.6vw,2.8rem)}
  .idi-hero .idi-lead{max-width:44ch}
  #elige-idioma{scroll-margin-top:5rem}
