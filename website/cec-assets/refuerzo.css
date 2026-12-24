@@ -113,3 +113,24 @@
 .ref-stage[data-price-open] .ref-stage-pricing{opacity:1;visibility:visible}
 .ref-stage:not([data-pricing-ready]) .ref-price-hint,.ref-stage[data-price-open] .ref-price-hint{opacity:0}
 @media(prefers-reduced-motion:reduce){.ref-stage-pricing{transition:none}}
+
+/* Partial CEC vinyl motif over the real photo's light wall. */
+.ref-hero-media{background:#fff;margin:0}
+.ref-hero-media::before,.ref-hero-media::after{
+ content:"";position:absolute;z-index:1;pointer-events:none;
+ left:18%;top:13%;width:41%;height:14%;background:var(--blue);
+}
+.ref-hero-media::before{
+ clip-path:polygon(0 79%,8% 62%,16% 50%,24% 43%,32% 40%,40% 42%,48% 47%,56% 50%,64% 49%,72% 44%,80% 34%,88% 21%,96% 5%,100% 0,95% 15%,88% 34%,80% 50%,72% 62%,64% 68%,56% 70%,48% 68%,40% 62%,32% 57%,24% 55%,16% 59%,8% 68%);
+}
+.ref-hero-media::after{
+ clip-path:polygon(5% 88%,13% 78%,21% 70%,29% 67%,37% 68%,45% 73%,53% 78%,61% 79%,69% 75%,77% 66%,85% 53%,93% 36%,100% 14%,95% 34%,89% 52%,81% 69%,73% 80%,65% 87%,57% 91%,49% 89%,41% 83%,33% 77%,25% 74%,17% 77%,9% 83%);
+}
+@media(max-width:860px){
+ .ref-hero-media::before,.ref-hero-media::after{top:11%;width:40%;height:15%}
+}
+
+@media(min-width:861px){
+ [dir=rtl] .ref-hero-copy{padding-left:2rem;padding-right:max(var(--pad),calc((100vw - var(--width))/2 + var(--pad)))}
+ [dir=rtl] .ref-hero-media{inset:0 42% 0 0;clip-path:polygon(0 0,76% 0,100% 100%,0 100%)}
+}
