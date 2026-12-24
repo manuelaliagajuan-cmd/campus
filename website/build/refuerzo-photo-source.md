@@ -11,3 +11,5 @@
 - Versiones de cabecera: refuerzo-pared-800.webp y refuerzo-pared-1600.webp. Composición manual no generativa: máscara trazada del primer plano, pared blanca y onda azul corporativa detrás; se conserva la fotografía original de las personas y los objetos. No se utilizaron herramientas generativas.
 
 - Revisión del recorte: contorno de pelo, espalda y mano de la alumna corregidos mediante máscara manual; transparencia suave en las puntas del cabello y vinilo separado ligeramente de la cabeza. Versiones refuerzo-revisado-800.webp y refuerzo-revisado-1600.webp.
+
+- Revisión definitiva del perfil: se conserva íntegra la zona de la cabeza de la alumna directamente de la fotografía original, con su fondo blanco emparejado con la pared, para no recortar cabello ni rasgos. Versiones refuerzo-perfil-800.webp y refuerzo-perfil-1600.webp.
