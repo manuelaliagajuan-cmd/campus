@@ -39,7 +39,7 @@ function initCecSignup(header) {
       <p class="cec-signup-privacy"></p>
       <label class="cec-signup-consent"><input type="checkbox" name="Acepta_Privacidad" value="Sí" required><span><span data-copy="consent"></span> <a href="/privacidad" target="_blank" rel="noopener" data-copy="policy"></a> *</span></label>
       <p class="cec-signup-status" role="status" hidden></p><p class="cec-signup-error" role="alert" hidden></p>
-      <div class="cec-signup-actions"><button type="submit" class="cec-signup-send"><span></span><span aria-hidden="true">→</span></button></div>
+      <div class="cec-signup-actions"><button type="submit" class="cec-signup-send"><span></span></button></div>
     </form>`;
   document.body.append(dialog);
   dialog.querySelector('h2').textContent=title;

@@ -453,7 +453,7 @@ body:has(.cec-signup-dialog[open]){overflow:hidden}
 .cec-signup-consent input{accent-color:var(--blue);margin-top:3px;flex:none;width:17px;height:17px}
 .cec-signup-consent a{text-decoration:underline;font-weight:500}
 .cec-signup-actions{display:flex;justify-content:flex-end;border-top:1px solid #e3e5ec;padding-top:16px}
-.cec-signup-send{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:11px 16px;background:var(--blue);color:#fff;border-radius:6px;min-height:46px;font-weight:600}
+.cec-signup-send{display:flex;align-items:center;justify-content:center;padding:11px 20px;background:var(--blue);color:#fff;border-radius:6px;min-height:46px;font-weight:600}
 .cec-signup-send:hover{background:var(--mid)}
 .cec-signup-status,.cec-signup-error{padding:10px 12px;border-radius:6px;background:#edf2f8;color:var(--blue);font-size:.85rem}
 .cec-signup-error{background:#fceced;color:#862a32}

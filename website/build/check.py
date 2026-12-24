@@ -272,3 +272,10 @@ for lang in LANGUAGES:
     assert 'id="como-llegar"' in contact.read_text(), contact
     spanish = ROOT / service_route('idiomas', lang).strip('/') / 'index.html'
     assert f'href="{contact_route(lang)}#como-llegar"' in spanish.read_text(), spanish
+
+# CTA buttons must stay text-only; retain directional controls for navigation.
+for lang in LANGUAGES:
+    for slug in ('servicios', 'asesoramiento-legal'):
+        path = ROOT / service_route(slug, lang).strip('/') / 'index.html'
+        assert '<span aria-hidden="true">→</span>' not in path.read_text(), path
+assert '<span aria-hidden="true">→</span>' not in (ROOT / 'cec-assets/site.js').read_text()

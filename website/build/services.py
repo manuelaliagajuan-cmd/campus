@@ -95,7 +95,7 @@ def render(slug, lang, header, footer, controls, chrome, domain, service_route, 
         description = blurb
         pagetitle = services
         panels = [(t['nav'][2], rent, 'small-actual-960.webp', 'alquiler-de-aulas'), (legal, lead, 'legal-consulta.webp', 'asesoramiento-legal')]
-        cards = ''.join(f'<a class="cec-service-choice" href="{service_route(url,lang)}"><img src="/cec-assets/{image}" alt="" loading="lazy"><div><h2>{e(label)}</h2><p>{e(copy)}</p><span class="button">{e(label)} <span aria-hidden="true">→</span></span></div></a>' for label,copy,image,url in panels)
+        cards = ''.join(f'<a class="cec-service-choice" href="{service_route(url,lang)}"><img src="/cec-assets/{image}" alt="" loading="lazy"><div><h2>{e(label)}</h2><p>{e(copy)}</p><span class="button">{e(label)}</span></div></a>' for label,copy,image,url in panels)
         main = f'<section class="section wrap cec-services-intro"><p class="eyebrow">CEC · Campoamor, Alicante</p><h1>{e(services)}</h1><p>{e(blurb)}</p><div class="cec-service-choices">{cards}</div></section>'
     else:
         description = lead
@@ -103,8 +103,8 @@ def render(slug, lang, header, footer, controls, chrome, domain, service_route, 
         cards = ''.join(f'<details><summary>{e(label)}</summary><p>{e(body)}</p></details>' for label,body in AREAS[lang])
         # Do not advertise a particular lawyer, fees, outcome or appointment until confirmed.
         target = service_route('contacto',lang) + '#enquiry'
-        main = f'''<section class="cec-legal-hero"><div class="wrap cec-legal-grid"><div><p class="eyebrow">{e(legal)} · CEC</p><h1>{e(title)}</h1><p>{e(lead)}</p><a class="button" href="{target}">{e(cta)} <span aria-hidden="true">→</span></a></div><img src="/cec-assets/legal-consulta.webp" width="1200" height="800" alt="{e(alt)}" fetchpriority="high"></div></section>
+        main = f'''<section class="cec-legal-hero"><div class="wrap cec-legal-grid"><div><p class="eyebrow">{e(legal)} · CEC</p><h1>{e(title)}</h1><p>{e(lead)}</p><a class="button" href="{target}">{e(cta)}</a></div><img src="/cec-assets/legal-consulta.webp" width="1200" height="800" alt="{e(alt)}" fetchpriority="high"></div></section>
         <section class="section wrap cec-legal-areas"><h2>{e(heading)}</h2><div class="cec-legal-list">{cards}</div></section>
-        <section class="cec-legal-contact section"><div class="wrap"><h2>{e(cta)}</h2><p>{e(note)}</p><a class="button" href="{target}">{e(cta)} <span aria-hidden="true">→</span></a></div></section>'''
+        <section class="cec-legal-contact section"><div class="wrap"><h2>{e(cta)}</h2><p>{e(note)}</p><a class="button" href="{target}">{e(cta)}</a></div></section>'''
     alternates = ''.join(f'<link rel="alternate" hreflang="{code}" href="{domain}{service_route(slug, "es" if code=="x-default" else code)}">' for code in (*LANGUAGES, 'x-default'))
     return f'''<!doctype html><html lang="{lang}" dir="{LANGUAGES[lang][2]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{e(pagetitle)} | CEC Alicante</title><meta name="description" content="{e(description,quote=True)}"><link rel="canonical" href="{domain}{service_route(slug,lang)}">{alternates}<link rel="icon" href="/cec-assets/favicon.png">{chrome}</head><body id="top"><a class="skip" href="#main">{e(t['skip'])}</a>{header}<main id="main">{main}</main>{footer}{controls}</body></html>'''
