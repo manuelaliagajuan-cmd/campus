@@ -68,6 +68,8 @@ for page_path, lang, url in pages:
         assert f'!1s{unquote(MAP_FEATURE_ID)}!2s' in unquote(maps[0]['src'])
         assert maps[0]['loading'] == 'lazy' and maps[0]['title']
         anchors = page.attrs('a')
+        assert any(a.get('href') == '#como-llegar' for a in anchors), page_path
+        assert any(attrs.get('id') == 'como-llegar' for _, attrs in page.tags), page_path
         map_links = [urlsplit(a['href']) for a in anchors if a['href'].startswith('https://www.google.com/maps/search/')]
         walk_links = [a for a in anchors if a['href'].startswith('https://www.google.com/maps/dir/')]
         assert len(walk_links) == 8
@@ -257,3 +259,16 @@ assert {e.text for e in sitemap.findall('.//{*}loc')} == {*VERSIONS.values(), DO
 assert 'Sitemap: https://cecalicante.es/sitemap.xml' in (ROOT / 'robots.txt').read_text()
 print('PASS: public URLs, language hints, canonicals, schema, form target, sitemap and assets.')
 
+
+# All translated public pages must omit the visible stock photo labels.
+for lang in LANGUAGES:
+    for url in (service_route('refuerzo-academico', lang), service_route('idiomas', lang), *(course_route(c[0], lang) for c in COURSES)):
+        path = ROOT / url.strip('/') / 'index.html'
+        html = path.read_text()
+        assert 'class="catalog-photo-note"' not in html, path
+        if 'refuerzo-academico' in url:
+            assert '<figcaption>' not in html, path
+    contact = ROOT / contact_route(lang).strip('/') / 'index.html'
+    assert 'id="como-llegar"' in contact.read_text(), contact
+    spanish = ROOT / service_route('idiomas', lang).strip('/') / 'index.html'
+    assert f'href="{contact_route(lang)}#como-llegar"' in spanish.read_text(), spanish

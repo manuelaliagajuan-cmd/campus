@@ -78,7 +78,7 @@ def catalogue(lang):
     <div class="catalog-filters" data-catalog-filters hidden><div class="catalog-filter-title"><strong>{e(t['filters'])}</strong><button type="button" class="catalog-reset" data-catalog-reset>{e(t['reset'])}</button></div><div class="catalog-filter-row">{filters('mode',('onsite','online'))}{filters('kind',('group','private'))}</div></div>
     <p class="catalog-count" data-catalog-count aria-live="polite"><span>6</span> · {e(t['found'])}</p>
     <div class="catalog-grid">{''.join(card(i,lang) for i in range(len(COURSES)))}</div>
-    <p class="catalog-empty" data-catalog-empty hidden>{e(t['empty'])}</p><p class="catalog-photo-note">{e(t['image_note'])}</p>
+    <p class="catalog-empty" data-catalog-empty hidden>{e(t['empty'])}</p>
     </section>'''
 def options(i,lang):
     c=COURSES[i]
@@ -101,4 +101,4 @@ def detail(i,lang,header,footer,controls,chrome,domain):
     return f'''<!doctype html>
 <html lang="{lang}" dir="{LANGUAGES[lang][2]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{e(title)} | CEC Alicante</title><meta name="description" content="{e(desc)}"><meta name="robots" content="index,follow"><link rel="canonical" href="{domain+course_route(slug,lang)}">{alternates}<link rel="icon" href="/cec-assets/favicon.png">{chrome}<link rel="stylesheet" href="/cec-assets/catalog.css?v=1"><script src="/cec-assets/catalog.js?v=1" defer></script></head>
 <body id="top">{header}<main class="wrap course-detail section" id="contenido"><a class="course-back" href="{route(lang)}idiomas/#elige-idioma">← {e(t['back'])}</a><div class="course-detail-grid">{cover(i,lang)}<div class="course-info"><p class="eyebrow">{e(t[kind])} · {e(t[mode])}</p><h1>{e(name(i,lang))}</h1><p class="course-duration">{e(str(hours)+' '+t['hours'] if hours else t['flexible'])} · {e(t['price'])}</p><p>{e(desc)}</p><div class="course-rates"><h2>{e(t['options'])}</h2><fieldset><legend class="visually-hidden">{e(t['choose'])}</legend>{price_rows}</fieldset></div><a class="button course-enrol" data-course-enrol href="{e(enrol_url(i,lang,opts[0][0]))}">{e(CTA[lang])}</a><p class="course-availability">{e(t['availability'])}</p><div class="catalog-tools"><a href="{TEST}">{e(t['level'])} ↗</a><a href="{PDF}" download>{e(t['pdf'])} ↓</a></div></div></div>
-<section class="course-related"><h2>{e(t['related'])}</h2><div class="catalog-grid">{''.join(card(j,lang) for j in related)}</div><p class="catalog-photo-note">{e(t['image_note'])}</p></section></main>{footer}{controls}</body></html>'''
+<section class="course-related"><h2>{e(t['related'])}</h2><div class="catalog-grid">{''.join(card(j,lang) for j in related)}</div></section></main>{footer}{controls}</body></html>'''

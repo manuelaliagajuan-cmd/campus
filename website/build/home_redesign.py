@@ -69,6 +69,8 @@ def faq(lang, text, service_route):
         match = re.search(r'<section class="[^"]*\b(?:idi|ref|rent)-faq"[^>]*>.*?</section>',html,re.S)
         rows = re.findall(r'<details\b.*?</details>',match[0],re.S)
         rows = [r.replace('href="#',f'href="{service_route(slug,lang)}#') for r in rows]
+        # The homepage already contains the full location guide, so jump to it directly.
+        rows = [re.sub(r'href="[^"]*/contacto/#como-llegar"', 'href="#como-llegar"', r) for r in rows]
         sections.append((label,rows))
     # Pull the real pre-enrolment answer from the school support FAQ rather than invent policy.
     registration = sections[1][1].pop(1)
