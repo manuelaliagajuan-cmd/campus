@@ -78,9 +78,25 @@
  .idi-footer nav{margin:0}
 }
 
-.idi-hero{display:flex;flex-direction:column;background:var(--wash);color:var(--blue)}
-.idi-hero-copy{order:1;width:100%;max-width:var(--width);margin-inline:auto;padding:clamp(24px,4vw,48px) var(--pad)}
-.idi-hero h1{max-width:27ch;margin:.25em 0;font-size:clamp(2rem,4vw,3.8rem)}
-.idi-hero-media img{width:100%;height:clamp(240px,38vw,540px);object-fit:cover;object-position:center 42%}
-.idi-hero .button{margin-top:1rem}
-#elige-idioma{scroll-margin-top:8rem}
+/* A single photographic hero: the heading and CTA sit over the image. */
+.idi-hero{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr);align-items:center;min-height:clamp(510px,40vw,640px);background:var(--blue);color:var(--white)}
+.idi-hero-media{position:absolute;inset-block:0;inset-inline-start:auto;inset-inline-end:0;width:78%;height:100%;margin:0;z-index:-2}
+.idi-hero-media img{width:100%;height:100%;object-fit:cover;object-position:center 39%}
+.idi-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#212a5e 0%,#212a5efa 27%,#212a5edb 41%,#212a5e75 56%,#212a5e05 80%,transparent);pointer-events:none}
+[dir=rtl] .idi-hero::before{background:linear-gradient(270deg,#212a5e 0%,#212a5efa 27%,#212a5edb 41%,#212a5e75 56%,#212a5e05 80%,transparent)}
+.idi-hero-copy{width:100%;max-width:var(--width);margin-inline:auto;padding:clamp(48px,5vw,76px) var(--pad)}
+.idi-hero h1{max-width:min(16ch,45vw);margin:.35em 0;font-size:clamp(2.4rem,4.1vw,3.8rem);line-height:1.04;text-wrap:balance}
+.idi-hero .idi-lead{max-width:min(39ch,42vw);margin:0 0 1.15rem;line-height:1.5}
+.idi-hero .button{margin-top:.65rem}
+.idi-hero .button:focus-visible{outline-color:var(--white)}
+#elige-idioma{scroll-margin-top:8rem;padding-block-start:clamp(2rem,4.3vw,4rem)}
+@media(max-width:760px){
+ .idi-hero{min-height:0}
+ .idi-hero-media{inset:0 0 auto;width:100%;height:clamp(265px,70vw,460px)}
+ .idi-hero-media img{object-position:center 34%}
+ .idi-hero::before,[dir=rtl] .idi-hero::before{height:clamp(265px,70vw,460px);bottom:auto;background:linear-gradient(180deg,transparent 0%,#212a5e12 34%,#212a5e99 65%,#212a5e 100%)}
+ .idi-hero-copy{padding:clamp(196px,55vw,350px) var(--pad) 40px}
+ .idi-hero h1{max-width:19ch;font-size:clamp(2.15rem,6.6vw,3.15rem)}
+ .idi-hero .idi-lead{max-width:44ch}
+ #elige-idioma{scroll-margin-top:5rem}
+}

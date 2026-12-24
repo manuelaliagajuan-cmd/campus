@@ -240,6 +240,9 @@ for lang in LANGUAGES:
             assert any(a.get('name') == '_lang' and a['value'] == lang for a in page.attrs('input'))
 for lang in LANGUAGES:
     page = Page(ROOT / service_route('idiomas',lang).strip('/') / 'index.html')
+    sections = page.attrs('section')
+    assert sections[0].get('class') == 'idi-hero' and sections[1].get('id') == 'elige-idioma', lang
+    assert any(a.get('href') == '/cec-assets/idiomas.css?v=3' for a in page.attrs('link')), lang
     cards = [a for a in page.attrs('a') if 'data-course-card' in a]
     assert len(cards) == 6 and {a['href'] for a in cards} == {course_route(c[0],lang) for c in COURSES}
     assert {a['value'] for a in page.attrs('input') if a.get('name') == 'mode'} == {'all','online','onsite'}
