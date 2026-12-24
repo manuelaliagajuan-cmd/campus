@@ -47,7 +47,32 @@ SPANISH_HOME_CARD = {
 "hi": ("विदेशी विद्यार्थियों के लिए स्पेनिश", "अलिकांते में रोज़मर्रा के जीवन, काम और पढ़ाई के लिए स्पेनिश सीखें। हमारे पाठ्यक्रम और DELE परीक्षा की तैयारी देखें।"),
 }
 
-def hero(lang, service_route, course_route, image):
+HOME_VISUALS = {
+    "es": ("Nuestras instalaciones", "Ver las aulas", "Profesora acompañando a un alumno mientras realiza ejercicios"),
+    "en": ("Our facilities", "Explore our classrooms", "Two students practising Spanish conversation together"),
+    "fr": ("Nos installations", "Découvrir nos salles", "Deux étudiantes pratiquant la conversation en espagnol"),
+    "ru": ("Наш центр", "Посмотреть аудитории", "Две ученицы практикуют разговорный испанский"),
+    "uk": ("Наші приміщення", "Переглянути аудиторії", "Дві студентки практикують розмовну іспанську"),
+    "zh-CN": ("我们的教学设施", "查看教室", "两名学生一起练习西班牙语会话"),
+    "ar": ("مرافقنا", "تعرّف على قاعاتنا", "طالبتان تتدربان على المحادثة باللغة الإسبانية"),
+    "hi": ("हमारी सुविधाएँ", "हमारी कक्षाएँ देखें", "दो छात्राएँ मिलकर स्पेनिश बातचीत का अभ्यास कर रही हैं"),
+}
+
+def hero_image(lang):
+    name, size = ('refuerzo-cec', 1536) if lang == 'es' else ('espanol-paneles', 1800)
+    alt = HOME_VISUALS[lang][2]
+    return f'<img src="/cec-assets/{name}-{size}.webp" srcset="/cec-assets/{name}-768.webp 768w, /cec-assets/{name}-{size}.webp {size}w" sizes="(max-width: 760px) 100vw, 78vw" alt="{escape(alt)}" fetchpriority="high" decoding="async">'
+
+def facilities(lang, text, service_route):
+    title, cta, _ = HOME_VISUALS[lang]
+    route = service_route('alquiler-de-aulas', lang)
+    return f'''<section class="spaces section cec-home-facilities" id="aulas"><div class="wrap cec-facilities-grid">
+    <div class="cec-facilities-copy"><h2>{escape(title)}</h2><p>{escape(text['spaces_intro'])}</p>
+    <a class="button" href="{route}#espacios-alquiler">{escape(cta)}</a></div>
+    <figure class="cec-facilities-image"><img src="/cec-assets/recepcion-iluminada-800.webp" alt="{escape(text['hero_alt'])}" srcset="/cec-assets/recepcion-iluminada-480.webp 480w, /cec-assets/recepcion-iluminada-800.webp 800w, /cec-assets/recepcion-iluminada-1152.webp 1152w" sizes="(max-width: 760px) 100vw, 50vw" loading="lazy" decoding="async"></figure>
+  </div></section>'''
+
+def hero(lang, service_route, course_route):
     headline, lead, spanish_cta, secondary_cta = HERO[lang]
     if lang == 'es':
         primary, secondary = (secondary_cta, service_route('refuerzo-academico', lang)), (spanish_cta, service_route('idiomas', lang))
@@ -59,7 +84,7 @@ def hero(lang, service_route, course_route, image):
       <p>{lead}</p>
       <div class="actions"><a class="button button-cut" href="{primary[1]}">{primary[0]}</a>
       <a class="button outline" href="{secondary[1]}">{secondary[0]}</a></div>
-    </div><figure class="hero-image">{image}</figure></section>'''
+    </div><figure class="hero-image">{hero_image(lang)}</figure></section>'''
 
 def faq(lang, text, service_route):
     suffix = '' if lang == 'es' else '.' + lang

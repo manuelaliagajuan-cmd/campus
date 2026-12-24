@@ -87,6 +87,11 @@ for page_path, lang, url in pages:
         hero_buttons = [a['href'] for a in anchors if a.get('class') in ('button button-cut','button outline')][:2]
         expected_hero = [service_route('refuerzo-academico',lang), service_route('idiomas',lang)] if lang == 'es' else [service_route('idiomas',lang), course_route('dele',lang)]
         assert hero_buttons == expected_hero, (lang, hero_buttons)
+        hero_img = [a for a in page.attrs('img') if a.get('fetchpriority') == 'high']
+        assert len(hero_img) == 1 and hero_img[0]['src'] == ('/cec-assets/refuerzo-cec-1536.webp' if lang == 'es' else '/cec-assets/espanol-paneles-1800.webp'), page_path
+        assert any(a.get('src') == '/cec-assets/recepcion-iluminada-800.webp' and a.get('loading') == 'lazy' for a in page.attrs('img')), page_path
+        assert any(a.get('href') == '/cec-assets/home.css?v=1' for a in page.attrs('link')), page_path
+        assert any(a.get('href') == service_route('alquiler-de-aulas', lang) + '#espacios-alquiler' for a in anchors), page_path
         assert ('DELE' in meta['description']) == (lang != 'es')
         assert {a['data-language']: a['href'] for a in anchors if 'data-language' in a} == {
             locale: route(locale) for locale in LANGUAGES

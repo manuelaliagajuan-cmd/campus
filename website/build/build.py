@@ -11,7 +11,7 @@ from visit import ASSETS as VISIT_ASSETS, travel_guide
 from preinscripciones import CTA, HOME_ACTIONS, pre_route, render_pre, extra
 from catalog import COURSES, catalogue, course_route, detail
 from footer_copy import FOOTER
-from home_redesign import hero as film_hero, faq as home_faq, CONTACT_COPY, HERO, SPANISH_HOME_CARD
+from home_redesign import hero as film_hero, facilities as home_facilities, faq as home_faq, CONTACT_COPY, HERO, SPANISH_HOME_CARD
 from services import COPY as SERVICE_COPY, render as render_services
 from legal_copy import LEGAL_SLUGS, legal_route, render_legal
 
@@ -248,15 +248,12 @@ def body(lang):
 <a class="skip" href="#main">{t['skip']}</a>
 {header(lang)}
 <main id="main">
-  {film_hero(lang, service_route, course_route, photo('recepcion-iluminada', t['hero_alt'], hero=True))}
+  {film_hero(lang, service_route, course_route)}
   <section class="wrap section" id="cursos">
     <div class="section-head"><h2>{t['areas']}</h2></div>
     <div class="cards">{''.join(card(t, i, lang) for i in ((1, 0, 2) if lang == 'es' else (0, 1, 2)))}</div>
   </section>
-  <section class="spaces section" id="aulas"><div class="wrap">
-    <div class="section-head"><h2>{t['nav'][1]}</h2><p>{t['spaces_intro']}</p></div>
-    {button(SERVICE_BUTTONS[lang][2], service_route('alquiler-de-aulas', lang), 'button')}
-  </div></section>
+  {home_facilities(lang, t, service_route)}
   <section class="dark section band-cut" id="alquiler"><span id="actividades"></span><div class="wrap cowork" data-reveal>
     <div><p class="eyebrow">{t['nav'][2]}</p><h2>{t['cowork_title']}</h2><p>{t['cowork_intro']}</p>
     <div class="actions">{button(SERVICE_BUTTONS[lang][2], service_route('alquiler-de-aulas', lang), 'button button-cut')}</div></div>
@@ -387,12 +384,12 @@ def head(lang):
     t = dict(TEXT[lang], title=HERO[lang][0]+' | CEC Alicante', description=HERO[lang][1])
     page = route(lang)
     alternate = '\n'.join(f'<link rel="alternate" hreflang="{code}" href="{url}">' for code, url in VERSIONS.items())
-    share_photo = DOMAIN + asset('recepcion-iluminada-1152.webp')
+    share_photo = DOMAIN + asset('refuerzo-cec-1536.webp' if lang == 'es' else 'espanol-paneles-1800.webp')
     org = {
         '@context': 'https://schema.org', '@type': ['EducationalOrganization', 'LocalBusiness'],
         '@id': DOMAIN + '/#centro', 'name': 'Centro de Estudios Campoamor',
         'alternateName': 'CEC Alicante', 'url': DOMAIN + '/', 'logo': DOMAIN + asset('logo.svg'),
-        'image': share_photo, 'email': CONTACT, 'telephone': PHONE,
+        'image': DOMAIN + asset('recepcion-iluminada-1152.webp'), 'email': CONTACT, 'telephone': PHONE,
         'address': {'@type': 'PostalAddress', 'streetAddress': ADDRESS, 'postalCode': '03009',
                     'addressLocality': 'Alicante', 'addressCountry': 'ES'},
         'sameAs': ['https://www.instagram.com/cecalicante/']
@@ -418,6 +415,7 @@ def document(lang):
 {CHROME_ASSETS}
 {VISIT_ASSETS}
 <link rel="stylesheet" href="/cec-assets/contact-layout.css?v=3">
+<link rel="stylesheet" href="/cec-assets/home.css?v=1">
 </head><body id="top">{body(lang)}</body></html>'''
 
 
