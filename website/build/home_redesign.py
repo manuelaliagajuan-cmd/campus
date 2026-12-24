@@ -27,24 +27,38 @@ CONTACT_COPY = {
 SPANISH = {'es':'Español','en':'Spanish','fr':'Espagnol','ru':'Испанский','uk':'Іспанська','zh-CN':'西班牙语','ar':'الإسبانية','hi':'स्पेनिश'}
 
 HERO = {
-'es': ('Español y refuerzo escolar en Alicante','Clases de español para comunicarte con confianza y apoyo escolar para Primaria, ESO y Bachillerato. Aprende a tu ritmo en nuestro centro de Campoamor.','Ver clases de español','Ver refuerzo escolar'),
-'en': ('Spanish and school support in Alicante','Build confidence in Spanish and get academic support for primary and secondary school, at our centre in Campoamor.','Spanish classes','School support'),
-'fr': ('Espagnol et soutien scolaire à Alicante','Apprenez à communiquer en espagnol et bénéficiez d’un soutien scolaire du primaire au lycée, dans notre centre de Campoamor.','Cours d’espagnol','Soutien scolaire'),
-'ru': ('Испанский язык и школьная поддержка в Аликанте','Изучайте испанский для общения и получайте поддержку в учёбе в начальной и средней школе в нашем центре в Кампоаморе.','Курсы испанского','Школьная поддержка'),
-'uk': ('Іспанська мова та шкільна підтримка в Аліканте','Вивчайте іспанську для спілкування й отримуйте підтримку у навчанні в початковій та середній школі в нашому центрі в Кампоаморі.','Курси іспанської','Шкільна підтримка'),
-'zh-CN': ('阿利坎特西班牙语与课业辅导','在坎波阿莫尔中心学习实用西班牙语，并为小学、初中和高中学生提供课业辅导。','西班牙语课程','课业辅导'),
-'ar': ('اللغة الإسبانية والدعم المدرسي في أليكانتي','تعلّم التواصل بالإسبانية واحصل على دعم دراسي للمرحلتين الابتدائية والثانوية في مركزنا في كامبوامور.','دروس الإسبانية','الدعم المدرسي'),
-'hi': ('अलिकांते में स्पेनिश और स्कूल सहायता','कैम्पोआमोर के हमारे केंद्र में आत्मविश्वास के साथ स्पेनिश सीखें और प्राथमिक व माध्यमिक स्तर की पढ़ाई में सहायता पाएँ।','स्पेनिश कक्षाएँ','स्कूल सहायता'),
+"es": ("Refuerzo escolar en Alicante", "Clases de apoyo para Primaria, ESO y Bachillerato. Refuerza conocimientos, gana confianza y mejora tus hábitos de estudio en nuestro centro de Campoamor.", "Ver clases de español", "Ver refuerzo escolar"),
+"en": ("Learn Spanish in Alicante", "Spanish courses for international students. Build confidence for everyday life, work or study, and prepare for the DELE exam, including A2 for Spanish citizenship where required.", "Explore Spanish courses", "DELE for Spanish citizenship"),
+"fr": ("Apprendre l’espagnol à Alicante", "Cours d’espagnol pour les étrangers. Gagnez en aisance au quotidien, au travail ou dans vos études et préparez le DELE, notamment le niveau A2 pour la nationalité espagnole si nécessaire.", "Voir les cours d’espagnol", "DELE pour la nationalité"),
+"ru": ("Изучайте испанский в Аликанте", "Курсы испанского для иностранцев: общение в повседневной жизни, работа и учёба. Подготовка к экзамену DELE, в том числе A2 для получения гражданства Испании, если он необходим.", "Курсы испанского", "DELE для гражданства"),
+"uk": ("Вивчайте іспанську в Аліканте", "Курси іспанської для іноземців: спілкування в повсякденному житті, робота та навчання. Підготовка до іспиту DELE, зокрема A2 для отримання громадянства Іспанії, якщо він потрібен.", "Курси іспанської", "DELE для громадянства"),
+"zh-CN": ("在阿利坎特学习西班牙语", "面向外国学员的西班牙语课程，帮助您在日常生活、工作和学习中自信交流，并为 DELE 考试做好准备，包括申请西班牙国籍时可能需要的 A2 级别。", "查看西班牙语课程", "西班牙国籍 DELE 备考"),
+"ar": ("تعلّم الإسبانية في أليكانتي", "دورات اللغة الإسبانية للأجانب للتواصل بثقة في الحياة اليومية والعمل والدراسة، والتحضير لامتحان DELE، بما في ذلك مستوى A2 عند الحاجة إليه لطلب الجنسية الإسبانية.", "استكشف دورات الإسبانية", "DELE للجنسية الإسبانية"),
+"hi": ("अलिकांते में स्पेनिश सीखें", "विदेशी विद्यार्थियों के लिए स्पेनिश पाठ्यक्रम। रोज़मर्रा के जीवन, काम और पढ़ाई के लिए आत्मविश्वास बढ़ाएँ और DELE परीक्षा की तैयारी करें, जिसमें आवश्यकता होने पर स्पेनिश नागरिकता के लिए A2 स्तर भी शामिल है।", "स्पेनिश पाठ्यक्रम देखें", "नागरिकता के लिए DELE"),
 }
 
-def hero(lang, service_route, image):
-    headline, lead, spanish_cta, support_cta = HERO[lang]
+SPANISH_HOME_CARD = {
+"en": ("Spanish for international students", "Learn Spanish for daily life in Alicante, work or study. Explore our courses and DELE exam preparation."),
+"fr": ("Espagnol pour les étrangers", "Apprenez l’espagnol pour la vie quotidienne à Alicante, le travail ou les études. Découvrez nos cours et la préparation au DELE."),
+"ru": ("Испанский для иностранцев", "Изучайте испанский для жизни в Аликанте, работы и учёбы. Выберите курс или подготовку к экзамену DELE."),
+"uk": ("Іспанська для іноземців", "Вивчайте іспанську для життя в Аліканте, роботи та навчання. Оберіть курс або підготовку до DELE."),
+"zh-CN": ("外国学员西班牙语课程", "学习在阿利坎特生活、工作和学习所需的西班牙语。了解我们的课程和 DELE 备考。"),
+"ar": ("الإسبانية للأجانب", "تعلّم الإسبانية للحياة اليومية في أليكانتي والعمل والدراسة. اكتشف دوراتنا والتحضير لامتحان DELE."),
+"hi": ("विदेशी विद्यार्थियों के लिए स्पेनिश", "अलिकांते में रोज़मर्रा के जीवन, काम और पढ़ाई के लिए स्पेनिश सीखें। हमारे पाठ्यक्रम और DELE परीक्षा की तैयारी देखें।"),
+}
+
+def hero(lang, service_route, course_route, image):
+    headline, lead, spanish_cta, secondary_cta = HERO[lang]
+    if lang == 'es':
+        primary, secondary = (secondary_cta, service_route('refuerzo-academico', lang)), (spanish_cta, service_route('idiomas', lang))
+    else:
+        primary, secondary = (spanish_cta, service_route('idiomas', lang)), (secondary_cta, course_route('dele', lang))
     return f'''<section class="hero cec-home-hero" aria-labelledby="page-title">
     <div class="hero-copy"><p class="eyebrow">Campoamor · Alicante</p>
       <h1 id="page-title" tabindex="-1">{headline}</h1>
       <p>{lead}</p>
-      <div class="actions"><a class="button button-cut" href="{service_route('idiomas',lang)}">{spanish_cta}</a>
-      <a class="button outline" href="{service_route('refuerzo-academico',lang)}">{support_cta}</a></div>
+      <div class="actions"><a class="button button-cut" href="{primary[1]}">{primary[0]}</a>
+      <a class="button outline" href="{secondary[1]}">{secondary[0]}</a></div>
     </div><figure class="hero-image">{image}</figure></section>'''
 
 def faq(lang, text, service_route):
@@ -59,6 +73,8 @@ def faq(lang, text, service_route):
     # Pull the real pre-enrolment answer from the school support FAQ rather than invent policy.
     registration = sections[1][1].pop(1)
     sections.append((COPY[lang][8],[registration]))
+    if lang == 'es':
+        sections[0], sections[1] = sections[1], sections[0]
     tabs=''.join(f'<button type="button" data-faq-tab="{i}" aria-pressed="{str(i==0).lower()}" aria-controls="cec-faq-{i}">{escape(label)}</button>' for i,(label,_) in enumerate(sections))
     panels=''.join(f'<div class="cec-faq-panel" id="cec-faq-{i}" data-faq-panel="{i}">{"".join(rows)}</div>' for i,(_,rows) in enumerate(sections))
     return f'<section class="section cec-faq-section" id="faqs"><div class="wrap"><h2>{COPY[lang][7]}</h2><div class="cec-faq-tabs" hidden>{tabs}</div>{panels}</div></section>'

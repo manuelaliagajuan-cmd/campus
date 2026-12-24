@@ -80,7 +80,12 @@ for page_path, lang, url in pages:
         assert len(map_links) == 1 and map_links[0].path == '/maps/search/'
         assert parse_qs(map_links[0].query)['query_place_id'] == [MAP_PLACE_ID]
         cards = [a for a in anchors if 'service-card' in a.get('class', '').split()]
-        assert [a['href'] for a in cards] == [service_route(slug, lang) for slug in ('idiomas','refuerzo-academico','servicios')]
+        ordered_slugs = ('refuerzo-academico','idiomas','servicios') if lang == 'es' else ('idiomas','refuerzo-academico','servicios')
+        assert [a['href'] for a in cards] == [service_route(slug, lang) for slug in ordered_slugs]
+        hero_buttons = [a['href'] for a in anchors if a.get('class') in ('button button-cut','button outline')][:2]
+        expected_hero = [service_route('refuerzo-academico',lang), service_route('idiomas',lang)] if lang == 'es' else [service_route('idiomas',lang), course_route('dele',lang)]
+        assert hero_buttons == expected_hero, (lang, hero_buttons)
+        assert ('DELE' in meta['description']) == (lang != 'es')
         assert {a['data-language']: a['href'] for a in anchors if 'data-language' in a} == {
             locale: route(locale) for locale in LANGUAGES
         }

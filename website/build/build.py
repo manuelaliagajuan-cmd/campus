@@ -11,7 +11,7 @@ from visit import ASSETS as VISIT_ASSETS, travel_guide
 from preinscripciones import CTA, HOME_ACTIONS, pre_route, render_pre, extra
 from catalog import COURSES, catalogue, course_route, detail
 from footer_copy import FOOTER
-from home_redesign import hero as film_hero, faq as home_faq, CONTACT_COPY, HERO
+from home_redesign import hero as film_hero, faq as home_faq, CONTACT_COPY, HERO, SPANISH_HOME_CARD
 from services import COPY as SERVICE_COPY, render as render_services
 from legal_copy import LEGAL_SLUGS, legal_route, render_legal
 
@@ -115,6 +115,9 @@ def card(t, idx, lang):
     status = ''
     slug = SERVICES[idx]
     label = SERVICE_BUTTONS[lang][idx]
+    if idx == 0 and lang != 'es':
+        name, body = SPANISH_HOME_CARD[lang]
+        label = HERO[lang][2]
     if idx == 2:
         name, _, body = SERVICE_COPY[lang][:3]
         image, css, alt, label, slug = 'servicios', '', '', {'es':'Ver servicios','en':'Explore services','fr':'Voir les services','ru':'Все услуги','uk':'Усі послуги','zh-CN':'查看服务','ar':'استكشف الخدمات','hi':'सेवाएँ देखें'}[lang], 'servicios'
@@ -245,10 +248,10 @@ def body(lang):
 <a class="skip" href="#main">{t['skip']}</a>
 {header(lang)}
 <main id="main">
-  {film_hero(lang, service_route, photo('recepcion-iluminada', t['hero_alt'], hero=True))}
+  {film_hero(lang, service_route, course_route, photo('recepcion-iluminada', t['hero_alt'], hero=True))}
   <section class="wrap section" id="cursos">
     <div class="section-head"><h2>{t['areas']}</h2></div>
-    <div class="cards">{''.join(card(t, i, lang) for i in range(3))}</div>
+    <div class="cards">{''.join(card(t, i, lang) for i in ((1, 0, 2) if lang == 'es' else (0, 1, 2)))}</div>
   </section>
   <section class="spaces section" id="aulas"><div class="wrap">
     <div class="section-head"><h2>{t['nav'][1]}</h2><p>{t['spaces_intro']}</p></div>
