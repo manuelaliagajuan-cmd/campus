@@ -7,3 +7,5 @@
 - Fecha de captura indicada por Pexels: 10 de octubre de 2019; Canon EOS 5D Mark IV.
 - Archivos: refuerzo-real-800.jpg y refuerzo-real-1600.jpg. Descargados de Pexels a los tamaños indicados, sin alterar la escena mediante IA.
 - Uso: fotografía de stock para ilustrar el servicio; las personas y el lugar no se identifican como profesorado o instalaciones de CEC.
+
+- Versiones de cabecera: refuerzo-pared-800.webp y refuerzo-pared-1600.webp. Composición manual no generativa: máscara trazada del primer plano, pared blanca y onda azul corporativa detrás; se conserva la fotografía original de las personas y los objetos. No se utilizaron herramientas generativas.
