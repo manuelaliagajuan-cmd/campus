@@ -243,6 +243,14 @@ for lang in LANGUAGES:
     sections = page.attrs('section')
     assert sections[0].get('class') == 'idi-hero' and sections[1].get('id') == 'elige-idioma', lang
     assert any(a.get('href') == '/cec-assets/idiomas.css?v=4' for a in page.attrs('link')), lang
+    # FAQs on the homepage and Spanish catalogue must link directly to the
+    # localized English page and Spanish course section, not the legacy shop.
+    for faq_path in (ROOT / route(lang).strip('/') / 'index.html', ROOT / service_route('idiomas',lang).strip('/') / 'index.html'):
+        faq_blocks = [part.split('</details>', 1)[0] for part in faq_path.read_text().split('<details')[1:]]
+        assert any('href="' + service_route('ingles', lang) + '"' in part for part in faq_blocks), faq_path
+        price_blocks = [part for part in faq_blocks if '/pdf/precios-espanol-cec-2026-2027.pdf' in part]
+        assert len(price_blocks) == 1 and 'href="' + service_route('idiomas', lang) + '#elige-idioma"' in price_blocks[0], faq_path
+        assert 'href="/comprar.html"' not in price_blocks[0], faq_path
     cards = [a for a in page.attrs('a') if 'data-course-card' in a]
     assert len(cards) == 6 and {a['href'] for a in cards} == {course_route(c[0],lang) for c in COURSES}
     assert {a['value'] for a in page.attrs('input') if a.get('name') == 'mode'} == {'all','online','onsite'}
