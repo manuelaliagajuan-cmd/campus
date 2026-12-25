@@ -124,7 +124,7 @@ assert all('alt' in a and (ROOT / urlsplit(a['src']).path.lstrip('/')).is_file()
 for lang in LANGUAGES:
     page = Page(ROOT / service_route('refuerzo-academico', lang).strip('/') / 'index.html')
     hero_images = [a for a in page.attrs('img') if a.get('fetchpriority') == 'high']
-    assert len(hero_images) == 1 and hero_images[0]['src'] == '/cec-assets/refuerzo-perfil-1600.webp', lang
+    assert len(hero_images) == 1 and hero_images[0]['src'] == '/cec-assets/refuerzo-vinilo-suave-1600.webp', lang
     links = [urlsplit(a['href']) for a in page.attrs('a') if 'curso=refuerzo' in a.get('href', '')]
     assert len(links) == 5 and all(link.path == pre_route(lang) for link in links)
     assert {q['etapa'][0] for link in links if 'etapa' in (q := parse_qs(link.query))} == {'primaria', 'eso', 'bachillerato'}

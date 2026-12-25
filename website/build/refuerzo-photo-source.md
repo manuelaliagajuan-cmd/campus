@@ -13,3 +13,5 @@
 - Revisión del recorte: contorno de pelo, espalda y mano de la alumna corregidos mediante máscara manual; transparencia suave en las puntas del cabello y vinilo separado ligeramente de la cabeza. Versiones refuerzo-revisado-800.webp y refuerzo-revisado-1600.webp.
 
 - Revisión definitiva del perfil: se conserva íntegra la zona de la cabeza de la alumna directamente de la fotografía original, con su fondo blanco emparejado con la pared, para no recortar cabello ni rasgos. Versiones refuerzo-perfil-800.webp y refuerzo-perfil-1600.webp.
+
+- Acabado del vinilo: azul grisáceo suave #8592b4 para diferenciarlo visualmente del panel corporativo #212a5e; se mantiene intacta la composición y el primer plano. Versiones refuerzo-vinilo-suave-800.webp y refuerzo-vinilo-suave-1600.webp.
