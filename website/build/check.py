@@ -13,7 +13,7 @@ sys.path.insert(0, str(ROOT / 'build'))
 from localize import LANGUAGES, route
 from legal_copy import LEGAL_SLUGS, legal_route
 from build import MAP_FEATURE_ID, MAP_PLACE_ID, WAITLIST_LEVELS, contact_route, service_route, SERVICES, pre_route
-from catalog import COURSES, course_route, options
+from catalog import COURSES, course_route, options, price_pdf as localized_price_pdf, placement_test
 
 VERSIONS = {lang: DOMAIN + route(lang) for lang in LANGUAGES} | {'x-default': DOMAIN + route('es')}
 
@@ -248,7 +248,7 @@ for lang in LANGUAGES:
     for faq_path in (ROOT / route(lang).strip('/') / 'index.html', ROOT / service_route('idiomas',lang).strip('/') / 'index.html'):
         faq_blocks = [part.split('</details>', 1)[0] for part in faq_path.read_text().split('<details')[1:]]
         assert any('href="' + service_route('ingles', lang) + '"' in part for part in faq_blocks), faq_path
-        price_blocks = [part for part in faq_blocks if '/pdf/precios-espanol-cec-2026-2027.pdf' in part]
+        price_blocks = [part for part in faq_blocks if localized_price_pdf(lang) in part]
         assert len(price_blocks) == 1 and 'href="' + service_route('idiomas', lang) + '#elige-idioma"' in price_blocks[0], faq_path
         assert 'href="/comprar.html"' not in price_blocks[0], faq_path
     cards = [a for a in page.attrs('a') if 'data-course-card' in a]
@@ -297,3 +297,12 @@ for lang in LANGUAGES:
         path = ROOT / service_route(slug, lang).strip('/') / 'index.html'
         assert '<span aria-hidden="true">→</span>' not in path.read_text(), path
 assert '<span aria-hidden="true">→</span>' not in (ROOT / 'cec-assets/site.js').read_text()
+
+# Verify localized price documents and placement-test links for every Spanish-course locale.
+for lang in LANGUAGES:
+    pdf = localized_price_pdf(lang)
+    assert (ROOT / pdf.lstrip('/')).read_bytes().startswith(b'%PDF-'), lang
+    for url in [service_route('idiomas', lang)] + [course_route(c[0], lang) for c in COURSES]:
+        page = Page(ROOT / url.lstrip('/') / 'index.html')
+        assert any(a.get('href') == pdf and 'download' in a for a in page.attrs('a')), url
+        assert any(a.get('href') == placement_test(lang) for a in page.attrs('a')), url
