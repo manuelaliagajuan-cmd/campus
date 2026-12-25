@@ -90,7 +90,9 @@
 .idi-hero .button{margin-top:.35rem;background:var(--white);border-color:var(--white);color:var(--blue)}
 .idi-hero .button:hover{background:var(--wash);border-color:var(--wash);color:var(--blue)}
 .idi-hero .button:focus-visible{outline-color:var(--white)}
-#elige-idioma{scroll-margin-top:8rem;padding-block-start:clamp(1.7rem,3vw,3rem)}
+/* Compensate for the shared 146px scroll padding and the catalogue's own
+   padding. Land the heading just below the sticky navigation, not the hero. */
+#elige-idioma{--catalog-top-space:clamp(1.7rem,3vw,3rem);scroll-margin-top:calc(-50px - var(--catalog-top-space));padding-block-start:var(--catalog-top-space)}
 @media(max-width:760px){
  .idi-hero{--idi-photo-h:clamp(235px,64vw,430px)}
  .idi-hero-media img{object-position:center 30%}
@@ -98,5 +100,5 @@
  [dir=rtl] .idi-hero-copy{border-radius:16px 0 0 0}
  .idi-hero h1{max-width:23ch;font-size:clamp(2rem,6.6vw,2.8rem)}
  .idi-hero .idi-lead{max-width:44ch}
- #elige-idioma{scroll-margin-top:5rem}
+ #elige-idioma{scroll-margin-top:calc(-62px - var(--catalog-top-space))}
 }
