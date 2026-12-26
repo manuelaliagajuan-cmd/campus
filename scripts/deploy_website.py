@@ -47,6 +47,7 @@ ERROR_CONFIG = '.htaccess'
 ERROR_BEGIN = b'# BEGIN CEC WEBSITE 404'
 ERROR_END = b'# END CEC WEBSITE 404'
 SPANISH_PRICES = 'pdf/precios-espanol-cec-2026-2027.pdf'
+SPANISH_PRICE_FILES = (SPANISH_PRICES, *(f'pdf/precios-espanol-cec-2026-2027-{lang.lower()}.pdf' for lang in LANGUAGES if lang != 'es'))
 OVERWRITTEN = ('index.html', 'robots.txt', 'sitemap.xml', 'comprar.html', 'privacidad.html')
 ORIGINAL = {
     'privacidad.html': 'ae6fc68953417fe2f8a46471ee7e24b5f9852a3954493dffd34f46c749496a87',
@@ -62,7 +63,7 @@ def digest(data):
 
 
 def release_files():
-    names = [CONTACT_ENDPOINT, ADDA_ENDPOINT, ERROR_ENDPOINT, SPANISH_PRICES, *OVERWRITTEN]
+    names = [CONTACT_ENDPOINT, ADDA_ENDPOINT, ERROR_ENDPOINT, *SPANISH_PRICE_FILES, *OVERWRITTEN]
     names += [f'{directory}/index.html' for directory in PUBLIC_DIRS[1:] if directory not in COURSE_PARENTS]
     names += [p.as_posix() for p in (ROOT / 'cec-assets').iterdir()
               if p.suffix in {'.css', '.js', '.webp', '.svg', '.png', '.woff2', '.woff', '.mp4'}]
@@ -70,10 +71,10 @@ def release_files():
     names += ['cec-assets/refuerzo-real-800.jpg', 'cec-assets/refuerzo-real-1600.jpg']
     names = [name.removeprefix('website/') for name in names]
     files = {name: (ROOT / name).read_bytes() for name in names}
-    return dict(sorted(files.items(), key=lambda entry: (entry[0] not in {CONTACT_ENDPOINT, SPANISH_PRICES}, entry[0] in ('index.html', 'cec-assets/language.js'), entry[0])))
+    return dict(sorted(files.items(), key=lambda entry: (entry[0] not in {CONTACT_ENDPOINT, *SPANISH_PRICE_FILES}, entry[0] in ('index.html', 'cec-assets/language.js'), entry[0])))
 
 
-def fetch(path, release='', status=200):
+def fetch(path, release='', status=200, content_type=None):
     url = f'{DOMAIN}/{path}' + (f'?cec-release={release}' if release else '')
     for attempt in range(3):
         try:
@@ -81,6 +82,8 @@ def fetch(path, release='', status=200):
             with urllib.request.urlopen(request, timeout=18) as response:
                 if response.status != status:
                     raise RuntimeError(f'Respuesta inesperada en {path}: {response.status}')
+                if content_type and response.headers.get_content_type() != content_type:
+                    raise RuntimeError(f'Tipo de contenido inesperado en {path}: {response.headers.get_content_type()}')
                 return response.read(4 * 1024 * 1024 + 1)
         except urllib.error.HTTPError as error:
             if error.code == status:
@@ -264,6 +267,10 @@ def publish(remote, release, files):
             public_path = '' if name == 'index.html' else name.removesuffix('index.html')
             if fetch(public_path, release) != expected:
                 raise RuntimeError(f'La respuesta pública difiere en {name}.')
+        for name in SPANISH_PRICE_FILES:
+            if fetch(name, release, content_type='application/pdf') != files[name]:
+                raise RuntimeError(f'El PDF público difiere en {name}.')
+            print(f'CEC_PDF_OK={name} HTTP=200 MIME=application/pdf', flush=True)
         if 'privacidad.html' in pending and fetch('privacidad', release) != files['privacidad.html']:
             raise RuntimeError('La versión pública de privacidad no coincide.')
         for slug, expected in legacy_documents.items():
