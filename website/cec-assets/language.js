@@ -37,10 +37,22 @@
   const explicit = normalise(url.searchParams.get('lang'));
   const current = routeInfo(url.pathname);
   const validExplicit = languages.has(explicit);
-  // A language-menu click is authoritative; a directly opened translated URL
-  // also establishes its language. Spanish-only pages never erase the preference.
+  function browserPreference() {
+    // Match regional and script variants to the site's published languages.
+    const candidates = [...(navigator.languages || []), navigator.language];
+    for (const candidate of candidates) {
+      const tag = normalise(candidate).trim().replace(/_/g, '-');
+      if (languages.has(tag)) return tag;
+      const base = tag.split('-')[0];
+      if (base === 'zh') return 'zh-cn';
+      if (languages.has(base)) return base;
+    }
+    return 'es';
+  }
+  // An explicit choice and a directly opened translated URL remain authoritative.
+  // Otherwise remember the visitor's preference, or detect the browser on first visit.
   let preferred = validExplicit ? explicit :
-    current.lang !== 'es' ? current.lang : languages.has(saved) ? saved : 'es';
+    current.lang !== 'es' ? current.lang : languages.has(saved) ? saved : browserPreference();
   try { localStorage.setItem(key, preferred); } catch {}
   if (validExplicit) url.searchParams.delete('lang');
   const target = destination(current.page, preferred);

@@ -242,7 +242,7 @@ for lang in LANGUAGES:
     page = Page(ROOT / service_route('idiomas',lang).strip('/') / 'index.html')
     sections = page.attrs('section')
     assert sections[0].get('class') == 'idi-hero' and sections[1].get('id') == 'elige-idioma', lang
-    assert any(a.get('href') == '/cec-assets/idiomas.css?v=7' for a in page.attrs('link')), lang
+    assert any(a.get('href') == '/cec-assets/idiomas.css?v=8' for a in page.attrs('link')), lang
     # FAQs on the homepage and Spanish catalogue must link directly to the
     # localized English page and Spanish course section, not the legacy shop.
     for faq_path in (ROOT / route(lang).strip('/') / 'index.html', ROOT / service_route('idiomas',lang).strip('/') / 'index.html'):
