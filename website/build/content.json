@@ -1,7 +1,7 @@
 {
   "es": {
     "title": "Centro de estudios y alquiler de aulas en Alicante | CEC",
-    "description": "Centro de Estudios Campoamor, en Alicante. Consulta el alquiler de aulas equipadas y el coworking educativo. Clases de español de la mano de Speakyu.",
+    "description": "Centro de Estudios Campoamor, en Alicante. Consulta el alquiler de aulas equipadas y el coworking educativo. Clases de español en Campoamor.",
     "skip": "Saltar al contenido",
     "menu": "Menú",
     "language": "Idioma",
@@ -24,8 +24,8 @@
     "cards": [
       [
         "Idiomas",
-        "Clases presenciales de español en Campoamor y clases online con Speakyu. El inglés se incorporará próximamente.",
-        "Descubre Speakyu · Clases online",
+        "Clases presenciales de español en Campoamor. El inglés se incorporará próximamente.",
+        "Ver cursos de español",
         "Imagen ilustrativa de estudiantes adultos conversando durante una clase"
       ],
       [
@@ -96,7 +96,7 @@
       "Organizadores de talleres"
     ],
     "about_title": "El Centro de Estudios Campoamor",
-    "about_copy": "CEC pone las aulas y la infraestructura al servicio de estudiantes y profesionales de la enseñanza. Speakyu se encarga de la formación de idiomas, con clases de español.",
+    "about_copy": "CEC pone las aulas y la infraestructura al servicio de estudiantes y profesionales de la enseñanza.",
     "visit": "Cómo llegar",
     "location": "Estamos en Campoamor, cerca del ADDA y de la Plaza de Toros. Puedes llegar a pie desde Carolinas, Altozano, San Blas, Mercado y el Centro.",
     "travel_title": "Aparcamiento y transporte",
@@ -182,7 +182,7 @@
   },
   "en": {
     "title": "Education centre and classroom hire in Alicante | CEC",
-    "description": "Centro de Estudios Campoamor in Alicante. Find equipped classrooms for hire, coworking for educators and Spanish lessons with Speakyu.",
+    "description": "Centro de Estudios Campoamor in Alicante. Find equipped classrooms for hire, coworking for educators and Spanish lessons in Campoamor.",
     "skip": "Skip to content",
     "menu": "Menu",
     "language": "Language",
@@ -205,8 +205,8 @@
     "cards": [
       [
         "Languages",
-        "In-person Spanish classes in Campoamor and online classes with Speakyu. English classes are coming soon.",
-        "Discover Speakyu · Online classes",
+        "In-person Spanish classes in Campoamor. English classes are coming soon.",
+        "Explore Spanish courses",
         "Illustrative image of adult students talking during a lesson"
       ],
       [
@@ -277,7 +277,7 @@
       "Workshop organisers"
     ],
     "about_title": "Centro de Estudios Campoamor",
-    "about_copy": "CEC gives students and educators a place to learn and teach. Speakyu runs the language training and currently offers Spanish classes.",
+    "about_copy": "CEC gives students and educators a place to learn and teach.",
     "visit": "How to find us",
     "location": "We’re in Campoamor, near the ADDA concert hall and the bullring, within walking distance of Carolinas, Altozano, San Blas, Mercado and the city centre.",
     "travel_title": "Parking and public transport",
@@ -363,7 +363,7 @@
   },
   "fr": {
     "title": "Centre d’études et location de salles à Alicante | CEC",
-    "description": "À Campoamor, Alicante, découvrez les salles équipées de CEC pour les formateurs et les cours d’espagnol avec Speakyu.",
+    "description": "À Campoamor, Alicante, découvrez les salles équipées de CEC pour les formateurs et les cours d’espagnol.",
     "skip": "Aller au contenu",
     "menu": "Menu",
     "language": "Langue",
@@ -411,7 +411,7 @@
       "Organisateurs d’ateliers"
     ],
     "about_title": "Centro de Estudios Campoamor",
-    "about_copy": "CEC met ses salles et son infrastructure à la disposition des élèves et des professionnels de l’enseignement. Speakyu assure les cours de langue et propose actuellement des cours d’espagnol.",
+    "about_copy": "CEC met ses salles et son infrastructure à la disposition des élèves et des professionnels de l’enseignement.",
     "visit": "Comment venir",
     "location": "Nous sommes à Campoamor, près de l’auditorium ADDA et des arènes, accessibles à pied depuis Carolinas, Altozano, San Blas, Mercado et le centre-ville.",
     "travel_title": "Stationnement et transports",
@@ -478,8 +478,8 @@
     "cards": [
       [
         "Langues",
-        "Cours d’espagnol en présentiel à Campoamor et cours en ligne avec Speakyu. Des cours d’anglais seront bientôt proposés.",
-        "Découvrir Speakyu · Cours en ligne",
+        "Cours d’espagnol en présentiel à Campoamor. Des cours d’anglais seront bientôt proposés.",
+        "Voir les cours d’espagnol",
         "Image illustrative d’élèves adultes discutant pendant un cours"
       ],
       [
@@ -544,7 +544,7 @@
   },
   "ru": {
     "title": "Учебный центр и аренда аудиторий в Аликанте | CEC",
-    "description": "Учебный центр CEC в районе Кампоамор, Аликанте. Оборудованные аудитории для обучения и занятия испанским со Speakyu.",
+    "description": "Учебный центр CEC в районе Кампоамор, Аликанте. Оборудованные аудитории для обучения и занятия испанским.",
     "skip": "Перейти к содержанию",
     "menu": "Меню",
     "language": "Язык",
@@ -592,7 +592,7 @@
       "Организаторы мастер-классов"
     ],
     "about_title": "Centro de Estudios Campoamor",
-    "about_copy": "CEC предоставляет учащимся и преподавателям пространство и оборудование. Языковые занятия проводит Speakyu. Сейчас доступен испанский.",
+    "about_copy": "CEC предоставляет учащимся и преподавателям пространство и оборудование.",
     "visit": "Как добраться",
     "location": "Мы находимся в Кампоаморе рядом с концертным залом ADDA и ареной для корриды. Можно дойти пешком из районов Каролинас, Альтосано, Сан-Блас, Меркадо и центра города.",
     "travel_title": "Парковка и транспорт",
@@ -659,8 +659,8 @@
     "cards": [
       [
         "Языки",
-        "Очные занятия испанским в Кампоаморе и онлайн-занятия со Speakyu. Скоро появятся занятия английским.",
-        "Откройте Speakyu · Онлайн-занятия",
+        "Очные занятия испанским в Кампоаморе. Скоро появятся занятия английским.",
+        "Посмотреть курсы испанского",
         "Иллюстративное фото взрослых учеников, общающихся на занятии"
       ],
       [
@@ -725,7 +725,7 @@
   },
   "uk": {
     "title": "Навчальний центр і оренда аудиторій в Аліканте | CEC",
-    "description": "Навчальний центр CEC у районі Кампоамор, Аліканте. Обладнані аудиторії для навчання та заняття з іспанської зі Speakyu.",
+    "description": "Навчальний центр CEC у районі Кампоамор, Аліканте. Обладнані аудиторії для навчання та заняття з іспанської.",
     "skip": "Перейти до вмісту",
     "menu": "Меню",
     "language": "Мова",
@@ -773,7 +773,7 @@
       "Організатори майстер-класів"
     ],
     "about_title": "Centro de Estudios Campoamor",
-    "about_copy": "CEC надає учням і викладачам простір та обладнання. Мовні заняття проводить Speakyu. Зараз доступні заняття з іспанської.",
+    "about_copy": "CEC надає учням і викладачам простір та обладнання.",
     "visit": "Як дістатися",
     "location": "Ми в Кампоаморі, біля концертного залу ADDA та арени для кориди. Пішки можна дістатися з Каролінас, Альтосано, Сан-Блас, Меркадо та центру міста.",
     "travel_title": "Паркування і транспорт",
@@ -840,8 +840,8 @@
     "cards": [
       [
         "Мови",
-        "Очні заняття з іспанської в Кампоаморі й онлайн-заняття зі Speakyu. Незабаром з’являться заняття з англійської.",
-        "Дізнайтеся про Speakyu · Онлайн-заняття",
+        "Очні заняття з іспанської в Кампоаморі. Незабаром з’являться заняття з англійської.",
+        "Переглянути курси іспанської",
         "Ілюстративне фото дорослих студентів, які спілкуються під час заняття"
       ],
       [
@@ -906,7 +906,7 @@
   },
   "zh-CN": {
     "title": "阿利坎特学习中心与教室租赁 | CEC",
-    "description": "CEC 位于阿利坎特坎波阿莫尔区，提供设备齐全的培训教室与教育共享空间。西班牙语课程由 Speakyu 提供。",
+    "description": "CEC 位于阿利坎特坎波阿莫尔区，提供设备齐全的培训教室、教育共享空间和西班牙语课程。",
     "skip": "跳到主要内容",
     "menu": "菜单",
     "language": "语言",
@@ -954,7 +954,7 @@
       "工作坊组织者"
     ],
     "about_title": "Centro de Estudios Campoamor",
-    "about_copy": "CEC 为学员和教育从业者提供教室与设备。语言教学由 Speakyu 负责，目前开设西班牙语课程。",
+    "about_copy": "CEC 为学员和教育从业者提供教室与设备。",
     "visit": "如何到达",
     "location": "我们位于坎波阿莫尔区，靠近 ADDA 音乐厅和斗牛场。从 Carolinas、Altozano、San Blas、Mercado 或市中心均可步行抵达。",
     "travel_title": "停车与公共交通",
@@ -1021,8 +1021,8 @@
     "cards": [
       [
         "语言课程",
-        "在坎波阿莫尔参加西班牙语面授课，或通过 Speakyu 上网课。英语课程即将推出。",
-        "了解 Speakyu · 在线课程",
+        "在坎波阿莫尔参加西班牙语面授课。英语课程即将推出。",
+        "查看西班牙语课程",
         "成年学生在课堂上交流的示意照片"
       ],
       [
@@ -1087,7 +1087,7 @@
   },
   "ar": {
     "title": "مركز دراسي وتأجير قاعات في أليكانتي | CEC",
-    "description": "مركز CEC في حي كامبوأمور بأليكانتي. قاعات مجهزة للتدريب ومساحة عمل تعليمية مشتركة ودروس إسبانية مع Speakyu.",
+    "description": "مركز CEC في حي كامبوأمور بأليكانتي. قاعات مجهزة للتدريب ومساحة عمل تعليمية مشتركة ودروس إسبانية.",
     "skip": "انتقل إلى المحتوى",
     "menu": "القائمة",
     "language": "اللغة",
@@ -1135,7 +1135,7 @@
       "منظمو ورش العمل"
     ],
     "about_title": "Centro de Estudios Campoamor",
-    "about_copy": "يوفر CEC القاعات والتجهيزات للطلاب والعاملين في التعليم. تتولى Speakyu تدريس اللغات وتقدم حاليًا دروسًا في الإسبانية.",
+    "about_copy": "يوفر CEC القاعات والتجهيزات للطلاب والعاملين في التعليم.",
     "visit": "كيفية الوصول",
     "location": "نحن في حي كامبوأمور بالقرب من قاعة ADDA وحلبة مصارعة الثيران. يمكن الوصول مشيًا من كاروليناس وألتوثانو وسان بلاس وميركادو ووسط المدينة.",
     "travel_title": "مواقف السيارات والمواصلات",
@@ -1202,8 +1202,8 @@
     "cards": [
       [
         "اللغات",
-        "دروس إسبانية حضورية في كامبوأمور ودروس عبر الإنترنت مع Speakyu. ستتوفر دروس الإنجليزية قريبًا.",
-        "اكتشف Speakyu · دروس عبر الإنترنت",
+        "دروس إسبانية حضورية في كامبوأمور. ستتوفر دروس الإنجليزية قريبًا.",
+        "اطّلع على دورات الإسبانية",
         "صورة توضيحية لطلاب بالغين يتحدثون خلال الدرس"
       ],
       [
@@ -1268,7 +1268,7 @@
   },
   "hi": {
     "title": "अलिकांते में अध्ययन केंद्र और कक्षा किराया | CEC",
-    "description": "अलिकांते के काम्पोआमोर में CEC की प्रशिक्षण कक्षाएँ और शिक्षा से जुड़े पेशेवरों के लिए साझा कार्यस्थल। स्पेनिश की कक्षाएँ Speakyu के साथ।",
+    "description": "अलिकांते के काम्पोआमोर में CEC की प्रशिक्षण कक्षाएँ, शिक्षा से जुड़े पेशेवरों के लिए साझा कार्यस्थल और स्पेनिश की कक्षाएँ।",
     "skip": "मुख्य सामग्री पर जाएँ",
     "menu": "मेनू",
     "language": "भाषा",
@@ -1316,7 +1316,7 @@
       "कार्यशाला आयोजक"
     ],
     "about_title": "Centro de Estudios Campoamor",
-    "about_copy": "CEC विद्यार्थियों और शिक्षकों के लिए कक्षाएँ और ज़रूरी सुविधाएँ उपलब्ध कराता है। भाषा की कक्षाएँ Speakyu चलाता है और फ़िलहाल स्पेनिश सिखाता है।",
+    "about_copy": "CEC विद्यार्थियों और शिक्षकों के लिए कक्षाएँ और ज़रूरी सुविधाएँ उपलब्ध कराता है।",
     "visit": "कैसे पहुँचें",
     "location": "हम काम्पोआमोर में ADDA कॉन्सर्ट हॉल और बुलरिंग के पास हैं। Carolinas, Altozano, San Blas, Mercado और शहर के केंद्र से यहाँ पैदल आ सकते हैं।",
     "travel_title": "पार्किंग और सार्वजनिक परिवहन",
@@ -1383,8 +1383,8 @@
     "cards": [
       [
         "भाषाएँ",
-        "काम्पोआमोर में स्पेनिश की आमने-सामने कक्षाएँ और Speakyu के साथ ऑनलाइन कक्षाएँ। अंग्रेज़ी की कक्षाएँ जल्द शुरू होंगी।",
-        "Speakyu देखें · ऑनलाइन कक्षाएँ",
+        "काम्पोआमोर में स्पेनिश की आमने-सामने कक्षाएँ। अंग्रेज़ी की कक्षाएँ जल्द शुरू होंगी।",
+        "स्पेनिश पाठ्यक्रम देखें",
         "कक्षा में बातचीत करते वयस्क विद्यार्थियों की प्रतीकात्मक तस्वीर"
       ],
       [

@@ -344,7 +344,7 @@ def footer(lang):
       </div>
       <div class="cec-footer-info"><h2>{information}</h2><ul>{legal}
         <li><button type="button" class="footer-cookie" data-cookies-open>{t['legal'][3]}</button></li>
-        <li><a href="https://speakyu.com/" target="_blank" rel="noopener noreferrer">Speakyu ↗</a></li></ul>
+        </ul>
       </div>
     </div><div class="cec-footer-bottom"><p>© 2026 Centro de Estudios Campoamor · CEC Alicante</p><p>{rights}</p></div>
     </div></footer>'''

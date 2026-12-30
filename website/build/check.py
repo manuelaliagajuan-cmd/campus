@@ -54,10 +54,6 @@ for page_path, lang, url in pages:
     meta = {a.get('name'): a.get('content') for a in page.attrs('meta')}
     assert meta.get('description') and meta.get('robots')
     assert page.schema
-    if page_path == 'comprar.html':
-        speaking_links = [a for a in page.attrs('a') if urlsplit(a.get('href', '')).hostname == 'speakyu.com']
-        assert speaking_links and all(a.get('target') == '_blank' and 'noopener' in a.get('rel', '').split()
-                                      for a in speaking_links)
     if page_path != 'comprar.html':
         links = {a['hreflang']: a['href'] for a in page.attrs('link') if a.get('rel') == 'alternate'}
         assert links == VERSIONS
@@ -139,7 +135,7 @@ assert not any(a.get('name') == 'idioma' for a in idiomas.attrs('input'))
 assert sum(a.get('href') == '/idiomas/' for a in home.attrs('a')) >= 2
 assert len(idiomas.attrs('form')) == 0
 assert all('alt' in a and (ROOT / urlsplit(a['src']).path.lstrip('/')).is_file() for a in idiomas.attrs('img'))
-assert {'https://campus.cecalicante.es/prueba-espanol.html', 'https://speakyu.com/'} <= {
+assert {'https://campus.cecalicante.es/prueba-espanol.html'} <= {
     a['href'] for a in idiomas.attrs('a')
 }
 price_pdf = '/pdf/precios-espanol-cec-2026-2027.pdf'
@@ -306,3 +302,8 @@ for lang in LANGUAGES:
         page = Page(ROOT / url.lstrip('/') / 'index.html')
         assert any(a.get('href') == pdf and 'download' in a for a in page.attrs('a')), url
         assert any(a.get('href') == placement_test(lang) for a in page.attrs('a')), url
+
+# CEC public pages must not expose the separate brand while it is hidden.
+for path in ROOT.rglob('*.html'):
+    if 'build' not in path.relative_to(ROOT).parts:
+        assert 'speakyu' not in path.read_text().casefold(), path
