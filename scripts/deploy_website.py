@@ -46,6 +46,8 @@ ERROR_ENDPOINT = '404.php'
 ERROR_CONFIG = '.htaccess'
 ERROR_BEGIN = b'# BEGIN CEC WEBSITE 404'
 ERROR_END = b'# END CEC WEBSITE 404'
+SEO_BEGIN = b'# BEGIN CEC WEBSITE CANONICAL'
+SEO_END = b'# END CEC WEBSITE CANONICAL'
 SPANISH_PRICES = 'pdf/precios-espanol-cec-2026-2027.pdf'
 SPANISH_PRICE_FILES = (SPANISH_PRICES, *(f'pdf/precios-espanol-cec-2026-2027-{lang.lower()}.pdf' for lang in LANGUAGES if lang != 'es'))
 OVERWRITTEN = ('index.html', 'robots.txt', 'sitemap.xml', 'comprar.html', 'privacidad.html')
@@ -112,6 +114,67 @@ def error_config(existing):
             end += 1
         return data[:start] + block + data[end:]
     return data + (b'\n' if data and not data.endswith(b'\n') else b'') + block
+
+
+def canonical_config(existing):
+    """Own only the SEO block, before other routing, and preserve the live config."""
+    block = SEO_BEGIN + b'\n' + br'''# Canonical public host; preserve paths and query strings.
+<IfModule mod_rewrite.c>
+RewriteEngine On
+# Legal document aliases are not separate indexable pages.
+RewriteCond %{HTTP_HOST} ^(?:www\.)?cecalicante\.es(?::[0-9]+)?$ [NC]
+RewriteCond %{THE_REQUEST} "\s/+(cookies|aviso-legal|privacidad)(?:\.html|/)(?:[?\s])" [NC]
+RewriteRule ^(cookies|aviso-legal|privacidad)(?:\.html|/)$ https://cecalicante.es/$1 [R=301,L,NE,NC]
+RewriteCond %{HTTP_HOST} ^www\.cecalicante\.es(?::[0-9]+)?$ [NC]
+RewriteRule ^ https://cecalicante.es%{REQUEST_URI} [R=301,L,NE]
+RewriteCond %{HTTP_HOST} ^cecalicante\.es(?::[0-9]+)?$ [NC]
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !^https$ [NC]
+RewriteRule ^ https://cecalicante.es%{REQUEST_URI} [R=301,L,NE]
+</IfModule>
+''' + SEO_END + b'\n'
+    data = existing or b''
+    if SEO_BEGIN in data or SEO_END in data:
+        if data.count(SEO_BEGIN) != 1 or data.count(SEO_END) != 1:
+            raise RuntimeError('Bloque SEO existente ambiguo.')
+        start = data.index(SEO_BEGIN)
+        end = data.index(SEO_END, start) + len(SEO_END)
+        if data[end:end+2] == b'\r\n':
+            end += 2
+        elif data[end:end+1] == b'\n':
+            end += 1
+        data = data[:start] + data[end:]
+    return block + data
+
+
+def verify_canonical(release):
+    """Require permanent redirects and a working final HTTPS canonical."""
+    class NoRedirect(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, req, fp, code, msg, headers, newurl):
+            return None
+    opener = urllib.request.build_opener(NoRedirect)
+    query = '?cec-release=' + release
+    variants = [
+        ('http://www.cecalicante.es/cookies', '/cookies'),
+        ('https://www.cecalicante.es/cookies', '/cookies'),
+        ('http://cecalicante.es/cookies', '/cookies'),
+        ('http://cecalicante.es/', '/'),
+        ('https://www.cecalicante.es/fr/idiomas/', '/fr/idiomas/'),
+        (DOMAIN + '/cookies.html', '/cookies'),
+        (DOMAIN + '/cookies/', '/cookies'),
+    ]
+    for url, path in variants:
+        try:
+            opener.open(url + query, timeout=18)
+        except urllib.error.HTTPError as error:
+            if error.code == 301 and error.headers.get('Location') == DOMAIN + path + query:
+                print('CEC_CANONICAL_OK=' + url + ' HTTP=301', flush=True)
+                continue
+        raise RuntimeError('Redirección canónica incorrecta: ' + url)
+    for path in ('cookies', '', 'fr/idiomas/'):
+        body = fetch(path, release)
+        if ('rel="canonical" href="' + DOMAIN + '/' + path + '"').encode() not in body:
+            raise RuntimeError('Canonical de destino incorrecta: ' + path)
 
 
 def verify_error(release):
@@ -206,7 +269,7 @@ def publish(remote, release, files):
             files[name] = content
     # Read the live IONOS configuration, not Laravel's unrelated .htaccess.
     htaccess_before = remote.read(REMOTE + '/' + ERROR_CONFIG)
-    files[ERROR_CONFIG] = error_config(htaccess_before)
+    files[ERROR_CONFIG] = canonical_config(error_config(htaccess_before))
     prior = {name: remote.read(REMOTE + '/' + name) for name in files}
     if prior[ERROR_CONFIG] != htaccess_before:
         raise RuntimeError('La configuración del servidor cambió durante la preparación.')
@@ -280,6 +343,8 @@ def publish(remote, release, files):
             verify_error(release)
             if fetch('', release) != files['index.html']:
                 raise RuntimeError('La portada cambió después de configurar el error 404.')
+        if ERROR_CONFIG in pending:
+            verify_canonical(release)
         remote.write(MANIFEST, json.dumps({**managed, **{n: digest(v) for n, v in files.items()}}).encode(), 0o600)
     except Exception:
         for name in reversed(changed):
