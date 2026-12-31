@@ -40,14 +40,14 @@ CHROME_ASSETS = '\n'.join((
 ))
 SERVICES = ('idiomas', 'refuerzo-academico', 'alquiler-de-aulas', 'sobre-nosotros', 'ingles', 'servicios', 'asesoramiento-legal')
 TEACHING_LINKS = {
-    'es': ('Español', 'Inglés', 'Refuerzo escolar'),
-    'en': ('Spanish', 'English', 'Academic support'),
-    'fr': ('Espagnol', 'Anglais', 'Soutien scolaire'),
-    'ru': ('Испанский', 'Английский', 'Поддержка в учёбе'),
-    'uk': ('Іспанська', 'Англійська', 'Навчальна підтримка'),
-    'zh-CN': ('西班牙语', '英语', '学业辅导'),
-    'ar': ('الإسبانية', 'الإنجليزية', 'الدعم الدراسي'),
-    'hi': ('स्पेनिश', 'अंग्रेज़ी', 'शैक्षणिक सहायता'),
+    'es': ('Aprender español', 'Inglés', 'Refuerzo escolar'),
+    'en': ('Learn Spanish', 'English', 'Academic support'),
+    'fr': ('Apprendre l’espagnol', 'Anglais', 'Soutien scolaire'),
+    'ru': ('Изучать испанский', 'Английский', 'Поддержка в учёбе'),
+    'uk': ('Вивчати іспанську', 'Англійська', 'Навчальна підтримка'),
+    'zh-CN': ('学习西班牙语', '英语', '学业辅导'),
+    'ar': ('تعلّم الإسبانية', 'الإنجليزية', 'الدعم الدراسي'),
+    'hi': ('स्पेनिश सीखें', 'अंग्रेज़ी', 'शैक्षणिक सहायता'),
 }
 
 def service_route(slug, lang):

@@ -182,6 +182,10 @@ for path in chrome_pages:
     html = path.read_text()
     assert any(f'site.css?v={version}' in html and f'site.js?v={version}' in html for version in ('cec-header-2','cec-header-3')), path
     links = nav.attrs('a')
+    # The Spanish-course navigation label must describe learning Spanish in every locale.
+    learn_labels = {"es":"Aprender español","en":"Learn Spanish","fr":"Apprendre l’espagnol","ru":"Изучать испанский","uk":"Вивчати іспанську","zh-CN":"学习西班牙语","ar":"تعلّم الإسبانية","hi":"स्पेनिश सीखें"}
+    spanish_link = next(a for a in links if a.get('href') == service_route('idiomas', lang))
+    assert f'>{learn_labels[lang]}</a>' in path.read_text().split('id="nav"', 1)[1].split('</nav>', 1)[0], path
     teaching_order = ('refuerzo-academico', 'idiomas', 'ingles') if lang == 'es' else ('idiomas', 'ingles', 'refuerzo-academico')
     assert [a['href'] for a in links] == [
         *(service_route(slug, lang) for slug in (*teaching_order, 'servicios', 'alquiler-de-aulas', 'asesoramiento-legal', 'sobre-nosotros')), contact_route(lang)
