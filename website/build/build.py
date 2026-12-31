@@ -205,7 +205,10 @@ def header(lang, current=''):
     def nav_link(page, href, label):
         active = current == page or (page == "idiomas" and current.startswith("idiomas/cursos/"))
         return f'<a href="{href}" hreflang="{lang}"{current_page if active else ""}>{escape(label)}</a>'
-    nav = ''.join(nav_link(page, service_route(page,lang), label) for page,label in zip(('idiomas','ingles','refuerzo-academico'), TEACHING_LINKS[lang]))
+    teaching = list(zip(('idiomas','ingles','refuerzo-academico'), TEACHING_LINKS[lang]))
+    if lang == 'es':
+        teaching = teaching[2:] + teaching[:2]
+    nav = ''.join(nav_link(page, service_route(page,lang), label) for page,label in teaching)
     service_label, legal_label = SERVICE_COPY[lang][:2]
     items = ''.join(nav_link(page, service_route(page,lang), label) for page,label in (
         ('servicios',service_label), ('alquiler-de-aulas', t['nav'][2]), ('asesoramiento-legal', legal_label)))

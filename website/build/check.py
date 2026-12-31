@@ -182,8 +182,9 @@ for path in chrome_pages:
     html = path.read_text()
     assert any(f'site.css?v={version}' in html and f'site.js?v={version}' in html for version in ('cec-header-2','cec-header-3')), path
     links = nav.attrs('a')
+    teaching_order = ('refuerzo-academico', 'idiomas', 'ingles') if lang == 'es' else ('idiomas', 'ingles', 'refuerzo-academico')
     assert [a['href'] for a in links] == [
-        *(service_route(slug, lang) for slug in ('idiomas', 'ingles', 'refuerzo-academico', 'servicios', 'alquiler-de-aulas', 'asesoramiento-legal', 'sobre-nosotros')), contact_route(lang)
+        *(service_route(slug, lang) for slug in (*teaching_order, 'servicios', 'alquiler-de-aulas', 'asesoramiento-legal', 'sobre-nosotros')), contact_route(lang)
     ], path
     assert not any('target' in a for a in links), path
 
